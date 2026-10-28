@@ -1,0 +1,21 @@
+# Reproduces the recorded Extra Trees row "PAAC,SOC" (Scores.xlsx, sheet Pfeat_comb_ETR, row 268;
+# tool/results/Feature_Combinations/master_results.csv): CV R2 0.5164, test R2 0.5143, PCC 0.7188 / 0.7197.
+# NOTE: that row is PAAC + Length + SOC (24 columns, in that order). Without Length the same model gives about 0.45 / 0.45.
+#
+# From the tanish_pipeline folder (PowerShell):
+#   $env:PFEATURE_PARENT = "C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\tool"
+#   python scripts/train_regressor.py --config configs/repro_paac_soc_etr.yaml
+#
+# This is a check, not a decision about which regressor feeds the loop (that is still open); the project config.yaml is unchanged.
+data:
+  train_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TRAIN.csv
+  test_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TEST.csv
+  seq_col: Sequence
+  y_col: pMIC
+regressor:
+  featurizer: custom
+  custom: "pfeature_features:make_paac_length_soc"
+  estimator: ETR
+  path: models/repro_paac_soc_etr.joblib
+esm2:
+  model: facebook/esm2_t33_650M_UR50D

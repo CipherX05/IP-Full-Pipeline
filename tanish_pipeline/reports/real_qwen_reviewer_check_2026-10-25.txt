@@ -1,0 +1,31 @@
+﻿Real qwen3.5:9b reviewer call through the ported wrapper (Ollama /api/chat), on the real tool outputs of the same 5 peptides.
+A = server-default thinking, num_predict 1024. B = think=False. Foldseek was not available, so sim_score was null.
+
+batch JSON length (chars): 4092
+reviewer prompt length (chars): 19421
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[Ollama] Attempt 2 returned empty content (it only produced thinking: raise num_predict or set think=False). 
+Retrying...
+[Ollama] Attempt 3 returned empty content (it only produced thinking: raise num_predict or set think=False). 
+Retrying...
+
+===== A: server-default thinking, num_predict 1024: 131 s, 46 chars =====
+Local (Ollama) model did not provide a comment
+no [Tags: ...] found for EFF in the block.
+no [Tags: ...] found for Safe in the block.
+no [Tags: ...] found for DevStruct in the block.
+no [Tags: ...] found for Orig in the block.
+self-reported [Score_*]: {'EFF': None, 'Safe': None, 'DevStruct': None, 'Orig': None}
+recomputed from its own tags (sum weight*p): {}
+non-empty lines: 1 | starts with [EFF:]: False | contains <think>: False
+
+===== B: think=False, num_predict 1024: 14 s, 1007 chars =====
+[EFF:][comment]X1 shows ultra-low MIC (0.001) and X2 high AMP likelihood; however, batch efficacy is inconsistent with wide MIC spread[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.70][notes] none
+[Safe:][comment]Toxicity is alarmingly high for X1 and X2; X4 shows moderate risk while others are safer[Tags: (core=toxinpred, state=high, p=0.85) | (core=toxinpred, state=medium, p=0.60)][Score_Safe: -0.20][notes] high_tox_X1_X2
+[DevStruct:][comment]pLDDT confidence varies; X4 and X2 show good stability but X5 is very short with low structural signal[Tags: (core=plddt, state=medium, p=0.60) | (core=length_band, state=short, p=0.85)][Score_DS: -0.13][notes] mixed_structural_signal
+[Orig:][comment]All samples lack similarity data; sequence composition suggests diverse designs with no obvious template reuse[Tags: (core=batch_diversity, state=medium, p=0.60) | (core=foldseek_similarity, state=low, p=0.60)][Score_Orig: +0.40][notes] missing_sim_data
+self-reported [Score_*]: {'EFF': 0.7, 'Safe': -0.2, 'DevStruct': -0.13, 'Orig': 0.4}
+recomputed from its own tags (sum weight*p): {'EFF': 0.595, 'Safe': -0.68, 'DevStruct': -0.11, 'Orig': 0.3}
+non-empty lines: 4 | starts with [EFF:]: True | contains <think>: False
+

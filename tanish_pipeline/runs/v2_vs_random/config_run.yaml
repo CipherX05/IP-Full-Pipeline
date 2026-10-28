@@ -1,0 +1,105 @@
+data:
+  train_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TRAIN.csv
+  test_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TEST.csv
+  seq_col: Sequence
+  y_col: pMIC
+esm2:
+  device: cpu
+  exclude_cys: true
+  exclude_met: true
+  finetuned_dir: models/esm2_finetuned
+  k_per_site: 3
+  model: facebook/esm2_t33_650M_UR50D
+  n_seeds: 100
+  n_sites: 3
+  protect_position_0: true
+  protect_wt_cys: true
+  random_baseline_seed: 42
+  seed_exclude: []
+  seed_max_cys_count: 1
+  seed_max_cys_fraction: 0.15
+  seed_max_identity: 0.5
+  seed_min_net_charge: 1
+  seed_rule: diverse_potent
+  use_finetuned: false
+llm:
+  agent_written_scorer: false
+  chair:
+    api_key_env: GEMINI_API_KEY
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    model: gemini-2.5-flash
+    name: gemini
+  reviewers:
+    efficacy:
+      api_key: ollama
+      base_url: http://localhost:11434/v1
+      model: qwen3.5:9b
+      name: qwen-a
+    safety:
+      api_key: ollama
+      base_url: http://localhost:11434/v1
+      model: qwen3.5:9b
+      name: qwen-b
+loop:
+  expensive_top_k: 100
+  finalist_check: ''
+  n_candidates: 1000
+  n_keep: 20
+  n_loops: 1
+  out_dir: C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\runs\v2_vs_random\arms
+  review_batch_size: 10
+macamp:
+  batch_shuffle_seed: 42
+  env:
+    AMPTOOLS_PYTHON: C:\Users\tanis\tools\venv_amp_tools\Scripts\python.exe
+    TOXINPRED3_CMD: C:\Users\tanis\tools\venv_amp_tools\Scripts\toxinpred3.exe
+    AMP_TOOLS_PATH: C:\Users\tanis\tools\shims
+    PFEATURE_PARENT: C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\tool
+  experiment: qwen_gemini_reviewers_gemini_ac
+  gemini_model: gemini-2.5-flash
+  n_templates: 10
+  ollama:
+    num_ctx: 16384
+    num_predict: 1024
+    temperature: 0.7
+    think: false
+    top_p: 0.9
+  qwen_tag: qwen3.5:9b
+  rescore_reviewer_scores: true
+  review_batch_size: 10
+  review_repeats: 2
+  structure: esmfold
+  tox_filter: false
+  tox_flag_threshold: 0.38
+regressor:
+  featurizer: custom
+  custom: pfeature_features:make_paac_length_soc
+  estimator: ETR
+  path: C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\runs\v2_vs_random\models\repro_paac_soc_etr.joblib
+tools:
+  esmfold: false
+  foldseek:
+    enabled: false
+    exe: foldseek
+    target: ''
+    threads: 2
+  macrel:
+    command: macrel peptides --fasta {fasta} --output {out}/macrel
+    enabled: false
+    name: amp_prob
+    out_path: '{out}/macrel/macrel.out.prediction'
+    prob_col: AMP_probability
+    sep: "\t"
+    seq_col: Sequence
+  protparam: true
+  toxinpred3:
+    command: toxinpred3 -i {fasta} -o {out}/tox.csv
+    enabled: false
+    name: tox_prob
+    out_path: '{out}/tox.csv'
+    prob_col: Hybrid Score
+    sep: ','
+    seq_col: Sequence
+vae:
+  epochs: 100
+  path: models/vae.pt

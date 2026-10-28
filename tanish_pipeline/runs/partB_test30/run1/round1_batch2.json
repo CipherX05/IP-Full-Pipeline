@@ -1,0 +1,63 @@
+{
+  "batch": 2,
+  "size": 10,
+  "Sc": 0.517,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 2,
+    "Safe": 2,
+    "DevStruct": 2,
+    "Orig": 2
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.751,
+    "Safe": 0.76,
+    "DevStruct": 0.3525,
+    "Orig": 0.2025
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [],
+  "area_chair_failed": false,
+  "prescore_ranks": [
+    22,
+    27,
+    19,
+    30,
+    21,
+    8,
+    11,
+    15,
+    20,
+    7
+  ],
+  "no_similarity": 10,
+  "sequences": [
+    "HLLSLLKKAAKKLLKKLLKKLAKKL",
+    "KTVPVVLKASIKVSSAGFGF",
+    "SKCYQWQRRMRKLGAPSITCIRRTS",
+    "ACTSIPPICGK",
+    "APRKNVRWCAISLPEWSKCYQWQRRMRKLGAPSITCIRRTS",
+    "STLHLVLRLRGG",
+    "SMLSVLKNLGKVGLGFVACKIKKQC",
+    "KWLNALLHHGLNCAKGVLAALLHHGLNCAKGVLA",
+    "GIGKFLHSAKKFGKAFAGEIMNS",
+    "FKCRRWQRNMRKVRGPPVSCIKRDS"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]X1/X3 show high AMP scores but poor MICs; X6 has low MIC and good probability[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]toxicity is generally low except X9 which shows high risk; hydrophobicity varies widely[Tags: (core=toxinpred, state=low, p=0.85) | (core=hydrophobicity_safety, state=balanced, p=0.60)][Score_Safe: +0.630][notes] none\n[DevStruct:][comment]pLDDT is high for most sequences; length varies significantly with some very short/long chains[Tags: (core=plddt, state=high, p=0.85) | (core=length_band, state=optimal, p=0.60)][Score_DS: +0.490][notes] none\n[Orig:][comment]all FoldSeek similarities unavailable; batch diversity appears high with distinct sequences[Tags: (core=batch_diversity, state=high, p=0.85) | (core=kmer_reuse, state=low, p=0.60)][Score_Orig: +0.405][notes] none",
+    "Gemini": "[EFF:][comment]The batch shows variable efficacy; X6 has the best MIC, while X1, X7, X9 have high AMP scores but suboptimal MICs. Many peptides exhibit balanced hydrophobicity, though net charge varies widely, impacting overall efficacy.[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.60) | (core=hydrophobicity, state=balanced, p=0.85) | (core=net_charge, state=optimal, p=0.60)][Score_EFF: +0.907][notes]none\n[Safe:][comment]Overall toxicity is generally low for several peptides, although X4 and X9 exhibit concerning high toxicity scores. Most peptides show balanced hydrophobicity and low R/K run lengths, contributing to better safety.[Tags: (core=toxinpred, state=low, p=0.85) | (core=hydrophobicity_safety, state=balanced, p=0.85) | (core=over_cationic_level, state=low, p=0.60) | (core=rk_run_length, state=low, p=0.60)][Score_Safe: +0.890][notes]none\n[DevStruct:][comment]Structural confidence varies; X1, X9, X10 show high pLDDT, while X4, X5 have low scores and high instability. Several peptides also fall into the high instability category, suggesting potential developability challenges.[Tags: (core=plddt, state=high, p=0.60) | (core=instability_index, state=high, p=0.85) | (core=length_band, state=optimal, p=0.85) | (core=solubility_proxy, state=moderate, p=0.60)][Score_DS: +0.215][notes]none\n[Orig:][comment]Similarity to template is not available for any candidate. Without k-mer reuse or batch diversity metrics, originality cannot be adequately assessed from the provided data.[Tags: none][Score_Orig: +0.000][notes]insufficient_evidence"
+  },
+  "area_chair_raw": "[EFF:][meta_comment]Reviewers largely agree on low AMP likelihood and balanced hydrophobicity. However, there's a split on the MIC band (medium/high) and net charge (optimal/low), indicating some efficacy uncertainty for specific peptides like X1/X3/X6/X7/X8.[EFF_Tags: (core=mic_band, states=(medium|high|medium)) | (core=amp_likelihood, states=(low|low|low)) | (core=net_charge, states=(optimal|low)) | (core=hydrophobicity, states=(balanced|balanced))][Dist: (0,0,1) | (-1,-1,-1) | (-1,0) | (0,0)][Num: 4]\n[Safe:][meta_comment]Reviewers agree on balanced hydrophobicity and low R/K run length, suggesting overall good safety. However, there is divergence on toxinpred (low/medium), with some highlighting high risks for X2/X4/X9. Over-cationic level also shows minor disagreement.[Safe_Tags: (core=toxinpred, states=(low|medium|low)) | (core=hydrophobicity_safety, states=(balanced|balanced|balanced)) | (core=rk_run_length, states=(low|low)) | (core=over_cationic_level, states=(moderate|low))][Dist: (-1,-1,0) | (0,0,0) | (-1,-1) | (-1,0)][Num: 4]\n[DevStruct:][meta_comment]Reviewers agree on optimal length and moderate solubility. However, there's some divergence on pLDDT (medium/high) and a clear split on instability index (-1,0,1), noting instability risks for X2/X4/X6/X10. Cysteine complexity for X4 is a consistent concern.[DS_Tags: (core=plddt, states=(medium|high|medium)) | (core=instability_index, states=(low|high|medium)) | (core=cysteine_complexity, states=(high|high)) | (core=length_band, states=(optimal|optimal|optimal)) | (core=solubility_proxy, states=(moderate|moderate))][Dist: (0,0,1) | (-1,0,1) | (1,1) | (0,0,0) | (0,0)][Num: 5]\n[Orig:][meta_comment]Reviewers largely agree on extensive template motif reuse. However, there is divergence on foldseek_similarity and batch_diversity (medium/high for both), indicating varied views on novelty. Overall, originality appears somewhat limited by template structural similarity for X8/X9.[Orig_Tags: (core=foldseek_similarity, states=(high|medium|high)) | (core=batch_diversity, states=(high|medium|high)) | (core=template_motif_reuse, states=(extensive|extensive)) | (core=kmer_reuse, states=(low))][Dist: (0,1,1) | (0,1,1) | (1,1)][Num: 3]",
+  "area_chair_formatted": "[EFF:][meta_comment]Reviewers largely agree on low AMP likelihood and balanced hydrophobicity. However, there's a split on the MIC band (medium/high) and net charge (optimal/low), indicating some efficacy uncertainty for specific peptides like X1/X3/X6/X7/X8.[EFF_Tags: (core=mic_band, states=(medium|high|medium)) | (core=amp_likelihood, states=(low|low|low)) | (core=net_charge, states=(optimal|low)) | (core=hydrophobicity, states=(balanced|balanced))]\n[MetaScore_EFF: +0.751]\n\n[Safe:][meta_comment]Reviewers agree on balanced hydrophobicity and low R/K run length, suggesting overall good safety. However, there is divergence on toxinpred (low/medium), with some highlighting high risks for X2/X4/X9. Over-cationic level also shows minor disagreement.[Safe_Tags: (core=toxinpred, states=(low|medium|low)) | (core=hydrophobicity_safety, states=(balanced|balanced|balanced)) | (core=rk_run_length, states=(low|low)) | (core=over_cationic_level, states=(moderate|low))]\n[MetaScore_Safe: +0.760]\n\n[DevStruct:][meta_comment]Reviewers agree on optimal length and moderate solubility. However, there's some divergence on pLDDT (medium/high) and a clear split on instability index (-1,0,1), noting instability risks for X2/X4/X6/X10. Cysteine complexity for X4 is a consistent concern.[DS_Tags: (core=plddt, states=(medium|high|medium)) | (core=instability_index, states=(low|high|medium)) | (core=cysteine_complexity, states=(high|high)) | (core=length_band, states=(optimal|optimal|optimal)) | (core=solubility_proxy, states=(moderate|moderate))]\n[MetaScore_DevStruct: +0.352]\n\n[Orig:][meta_comment]Reviewers largely agree on extensive template motif reuse. However, there is divergence on foldseek_similarity and batch_diversity (medium/high for both), indicating varied views on novelty. Overall, originality appears somewhat limited by template structural similarity for X8/X9.[Orig_Tags: (core=foldseek_similarity, states=(high|medium|high)) | (core=batch_diversity, states=(high|medium|high)) | (core=template_motif_reuse, states=(extensive|extensive)) | (core=kmer_reuse, states=(low))]\n[MetaScore_Orig: +0.203]\n[MetaScore: +0.517]\n",
+  "meta_comments": "[EFF:][meta_comment]Reviewers largely agree on low AMP likelihood and balanced hydrophobicity. However, there's a split on the MIC band (medium/high) and net charge (optimal/low), indicating some efficacy uncertainty for specific peptides like X1/X3/X6/X7/X8.[EFF_Tags: (core=mic_band, states=(medium|high|medium)) | (core=amp_likelihood, states=(low|low|low)) | (core=net_charge, states=(optimal|low)) | (core=hydrophobicity, states=(balanced|balanced))][MetaScore_EFF: +0.751][Safe:][meta_comment]Reviewers agree on balanced hydrophobicity and low R/K run length, suggesting overall good safety. However, there is divergence on toxinpred (low/medium), with some highlighting high risks for X2/X4/X9. Over-cationic level also shows minor disagreement.[Safe_Tags: (core=toxinpred, states=(low|medium|low)) | (core=hydrophobicity_safety, states=(balanced|balanced|balanced)) | (core=rk_run_length, states=(low|low)) | (core=over_cationic_level, states=(moderate|low))][MetaScore_Safe: +0.760][DevStruct:][meta_comment]Reviewers agree on optimal length and moderate solubility. However, there's some divergence on pLDDT (medium/high) and a clear split on instability index (-1,0,1), noting instability risks for X2/X4/X6/X10. Cysteine complexity for X4 is a consistent concern.[DS_Tags: (core=plddt, states=(medium|high|medium)) | (core=instability_index, states=(low|high|medium)) | (core=cysteine_complexity, states=(high|high)) | (core=length_band, states=(optimal|optimal|optimal)) | (core=solubility_proxy, states=(moderate|moderate))][MetaScore_DevStruct: +0.352][Orig:][meta_comment]Reviewers largely agree on extensive template motif reuse. However, there is divergence on foldseek_similarity and batch_diversity (medium/high for both), indicating varied views on novelty. Overall, originality appears somewhat limited by template structural similarity for X8/X9.[Orig_Tags: (core=foldseek_similarity, states=(high|medium|high)) | (core=batch_diversity, states=(high|medium|high)) | (core=template_motif_reuse, states=(extensive|extensive)) | (core=kmer_reuse, states=(low))][MetaScore_Orig: +0.203]"
+}

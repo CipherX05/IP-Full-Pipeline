@@ -1,0 +1,72 @@
+{
+  "version": "v2",
+  "n_loops_requested": 1,
+  "n_loops_done": 1,
+  "n_candidates": 1000,
+  "n_keep": 20,
+  "expensive_top_k": 100,
+  "n_train": 1580,
+  "seed_rule": "diverse_potent",
+  "n_seeds": 100,
+  "seed_opts": {
+    "max_identity": 0.5,
+    "n_excluded": 0,
+    "min_net_charge": 1,
+    "max_cys_fraction": 0.15,
+    "max_cys_count": 1
+  },
+  "seed_filters": {
+    "n_train": 1580,
+    "removed": {
+      "noncanonical": 0,
+      "net_charge": 129,
+      "cys_fraction": 113,
+      "cys_count": 275
+    },
+    "fails": {
+      "noncanonical": 0,
+      "net_charge": 129,
+      "cys_fraction": 123,
+      "cys_count": 419
+    },
+    "min_net_charge": 1,
+    "max_cys_fraction": 0.15,
+    "max_cys_count": 1,
+    "eligible": 1063,
+    "eligible_length": {
+      "min": 5,
+      "median": 18.0,
+      "max": 50
+    },
+    "n_seeds": 100,
+    "seeds_length": {
+      "min": 8,
+      "median": 18.0,
+      "max": 43
+    }
+  },
+  "cheap_tools": [
+    "ProtParamTool"
+  ],
+  "expensive_tools": [],
+  "reviewers": [
+    "efficacy",
+    "safety"
+  ],
+  "agent_written_scorer": false,
+  "independent_check": false,
+  "pmic_convention": "negative log MIC, higher = more potent",
+  "stage_seconds": [
+    {
+      "loop": 1,
+      "generate_seeds_and_candidates": 193.1,
+      "round_all_stages": 2126.4
+    }
+  ],
+  "messages": [
+    "loop 1: seed filters on 1580 TRAIN peptides, applied in this order: removed 0 with non-canonical residues; net charge >= 1: removed 129; Cys fraction <= 0.15: removed 113; Cys count <= 1: removed 275; 1063 eligible (on their own, 129 fail the charge filter, 123 the Cys-fraction filter and 419 the Cys-count filter)",
+    "loop 1: length of the 1063 eligible seeds: min 5, median 18, max 50",
+    "loop 1: 100 seeds (0 winners of the previous loop, 100 from TRAIN by rule diverse_potent); seed length min 8, median 18, max 43",
+    "loop 1: 897 single + 103 double mutants = 1000 computational candidates (target 1000; dropped as known 3, as duplicate 0); ESM2 scoring 1.9 s per seed; seed selection 0.8 s, candidate generation 192.2 s"
+  ]
+}

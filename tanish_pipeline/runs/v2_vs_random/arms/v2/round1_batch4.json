@@ -1,0 +1,144 @@
+{
+  "batch": 4,
+  "size": 10,
+  "Sc": 0.3425,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.67,
+    "Safe": 0.41000000000000003,
+    "DevStruct": 0.05149999999999999,
+    "Orig": 0.2375
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    50,
+    35,
+    8,
+    96,
+    28,
+    20,
+    82,
+    26,
+    63,
+    14
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.369,
+    0.316
+  ],
+  "seconds": 171.5,
+  "Sc_sd": 0.03747665940288701,
+  "sequences": [
+    "VDKGSYKPRPTPPPPIYNRN",
+    "GRPNPVGNKPTPHPRPIRV",
+    "GRNRPVYIPKPRPPPPRL",
+    "RFGRFLRKIRRLRLK",
+    "FFGWLIRGAIHAGHAIHGLIHRRRH",
+    "HRHGGPIFDTRPSPFNPNQPRPGPIY",
+    "GKFSGFAKILKGIAKFFKGVGKVRKGFKEASDLDKNQ",
+    "GRPNPVNPKPTPHPRPIRV",
+    "GFGSLFKFLAKKVAKTVAKQAAKQGAKYVANKIMQ",
+    "GLWQKIKDKATELVSGIVEGVK"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:] All candidates show low MIC values and high AMP likelihoods; X5/X7 exhibit particularly strong potency[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=1.00)][Score_EFF: +0.670][notes] none\n[Safe:] Toxicity scores are generally low; however, X6 shows high predicted toxicity which warrants caution[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=high, p=0.40)][Score_Safe: +0.190][notes] none\n[DevStruct:] Most peptides have high pLDDT scores indicating reliable structures; X1/X3 show slightly lower confidence but remain acceptable[Tags: (core=plddt, state=high, p=0.60) | (core=plddt, state=medium, p=0.60)][Score_DS: +0.300][notes] none\n[Orig:] FoldSeek similarity is unavailable for all; however, the batch displays good diversity and no obvious low-complexity issues[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=0.60)][Score_Orig: +0.315][notes] none",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.369]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.369,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.67,
+        "Safe": 0.19,
+        "DevStruct": 0.3,
+        "Orig": 0.315
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:] All candidates show low MIC values and high AMP likelihoods; X5/X7 exhibit particularly strong potency[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=1.00)][Score_EFF: +0.670][notes] none\n[Safe:] Toxicity scores are generally low; however, X6 shows high predicted toxicity which warrants caution[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=high, p=0.40)][Score_Safe: +0.190][notes] none\n[DevStruct:] Most peptides have high pLDDT scores indicating reliable structures; X1/X3 show slightly lower confidence but remain acceptable[Tags: (core=plddt, state=high, p=0.60) | (core=plddt, state=medium, p=0.60)][Score_DS: +0.300][notes] none\n[Orig:] FoldSeek similarity is unavailable for all; however, the batch displays good diversity and no obvious low-complexity issues[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=0.60)][Score_Orig: +0.315][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.369]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.316,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.67,
+        "Safe": 0.63,
+        "DevStruct": -0.197,
+        "Orig": 0.16
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]All candidates show low MIC values and high AMP likelihood, indicating strong antimicrobial potential[Tags: (core=mic_band, state=low, p=1.00) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.670][notes] none\n[Safe:][comment]Toxicity is generally low across the batch, with most peptides showing scores below 0.3[Tags: (core=toxinpred, state=low, p=0.85) | (core=hydrophobicity_safety, state=balanced, p=0.60)][Score_Safe: +0.630][notes] none\n[DevStruct:][comment]pLDDT scores are moderate to high, but instability index varies; X4 and X5 show higher instability[Tags: (core=plddt, state=medium, p=1.00) | (core=instability_index, state=high, p=0.85)][Score_DS: -0.197][notes] none\n[Orig:][comment]FoldSeek similarity is not available for any candidate, so novelty must be inferred from batch diversity[Tags: (core=batch_diversity, state=medium, p=1.00) | (core=low_complexity_content, state=low, p=0.60)][Score_Orig: +0.160][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.316]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

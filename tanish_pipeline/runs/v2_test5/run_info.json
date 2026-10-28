@@ -1,0 +1,108 @@
+{
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "device": "cpu",
+  "trainable_parameters": 0,
+  "rules": {
+    "n_sites": 3,
+    "k_per_site": 3,
+    "protect_position_0": true,
+    "exclude_met": true,
+    "exclude_cys": true
+  },
+  "n_seeds": 5,
+  "n_target": 1000,
+  "seed_rule": "diverse_potent",
+  "seed_filters": {
+    "n_train": 1580,
+    "removed": {
+      "noncanonical": 0,
+      "net_charge": 129,
+      "cys_fraction": 113
+    },
+    "fails": {
+      "noncanonical": 0,
+      "net_charge": 129,
+      "cys_fraction": 123
+    },
+    "min_net_charge": 1,
+    "max_cys_fraction": 0.15,
+    "eligible": 1338
+  },
+  "generator_stats": {
+    "n_seeds": 5,
+    "seeds_skipped_noncanonical": 0,
+    "singles_proposed": 45,
+    "singles_dropped_known": 0,
+    "singles_dropped_duplicate": 0,
+    "singles_kept": 45,
+    "singles_cut_by_target": 0,
+    "doubles_available": 135,
+    "doubles_dropped_known_or_duplicate": 0,
+    "doubles_added": 135,
+    "n_candidates": 180,
+    "n_target": 1000,
+    "target_reached": false,
+    "seconds_scoring": 21.99495530128479,
+    "seconds_per_seed_mean": 4.398991060256958,
+    "seconds_per_seed_max": 7.377553462982178
+  },
+  "seconds_model_load": 5.8,
+  "seconds_generate_total": 22.0,
+  "seconds_per_seed_mean": 4.4,
+  "seconds_per_seed_max": 7.38,
+  "rule_violations": [],
+  "diagnostics": {
+    "n_single": 45,
+    "n_double": 135,
+    "singles_per_seed": {
+      "9": 5
+    },
+    "singles_negative_logodds_share": 0.0,
+    "singles_logodds_quantiles": [
+      0.384,
+      1.086,
+      1.522,
+      2.368,
+      3.987
+    ],
+    "mut_residue_counts": {
+      "K": 49,
+      "G": 49,
+      "L": 42,
+      "S": 35,
+      "I": 35,
+      "A": 28,
+      "V": 21,
+      "N": 14,
+      "E": 14,
+      "R": 7,
+      "T": 7,
+      "D": 7,
+      "P": 7
+    },
+    "net_charge_change_counts": {
+      "-4": 1,
+      "-3": 3,
+      "-2": 9,
+      "-1": 49,
+      "0": 80,
+      "1": 26,
+      "2": 10,
+      "3": 2
+    },
+    "share_lowering_net_charge": 0.34444444444444444,
+    "share_raising_net_charge": 0.2111111111111111,
+    "relative_position_quartile_counts": [
+      126,
+      84,
+      21,
+      84
+    ],
+    "edits_in_last_residue": 0,
+    "n_edits": 315
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "5.5.3"
+  }
+}

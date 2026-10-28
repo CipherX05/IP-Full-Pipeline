@@ -1,0 +1,142 @@
+{
+  "batch": 1,
+  "size": 10,
+  "Sc": 0.155,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.54825,
+    "Safe": -0.155,
+    "DevStruct": 0.05750000000000001,
+    "Orig": 0.16825
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    19,
+    31,
+    74,
+    34,
+    91,
+    5,
+    77,
+    78,
+    13,
+    32
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.175,
+    0.135
+  ],
+  "seconds": 185.1,
+  "Sc_sd": 0.028284271247461888,
+  "sequences": [
+    "GRPNPVNNKPTPHLRPIRV",
+    "GQPNPVNNKPTPHPRPIRV",
+    "KWKFFKKIERVGQNIRDGIIKAGPAVAVVGQATNAAKG",
+    "HRHQGPIFKTRPSPFNPNQPRPGPIY",
+    "KKLAPALAKKWLPLAKKLALALAKK",
+    "GRNRPVYIPKPRPPHPNL",
+    "GLWQKIKDLASELVSGIVEGVK",
+    "HRHQGPIFDTRPSPFNPNQPRPGPRY",
+    "SFIKRSLKLIKSLVDIK",
+    "KWKSFIKKGPKAAKKVVTTAKKPLIV"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]mic values are generally low (e.g., X1:0.87, X9:0.49) with high AMP scores, indicating strong predicted antimicrobial activity[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]toxicity scores are mixed, with X4 (0.825) and X8 (0.88) showing high risk, while others are low; aromaticity is generally low[Tags: (core=toxinpred, state=medium, p=0.60)][Score_Safe: +0.000][notes] none\n[DevStruct:][comment]plddt scores vary widely (X3/X8/X9/X10 >0.7), but instability indices are high for several sequences, suggesting potential aggregation or degradation risks[Tags: (core=plddt, state=medium, p=0.60) | (core=instability_index, state=high, p=0.60)][Score_DS: -0.150][notes] none\n[Orig:][comment]FoldSeek similarity is unavailable for all; however, batch diversity appears high due to varied sequences and physicochemical profiles[Tags: (core=batch_diversity, state=high, p=0.85)][Score_Orig: +0.255][notes] none",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.175]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.175,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.595,
+        "Safe": 0.0,
+        "DevStruct": -0.15,
+        "Orig": 0.255
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]mic values are generally low (e.g., X1:0.87, X9:0.49) with high AMP scores, indicating strong predicted antimicrobial activity[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]toxicity scores are mixed, with X4 (0.825) and X8 (0.88) showing high risk, while others are low; aromaticity is generally low[Tags: (core=toxinpred, state=medium, p=0.60)][Score_Safe: +0.000][notes] none\n[DevStruct:][comment]plddt scores vary widely (X3/X8/X9/X10 >0.7), but instability indices are high for several sequences, suggesting potential aggregation or degradation risks[Tags: (core=plddt, state=medium, p=0.60) | (core=instability_index, state=high, p=0.60)][Score_DS: -0.150][notes] none\n[Orig:][comment]FoldSeek similarity is unavailable for all; however, batch diversity appears high due to varied sequences and physicochemical profiles[Tags: (core=batch_diversity, state=high, p=0.85)][Score_Orig: +0.255][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.175]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.135,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.5015000000000001,
+        "Safe": -0.31,
+        "DevStruct": 0.265,
+        "Orig": 0.0815
+      },
+      "reviewers_failed": [],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X1, X2, X6, and X9 show excellent efficacy with very low MIC values (0.49\u20131.58 \u03bcg/mL) and high AMP probability scores[Tags: (core=mic_band, state=low, p=0.95) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.645][notes] none\n[Safe:][comment]High toxicity is a major concern for X4, X8, and X2 due to scores >0.6; others are generally safer but X1/X2 show moderate risk[Tags: (core=toxinpred, state=medium, p=0.70) | (core=hydrophobicity_safety, state=balanced, p=0.60)][Score_Safe: +0.120][notes] none\n[DevStruct:][comment]Most sequences have moderate pLDDT scores (0.57\u20130.83), suggesting structural confidence is acceptable but not universally high; instability varies[Tags: (core=plddt, state=medium, p=0.60) | (core=length_band, state=optimal, p=0.85)][Score_DS: +0.272][notes] none\n[Orig:][comment]FoldSeek similarity failed for all samples; however, the batch exhibits low overall sequence similarity and diverse physicochemical profiles, indicating good novelty[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=0.60)][Score_Orig: +0.315][notes] none",
+        "Gemini": "[EFF:][comment]The batch shows excellent predicted MIC values, with many peptides having high AMP likelihood. However, a notable number exhibit low hydrophobicity, potentially affecting membrane interaction, and several have high net charge.[Tags: (core=mic_band, state=low, p=1.00) | (core=amp_likelihood, state=high, p=0.85) | (core=net_charge, state=high, p=0.60) | (core=hydrophobicity, state=low, p=0.60)][Score_EFF: +0.358][notes]none\n[Safe:][comment]Toxicity predictions vary greatly; roughly half show very low toxicity, while the other half display concerningly high scores. Peptides with higher aromaticity often correlate with higher toxicity, alongside some very high net charges.[Tags: (core=toxinpred, state=high, p=0.85) | (core=hydrophobicity_safety, state=balanced, p=0.60) | (core=over_cationic_level, state=high, p=0.60) | (core=aromatic_enrichment, state=moderate, p=0.60)][Score_Safe: -0.740][notes]none\n[DevStruct:][comment]Structural confidence is generally moderate to high. While most peptides fall within optimal length and show low aggregation risk, a significant portion exhibits high instability indices. Cysteine complexity is universally low.[Tags: (core=plddt, state=medium, p=0.85) | (core=instability_index, state=high, p=0.60) | (core=length_band, state=optimal, p=0.85) | (core=aggregation_proxy, state=low, p=0.85)][Score_DS: +0.258][notes]none\n[Orig:][comment]FoldSeek similarity data is unavailable. Originality is moderate due to similar pairs (X1/X2, X4/X8), reducing batch diversity. X5 notably exhibits high low-complexity content, indicating potential lack of novelty.[Tags: (core=batch_diversity, state=medium, p=0.60) | (core=low_complexity_content, state=high, p=0.85)][Score_Orig: -0.152][notes]sim_score not available for any peptide, thus 'foldseek_similarity' tag was not used."
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.135]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

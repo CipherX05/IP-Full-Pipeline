@@ -1,0 +1,144 @@
+{
+  "batch": 5,
+  "size": 10,
+  "Sc": 0.4905,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.625,
+    "Safe": 0.585,
+    "DevStruct": 0.41500000000000004,
+    "Orig": 0.33499999999999996
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    25,
+    4,
+    18,
+    39,
+    9,
+    79,
+    7,
+    65,
+    37,
+    90
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.508,
+    0.473
+  ],
+  "seconds": 175.8,
+  "Sc_sd": 0.024748737341529183,
+  "sequences": [
+    "GLMAVLGHAVGNVLGGLFKS",
+    "GRNRPVYPPKPRPPHPRL",
+    "GLWTKIKDKASELVSGIVEGVK",
+    "KWKFFKKIERKGQNIRDGIIKAGPAVAVVGQATNIAKG",
+    "GLWQKIKDKASELVSGIVELVK",
+    "GINRPVYIPKPRPPHPRL",
+    "GFGSLFKFLAKKAVKTVAKQAAKQGAKYVANKHMQ",
+    "RRIRPRPPRLPIPRPK",
+    "GLWQKIKTKASELVSGIVEGVK",
+    "KWKFFKKKERVGQNIRDGIIKAGPAVAVVGQATNIAKG"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]All candidates show low predicted MIC values (< 5 \u03bcg/mL) and high AMP probability scores (> 0.6), indicating strong antimicrobial potential across the batch[Tags: (core=amp_likelihood, state=high, p=1.00) | (core=mic_band, state=low, p=0.85)][Score_EFF: +0.625][notes] none\n[Safe:][comment]Toxicity predictions are consistently low for most peptides, though a few show moderate scores; generally safe profile observed[Tags: (core=toxinpred, state=low, p=0.90) | (core=hydrophobicity_safety, state=balanced, p=0.60)][Score_Safe: +0.660][notes] none\n[DevStruct:][comment]Most peptides exhibit high pLDDT scores and optimal lengths, but two entries show low pLDDT and one has a very high instability index[Tags: (core=plddt, state=high, p=0.70) | (core=length_band, state=optimal, p=0.60)][Score_DS: +0.430][notes] none\n[Orig:][comment]FoldSeek similarity is unavailable for all; however, the batch displays high diversity in sequences and physicochemical properties, suggesting low template reuse[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=0.60)][Score_Orig: +0.315][notes] none",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.508]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.508,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.625,
+        "Safe": 0.66,
+        "DevStruct": 0.43,
+        "Orig": 0.315
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]All candidates show low predicted MIC values (< 5 \u03bcg/mL) and high AMP probability scores (> 0.6), indicating strong antimicrobial potential across the batch[Tags: (core=amp_likelihood, state=high, p=1.00) | (core=mic_band, state=low, p=0.85)][Score_EFF: +0.625][notes] none\n[Safe:][comment]Toxicity predictions are consistently low for most peptides, though a few show moderate scores; generally safe profile observed[Tags: (core=toxinpred, state=low, p=0.90) | (core=hydrophobicity_safety, state=balanced, p=0.60)][Score_Safe: +0.660][notes] none\n[DevStruct:][comment]Most peptides exhibit high pLDDT scores and optimal lengths, but two entries show low pLDDT and one has a very high instability index[Tags: (core=plddt, state=high, p=0.70) | (core=length_band, state=optimal, p=0.60)][Score_DS: +0.430][notes] none\n[Orig:][comment]FoldSeek similarity is unavailable for all; however, the batch displays high diversity in sequences and physicochemical properties, suggesting low template reuse[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=0.60)][Score_Orig: +0.315][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.508]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.473,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.625,
+        "Safe": 0.51,
+        "DevStruct": 0.4,
+        "Orig": 0.355
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]Most candidates show low predicted MIC values and high AMP probabilities, indicating strong antimicrobial potential[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=1.00)][Score_EFF: +0.625][notes] none\n[Safe:][comment]Toxicity predictions are generally low, though one peptide shows a moderate score, suggesting a need for careful safety assessment[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxicity_score, state=medium, p=0.60)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]pLDDT scores are mostly high, indicating good structural confidence, but a few peptides have lower scores or high instability indices[Tags: (core=plddt, state=high, p=0.85) | (core=instability_index, state=medium, p=0.60)][Score_DS: +0.400][notes] none\n[Orig:][comment]FoldSeek similarity is unavailable for all peptides, so novelty must be inferred from batch diversity and low-complexity content[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=1.00)][Score_Orig: +0.355][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.473]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

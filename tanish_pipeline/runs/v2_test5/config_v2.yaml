@@ -1,0 +1,98 @@
+data:
+  train_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TRAIN.csv
+  test_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TEST.csv
+  seq_col: Sequence
+  y_col: pMIC
+regressor:
+  featurizer: composition
+  custom: ''
+  estimator: ETR
+  path: models/pmic_regressor.joblib
+vae:
+  epochs: 100
+  path: models/vae.pt
+esm2:
+  model: facebook/esm2_t33_650M_UR50D
+  device: cpu
+  use_finetuned: false
+  finetuned_dir: models/esm2_finetuned
+  protect_position_0: true
+  exclude_met: true
+  exclude_cys: true
+  n_sites: 3
+  k_per_site: 3
+  seed_rule: diverse_potent
+  n_seeds: 100
+  seed_max_identity: 0.5
+  seed_exclude: []
+  seed_min_net_charge: 1
+  seed_max_cys_fraction: 0.15
+loop:
+  n_loops: 3
+  n_candidates: 1000
+  n_keep: 20
+  expensive_top_k: 100
+  review_batch_size: 10
+  finalist_check: ''
+  out_dir: runs/v2_test5
+tools:
+  protparam: true
+  macrel:
+    enabled: false
+    name: amp_prob
+    command: macrel peptides --fasta {fasta} --output {out}/macrel
+    out_path: '{out}/macrel/macrel.out.prediction'
+    sep: "\t"
+    seq_col: Sequence
+    prob_col: AMP_probability
+  toxinpred3:
+    enabled: false
+    name: tox_prob
+    command: toxinpred3 -i {fasta} -o {out}/tox.csv
+    out_path: '{out}/tox.csv'
+    sep: ','
+    seq_col: Sequence
+    prob_col: Hybrid Score
+  esmfold: false
+  foldseek:
+    enabled: false
+    target: ''
+    exe: foldseek
+    threads: 2
+macamp:
+  structure: esmfold
+  n_templates: 10
+  review_batch_size: 10
+  batch_shuffle_seed: 42
+  review_repeats: 1
+  tox_flag_threshold: 0.38
+  tox_filter: false
+  experiment: qwen_gemini_reviewers_gemini_ac
+  qwen_tag: qwen3.5:9b
+  gemini_model: gemini-2.5-flash
+  rescore_reviewer_scores: true
+  ollama:
+    temperature: 0.7
+    top_p: 0.9
+    num_predict: 1024
+    num_ctx: 16384
+    think: false
+  env: null
+llm:
+  reviewers:
+    efficacy:
+      name: qwen-a
+      base_url: http://localhost:11434/v1
+      model: qwen3.5:9b
+      api_key: ollama
+    safety:
+      name: qwen-b
+      base_url: http://localhost:11434/v1
+      model: qwen3.5:9b
+      api_key: ollama
+  chair:
+    name: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    model: gemini-2.5-flash
+    api_key_env: GEMINI_API_KEY
+  agent_written_scorer: false

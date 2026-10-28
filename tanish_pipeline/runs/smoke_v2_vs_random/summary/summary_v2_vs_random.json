@@ -1,0 +1,349 @@
+{
+  "V2": {
+    "candidates": {
+      "total": 30,
+      "singles": 27,
+      "doubles": 3,
+      "seeds": 3,
+      "shortlisted": 10
+    },
+    "pmic_pred": {
+      "top20_mean": 1.4203699999999997,
+      "top20_median": 1.3510499999999996,
+      "all_mean": 0.6162999999999997,
+      "all_median": 0.5540500000000002,
+      "shortlist_mean": 1.1542949999999998,
+      "shortlist_median": 1.1999499999999996
+    },
+    "tox_flag": {
+      "top20_flagged": 1,
+      "top20_known": 5,
+      "top20_fraction": 0.2,
+      "shortlist_fraction": 0.4,
+      "all_fraction": 0.6
+    },
+    "nn_identity": {
+      "top20": {
+        "n": 5,
+        "min": 0.8823529411764706,
+        "q25": 0.8823529411764706,
+        "median": 0.9411764705882352,
+        "mean": 0.9176470588235294,
+        "q75": 0.9411764705882352,
+        "max": 0.9411764705882352
+      },
+      "shortlist": {
+        "n": 10,
+        "min": 0.8823529411764706,
+        "q25": 0.8970588235294117,
+        "median": 0.9411764705882352,
+        "mean": 0.9255656108597284,
+        "q75": 0.9411764705882352,
+        "max": 0.9615384615384616
+      },
+      "all_candidates": {
+        "n": 30,
+        "min": 0.8823529411764706,
+        "q25": 0.9411764705882353,
+        "median": 0.9473684210526315,
+        "mean": 0.9432603000714453,
+        "q75": 0.9615384615384616,
+        "max": 0.9615384615384616
+      },
+      "top20_ge_0.9": 3,
+      "all_ge_0.9": 27
+    },
+    "top20_by_seed": {
+      "n_seeds_in_top20": 1,
+      "counts": {
+        "SFIKRSLKLIKSLVLIK": 5
+      }
+    },
+    "batches": {
+      "n_batches": 1,
+      "Sc_mean": 0.38,
+      "Sc_sd_across_batches": NaN,
+      "mean_abs_diff_between_repeats": 0.128,
+      "max_abs_diff_between_repeats": 0.128,
+      "sd_between_repeats_mean": 0.09050966799187808,
+      "per_batch": [
+        {
+          "batch": 0,
+          "Sc": 0.38,
+          "Sc_rep1": 0.316,
+          "Sc_rep2": 0.444,
+          "abs_diff": 0.128,
+          "seconds": 169.4
+        }
+      ]
+    },
+    "failures": {
+      "tools": {
+        "macrel": 0,
+        "toxinpred3": 0,
+        "structure": 0,
+        "foldseek": 10
+      },
+      "llm": {
+        "batches_with_failed_reviewer": 0,
+        "batches_with_failed_area_chair": 0
+      },
+      "batches_with_a_failed_llm_call": 0,
+      "no_similarity": 10,
+      "log_warnings": []
+    },
+    "seconds": {
+      "setup": {
+        "load_regressor": 0.1,
+        "load_generator": 7.2,
+        "template_structures": 59.7
+      },
+      "loop": {
+        "loop": 1,
+        "generate_seeds_and_candidates": 11.3,
+        "round_all_stages": 212.7
+      },
+      "round": {
+        "cheap_tools_all_candidates": 15.9,
+        "structure_tools_shortlist": 27.3,
+        "llm_review": 169.5,
+        "scoring_and_writing": 0.0
+      },
+      "round_total": 212.7,
+      "tools_cheap": {
+        "Biopython": 0.006039142608642578,
+        "ToxinPred3": 13.479499816894531,
+        "Macrel": 1.9073479175567627,
+        "MIC_Predict": 0.044533729553222656
+      },
+      "tools_structure": {
+        "esmfold": 27.27972984313965
+      },
+      "generation_message": "loop 1: 27 single + 3 double mutants = 30 computational candidates (target 30; dropped as known 0, as duplicate 0); ESM2 scoring 3.5 s per seed; seed selection 0.9 s, candidate generation 10.4 s"
+    }
+  },
+  "Random": {
+    "candidates": {
+      "total": 30,
+      "singles": 27,
+      "doubles": 3,
+      "seeds": 3,
+      "shortlisted": 10
+    },
+    "pmic_pred": {
+      "top20_mean": 0.8130199999999996,
+      "top20_median": 0.6316999999999994,
+      "all_mean": 0.30658499999999994,
+      "all_median": 0.36660000000000015,
+      "shortlist_mean": 0.6351249999999997,
+      "shortlist_median": 0.6196499999999997
+    },
+    "tox_flag": {
+      "top20_flagged": 1,
+      "top20_known": 5,
+      "top20_fraction": 0.2,
+      "shortlist_fraction": 0.4,
+      "all_fraction": 0.5333333333333333
+    },
+    "nn_identity": {
+      "top20": {
+        "n": 5,
+        "min": 0.8823529411764706,
+        "q25": 0.9411764705882352,
+        "median": 0.9411764705882352,
+        "mean": 0.9306501547987616,
+        "q75": 0.9411764705882352,
+        "max": 0.9473684210526316
+      },
+      "shortlist": {
+        "n": 10,
+        "min": 0.8823529411764706,
+        "q25": 0.9411764705882352,
+        "median": 0.9411764705882352,
+        "mean": 0.9391879018814002,
+        "q75": 0.9473684210526316,
+        "max": 0.9615384615384616
+      },
+      "all_candidates": {
+        "n": 30,
+        "min": 0.8823529411764706,
+        "q25": 0.9411764705882353,
+        "median": 0.9473684210526315,
+        "mean": 0.9432603000714453,
+        "q75": 0.9615384615384616,
+        "max": 0.9615384615384616
+      },
+      "top20_ge_0.9": 4,
+      "all_ge_0.9": 27
+    },
+    "top20_by_seed": {
+      "n_seeds_in_top20": 2,
+      "counts": {
+        "SFIKRSLKLIKSLVLIK": 4,
+        "APFLKKVIQKILDSGNKKN": 1
+      }
+    },
+    "batches": {
+      "n_batches": 1,
+      "Sc_mean": 0.3655,
+      "Sc_sd_across_batches": NaN,
+      "mean_abs_diff_between_repeats": 0.22699999999999998,
+      "max_abs_diff_between_repeats": 0.22699999999999998,
+      "sd_between_repeats_mean": 0.16051323932934627,
+      "per_batch": [
+        {
+          "batch": 0,
+          "Sc": 0.3655,
+          "Sc_rep1": 0.479,
+          "Sc_rep2": 0.252,
+          "abs_diff": 0.22699999999999998,
+          "seconds": 265.5
+        }
+      ]
+    },
+    "failures": {
+      "tools": {
+        "macrel": 0,
+        "toxinpred3": 0,
+        "structure": 0,
+        "foldseek": 10
+      },
+      "llm": {
+        "batches_with_failed_reviewer": 0,
+        "batches_with_failed_area_chair": 0
+      },
+      "batches_with_a_failed_llm_call": 0,
+      "no_similarity": 10,
+      "log_warnings": []
+    },
+    "seconds": {
+      "setup": {
+        "load_regressor": 0.1,
+        "load_generator": 7.8,
+        "template_structures": 88.4
+      },
+      "loop": {
+        "loop": 1,
+        "generate_seeds_and_candidates": 11.7,
+        "round_all_stages": 326.7
+      },
+      "round": {
+        "cheap_tools_all_candidates": 10.6,
+        "structure_tools_shortlist": 50.5,
+        "llm_review": 265.6,
+        "scoring_and_writing": 0.0
+      },
+      "round_total": 326.7,
+      "tools_cheap": {
+        "Biopython": 0.010008811950683594,
+        "ToxinPred3": 8.52483606338501,
+        "Macrel": 1.5744483470916748,
+        "MIC_Predict": 0.03685641288757324
+      },
+      "tools_structure": {
+        "esmfold": 50.484949350357056
+      },
+      "generation_message": "loop 1: 27 single + 3 double mutants = 30 computational candidates (target 30; dropped as known 0, as duplicate 0); ESM2 scoring 3.6 s per seed; seed selection 0.9 s, candidate generation 10.8 s"
+    }
+  },
+  "variance": {
+    "V2": {
+      "decomposition": {
+        "n": 30,
+        "n_groups": 3,
+        "group_size_min": 9,
+        "group_size_median": 9.0,
+        "group_size_max": 12,
+        "ss_total": 7.051776454999996,
+        "ss_between": 1.8167667444444424,
+        "ss_within": 5.235009710555554,
+        "share_between": 0.25763249247021736,
+        "share_within": 0.7423675075297826,
+        "sd_total": 0.49311733425709897,
+        "sd_between_group_means": 0.29002176021667214,
+        "sd_within_pooled": 0.44032856884273885,
+        "mean_within_group_range": 1.1033000000000002
+      },
+      "delta_vs_seed": {
+        "single": {
+          "n": 27,
+          "mean": -0.7870555555555554,
+          "mean_abs": 0.7870555555555554,
+          "sd": 0.5155866922055756,
+          "q05": -1.9399849999999998,
+          "q95": -0.2289000000000003
+        },
+        "double": {
+          "n": 3,
+          "mean": -0.6635000000000003,
+          "mean_abs": 0.6635000000000003,
+          "sd": 0.6708933428645721,
+          "q05": -1.2722900000000004,
+          "q95": -0.06489500000000009
+        },
+        "all": {
+          "n": 30,
+          "mean": -0.7746999999999998,
+          "mean_abs": 0.7746999999999998,
+          "sd": 0.5203773317639739,
+          "q05": -1.9393025,
+          "q95": -0.2035750000000003
+        }
+      },
+      "within_seed_spearman_pmic_vs_esm_logodds": 0.09278006509742526,
+      "ties": {
+        "distinct_pmic_pred": 29,
+        "n": 30
+      }
+    },
+    "Random": {
+      "decomposition": {
+        "n": 30,
+        "n_groups": 3,
+        "group_size_min": 9,
+        "group_size_median": 9.0,
+        "group_size_max": 12,
+        "ss_total": 4.671002025749996,
+        "ss_between": 0.12323538623610997,
+        "ss_within": 4.547766639513886,
+        "share_between": 0.026383072744722857,
+        "share_within": 0.9736169272552772,
+        "sd_total": 0.4013340695364518,
+        "sd_between_group_means": 0.08004438313990488,
+        "sd_within_pooled": 0.41040930966959954,
+        "mean_within_group_range": 1.0594999999999997
+      },
+      "delta_vs_seed": {
+        "single": {
+          "n": 27,
+          "mean": -0.9966277777777776,
+          "mean_abs": 0.9966277777777776,
+          "sd": 0.6524573420086753,
+          "q05": -2.1053599999999997,
+          "q95": -0.37266000000000044
+        },
+        "double": {
+          "n": 3,
+          "mean": -1.8745,
+          "mean_abs": 1.8745,
+          "sd": 0.4492604701061511,
+          "q05": -2.26231,
+          "q95": -1.45645
+        },
+        "all": {
+          "n": 30,
+          "mean": -1.0844149999999997,
+          "mean_abs": 1.0844149999999997,
+          "sd": 0.6836178133145994,
+          "q05": -2.2216249999999995,
+          "q95": -0.37344000000000044
+        }
+      },
+      "within_seed_spearman_pmic_vs_esm_logodds": 0.06874304783092325,
+      "ties": {
+        "distinct_pmic_pred": 30,
+        "n": 30
+      }
+    }
+  }
+}

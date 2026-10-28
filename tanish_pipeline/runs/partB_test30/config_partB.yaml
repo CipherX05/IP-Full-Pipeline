@@ -1,0 +1,94 @@
+data:
+  train_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TRAIN.csv
+  test_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TEST.csv
+  seq_col: Sequence
+  y_col: pMIC
+regressor:
+  featurizer: custom
+  custom: pfeature_features:make_paac_length_soc
+  estimator: ETR
+  path: C:/Users/tanis/AppData/Local/Temp/claude/c--Users-tanis-OneDrive-Documents-Summer-Sem-3-IP-Full-Pipeline/a6f679e1-6cfd-47f7-95ea-dc116af17056/scratchpad/final/models/repro_paac_soc_etr.joblib
+vae:
+  epochs: 100
+  path: models/vae.pt
+esm2:
+  model: facebook/esm2_t33_650M_UR50D
+  finetuned_dir: models/esm2_finetuned
+  n_sites: 2
+  k_per_site: 3
+  seed_rule: diverse_potent
+  seed_max_identity: 0.5
+  seed_exclude: []
+  n_seeds: 50
+loop:
+  n_loops: 3
+  n_candidates: 1000
+  n_keep: 30
+  expensive_top_k: 30
+  review_batch_size: 10
+  finalist_check: ''
+  out_dir: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/tanish_pipeline/runs/partB_test30
+tools:
+  protparam: true
+  macrel:
+    enabled: false
+    name: amp_prob
+    command: macrel peptides --fasta {fasta} --output {out}/macrel
+    out_path: '{out}/macrel/macrel.out.prediction'
+    sep: "\t"
+    seq_col: Sequence
+    prob_col: AMP_probability
+  toxinpred3:
+    enabled: false
+    name: tox_prob
+    command: toxinpred3 -i {fasta} -o {out}/tox.csv
+    out_path: '{out}/tox.csv'
+    sep: ','
+    seq_col: Sequence
+    prob_col: Hybrid Score
+  esmfold: false
+  foldseek:
+    enabled: false
+    target: ''
+    exe: foldseek
+    threads: 2
+macamp:
+  structure: esmfold
+  n_templates: 10
+  review_batch_size: 10
+  batch_shuffle_seed: 42
+  tox_flag_threshold: 0.38
+  tox_filter: false
+  experiment: qwen_gemini_reviewers_gemini_ac
+  qwen_tag: qwen3.5:9b
+  gemini_model: gemini-2.5-flash
+  rescore_reviewer_scores: true
+  ollama:
+    temperature: 0.7
+    top_p: 0.9
+    num_predict: 1024
+    num_ctx: 16384
+    think: false
+  env:
+    AMPTOOLS_PYTHON: C:\Users\tanis\tools\venv_amp_tools\Scripts\python.exe
+    TOXINPRED3_CMD: C:\Users\tanis\tools\venv_amp_tools\Scripts\toxinpred3.exe
+    AMP_TOOLS_PATH: C:\Users\tanis\tools\shims
+    PFEATURE_PARENT: C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\tool
+llm:
+  reviewers:
+    efficacy:
+      name: qwen-a
+      base_url: http://localhost:11434/v1
+      model: qwen3.5:9b
+      api_key: ollama
+    safety:
+      name: qwen-b
+      base_url: http://localhost:11434/v1
+      model: qwen3.5:9b
+      api_key: ollama
+  chair:
+    name: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    model: gemini-2.5-flash
+    api_key_env: GEMINI_API_KEY
+  agent_written_scorer: false

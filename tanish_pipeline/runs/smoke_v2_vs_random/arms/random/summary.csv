@@ -1,0 +1,2 @@
+loop,generated,shortlisted,kept,scorer,mean_pmic_pred_top,mean_nn_identity_top,mean_r_top,seconds_generate,seconds_round,seconds
+1,30,10,5,macamp_stage0,0.8130199999999996,0.9306501547987617,0.5073146443272225,11.7,326.7,338.5

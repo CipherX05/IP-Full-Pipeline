@@ -1,0 +1,188 @@
+# tanish_pipeline
+
+Agent-guided antimicrobial peptide design on the MAC-AMP structure, without reinforcement learning.
+Prototype. One loop each of V2 and a random-edit baseline has been run (28 Oct 2026, 1,000 computational candidates each, `runs/v2_vs_random/`); nothing has
+been tested in a lab, no second loop has run, and Gemini's quota ran out during the runs. See `../CLAUDE.md` for decisions, open items and what is verified.
+
+pMIC = negative log MIC, HIGHER = MORE POTENT (the paper's label is the opposite sign).
+
+## Loop
+generate (V1 VAE de novo, or V2 ESM2 seed-guided) -> drop known peptides -> regressor + cheap tools on all
+-> pre-rank, shortlist -> structure (+ Foldseek) + LLM review on the shortlist -> scoring function -> keep 20 -> winners feed the next loop.
+
+V2 takes `esm2.n_seeds` (100) seeds per loop (last loop's winners first, then TRAIN seeds by the seed rule after the seed filters, each seed
+once per run): up to 9 single mutants per seed, then double mutants if fewer than `n_candidates` remain. See "V2 generator" below.
+All generated sequences are **computational candidates**: nothing has been synthesised or tested.
+
+## Steps
+```
+pip install -r requirements.txt
+# train.csv / test.csv (columns: sequence, pMIC) under data/, then edit config.yaml
+# only if you do not have the project's two files:  python scripts/make_split.py --all data/all.csv --out data
+python scripts/train_regressor.py --config config.yaml      # reports CV/test R2, PCC, gap <= 0.02? ; stores the featurizer with the model
+python scripts/train_vae.py --config config.yaml            # V1: epoch search on a held-out 10% of TRAIN, then retrain on ALL of TRAIN
+python scripts/vae_diagnostics.py --config config.yaml      # V1: 1,000 samples vs TRAIN (memorisation, identity, length, composition, charge, posterior collapse)
+python scripts/generate_v2_candidates.py --config config.yaml --out-dir runs/v2_candidates --n-seeds 5   # V2 alone: seeds -> candidates.csv, no scoring
+# (scripts/finetune_esm2.py exists but is NOT used: ESM2 stays frozen)
+python scripts/run_loop.py --config config.yaml --version v1 --no-llm   # first run without LLMs
+python scripts/run_loop.py --config config.yaml --version v2
+python scripts/run_loop.py --config config.yaml --version v2 --macamp      # steps 3-6 done by the MAC-AMP port (real tools + Qwen/Gemini reviewers)
+python scripts/run_loop.py --config config.yaml --version random --macamp --match-candidates runs/<run>/v2/loop1_candidates.csv   # baseline, n_loops 1
+python -m pytest tests
+```
+Outputs go to `runs/<run>/<version>/`: `loopN_top20.csv`, `loopN_shortlist.csv` (all scores, nearest-training identity),
+`summary.csv`, `run_meta.json` (settings, tools used, every warning), reviewer notes and agent-written scorer code if enabled.
+If a tool column such as `amp_prob` is empty (tool off or missing), the loop says so and the scorer ignores that term.
+
+## V2 generator (seed-guided, frozen ESM2 log-odds)
+`ampdesign/generators/esm_lm.py`, settings under `esm2:` in `config.yaml` (all site-rule and seed-filter values are placeholders, not decided by Tanish).
+ESM2 (`esm2_t33_650M_UR50D`) is frozen: no parameter is trained or fine-tuned, it is only called under `torch.no_grad()`; CPU is enough.
+- **Score:** masked marginal, `log p(a | seed with i masked) - log p(wt_i | seed with i masked)`, one batch of L masked copies per seed.
+- **Site rule:** never edit position 0 (positions are 0-based); never substitute to Met or Cys (`exclude_met`, `exclude_cys`); never edit a position
+  where the seed has a Cys (`protect_wt_cys`, so a Cys is neither added nor removed; added 28 Oct 2026 after the 5-seed test showed Cys removals); per seed
+  take the 3 positions with the largest best-gain (no minimum gain: a negative best-gain is still chosen) and at each the 3 allowed substitutions with the
+  largest log-odds: up to 9 single mutants. Length unchanged, the 20 canonical amino acids only.
+- **Top-up:** after dropping duplicates, anything in TRAIN and anything seen earlier in the run, if fewer than `n_candidates` remain, double mutants
+  (two of the seed's chosen singles at different sites; best summed log-odds first, not re-scored) are added until the target or none are left.
+- **Same composition (added 28 Oct 2026, `drop_same_composition: true`):** a candidate whose amino-acid composition equals its seed's is dropped. Only a swap can do this
+  (a double mutant whose two residues exchange places); the composition-based regressor cannot tell it from the seed and returns the seed's own value. The next
+  double fills its place, so the budget is still met. The random baseline redraws it. `rule_violations` checks it too.
+- **Seeds:** rule `diverse_potent` (existing), `n_seeds: 100`, then three placeholder filters on the TRAIN seeds, applied in this order: `seed_min_net_charge: 1`
+  (K + R - D - E), `seed_max_cys_fraction: 0.15`, `seed_max_cys_count: 1` (each null = off; a missing `seed_max_cys_count` means 1); peptides with
+  non-canonical residues are always dropped. The loop logs how many peptides each filter removed (in order, and how many fail each filter on its own)
+  and the length distribution (min / median / max) of the eligible seeds and of the chosen seeds.
+  Loop 2+: the previous loop's 20 winners are the first seeds (not filtered), then TRAIN seeds fill up to `n_seeds`.
+- **Output:** `candidates.csv` (`loopN_candidates.csv` in a loop) with `sequence, seed, positions, wt, mut, esm_logodds, n_mut`; for a double,
+  positions / wt / mut are `7;12` / `A;K` / `L;R` and `esm_logodds` is the sum of the two single log-odds. `esm_lm.rule_violations` re-checks a table
+  against the rules independently of the generator.
+
+## V1 generator (de novo sequence VAE)
+`ampdesign/generators/vae.py` (model, training, sampling), `vae_diagnostics.py` (statistics), `scripts/train_vae.py`, `scripts/vae_diagnostics.py`; settings under `vae:` in
+`config.yaml`. The outputs are computational candidates: nothing has been synthesised or tested. No LLM is involved in V1 itself.
+- **Model:** unconditional; embedding + bidirectional GRU encoder -> latent of 32 dimensions -> GRU decoder (the latent is the initial state and is also fed at every step).
+  KL annealing: beta rises linearly to `beta_max` over `anneal_epochs`.
+- **Data:** the TRAIN file only (1,580 peptides, lengths 5-50, canonical residues; the script stops, it never drops rows). The pMIC label is not used. The test file is never read.
+- **Epoch count:** 10% of TRAIN is held out ONLY to choose the number of epochs (the epoch after the annealing with the lowest held-out loss `rec + beta_max * KL`, both with
+  z = the posterior mean); then the model is trained again from scratch on ALL of TRAIN for that many epochs, because the generator uses the entire training set.
+  `vae.epochs: <integer>` skips the search.
+- **Sampling:** (a) z from the standard normal prior; (b) loop 2+: the previous winners are encoded and `z = mu(winner) + sigma * N(0, I)` is decoded (`noise` = sigma;
+  `near_fraction` of the draws). Filters: length 5-50, canonical residues, no duplicates, nothing in TRAIN or already seen. The V2 edit rules (position 0, Met, Cys) do not apply.
+  `generator.last_stats` counts every draw and what removed it; the loop logs it.
+- **Diagnostics** (`vae_diagnostics.py`, 1,000 samples vs TRAIN): exact TRAIN copies (memorisation), uniqueness, validity, nearest-TRAIN identity (our identity), length,
+  amino-acid composition (total variation), net charge, and posterior collapse (reconstruction accuracy and KL per epoch, active latent units, token accuracy with the
+  posterior mean vs a random prior z). The collapse thresholds are placeholders.
+- **First real run (28 Oct 2026, `runs/v1_vae/`):** epoch search chose 46 epochs (held-out loss rises afterwards), 338 s on CPU; of 1,000 prior draws 0 of 980 valid ones were
+  exact TRAIN copies and all were unique; nearest-TRAIN identity median 0.33 (random peptides with TRAIN's composition 0.25, natural held-out peptides 0.67); length, composition and
+  net charge are close to TRAIN; KL only 1.8 nats per sequence and perturbed decodes around a source are barely related to it (a weak latent). Nothing was tuned afterwards.
+- **Placeholders:** everything in `vae:` except `latent` 32, `holdout` 0.10 and `min_len` / `max_len` 5 / 50: `hidden` 128, `emb` 32, `batch_size` 64, `lr` 1e-3, `clip` 1.0,
+  `beta_max` 1.0, `anneal_epochs` 20, `max_epochs` 100, `seed` 42, `temperature` 1.0, `noise` 0.5, `near_fraction` 0.5, `active_unit_threshold` 0.01, `device` cpu.
+
+## Random-edit baseline for V2
+`RandomEditGenerator` in the same file, run with `scripts/run_loop.py --version random --match-candidates <V2 loop1_candidates.csv>` (one loop only).
+It exists so that V2's candidates can be compared with candidates that are made the same way except for the choice of edits.
+- **Same as V2:** the seeds (it refuses to run if a seed of the V2 table is missing), the candidate budget, and the mix: for every seed exactly as many single
+  and as many double mutants as V2 made for that seed. The same rules: no edit at position 0 or at a seed's Cys, no substitution to Met or Cys, length
+  unchanged, canonical residues only, no duplicates, nothing in TRAIN, nothing equal to a seed, and never the seed's amino-acid composition (a swap is redrawn).
+- **Different:** each site is drawn uniformly among the allowed positions and the new residue uniformly among the 18 allowed amino acids (20 minus Met and Cys)
+  other than the residue already there; a double is two different sites drawn without replacement. Seeded RNG (`esm2.random_baseline_seed: 42`, a
+  placeholder), mixed with the seed sequence so a seed's draws do not depend on the other seeds. A draw that is a duplicate / known / a seed is redrawn.
+- **esm_logodds** is filled with the same frozen ESM2 and the same formula as V2 (a double = sum of the two single log-odds in the wild-type context) so the
+  two sets can be compared; the log-odds never influence what is drawn. Nothing is trained.
+- `run_loop.py --macamp` replaces steps 3-6 of the loop with the MAC-AMP port (`macamp_round`: Macrel, ToxinPred 3, regressor -> Sa, ESMFold, reviewers, Stage-0
+  score r); `scripts/summarize_v2_vs_random.py` summarises one V2 and one random run (top-20 tables, Sc per batch, stage timings, and how much of the variance of
+  `pmic_pred` lies between seed families and within them).
+- Selection (Sa, the shortlist, r) and evaluation (`pmic_pred`) use the SAME regressor, so such a comparison does not show that V2 is better than random.
+
+## Your own features (Pfeature, Ankh, ESM3)
+Write a module the project can import (put it in this folder), e.g. `my_features.py`:
+```python
+def make_featurizer():
+    def featurize(seqs):          # list[str] -> 2-D numpy array, the same code you used for your scores
+        ...
+    return featurize
+```
+and set in `config.yaml`: `regressor: {featurizer: custom, custom: "my_features:make_featurizer", estimator: ETR}`.
+`train_regressor.py` stores the featurizer name with the model and `run_loop.py` refuses to run if the config says something else.
+
+Your Pfeature descriptors are already wrapped in `pfeature_features.py` (settings copied from `tool.ipynb`). Point it at your
+Pfeature copy and run the check that reproduces the recorded Extra Trees row (PAAC + Length + SOC, CV 0.5164, test 0.5143):
+```
+$env:PFEATURE_PARENT = "C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\tool"     # the folder that contains the Pfeature package
+python scripts/train_regressor.py --config configs/repro_paac_soc_etr.yaml
+```
+Column order changes Extra Trees' result a little (about 0.005 CV, 0.01 test), so keep the order given in the factory.
+Ankh and ESM3 extraction is not built in on purpose: it was never run here.
+
+## Independent check of the finalists
+Set `loop.finalist_check: "module:function"` where the function takes `list[str]` and returns predicted pMIC (higher = more potent)
+from a predictor that is not the loop's regressor (the paper used APEX 1.1). It runs on the finalists only; `indep_pred` and
+the Spearman correlation with the regressor are written to the outputs. It is never used to select.
+
+## MAC-AMP port (module 1, module 2, Stage-0 ranking)
+`ampdesign/macamp_port/` holds the upstream code that is needed (each file says which upstream file and function it comes from and what was
+changed); `ampdesign/macamp_round.py` chains it. The generators and the agent-written scorer are untouched and parked; `review_simple.py` is
+our earlier simplified review, kept under that name.
+
+- **pMIC to MIC, in one place (`macamp_port/boundary.py`):** pMIC = -log10(MIC in uM), higher = more potent. Upstream wants MIC in ug/mL, lower =
+  better: `MIC[ug/mL] = 10^(-pMIC) x MW / 1000`, MW from ProtParam per peptide. The converted MIC is what the reviewers see and what the Hill
+  score `Sa = 1 / (1 + MIC)` uses; the reviewer prompt's "unit: ug/mL" line is left as it is.
+- **Ranking:** `r = clip01( sqrt(Sa) * sqrt(Sb) * sigmoid(6 * ((Sc + 1) / 2 - 0.52)) )`. Sa (Hill, from our regressor) and Sb (Macrel) are per
+  peptide. Sc is the Area Chair's MetaScore, one number per review batch of 10, in [-1, 1], shared by the batch (as upstream does). So inside a
+  batch the order is by sqrt(Sa * Sb) alone, and toxicity and structure only reach the score through the reviewers' Sc.
+- **Reviewers (default `qwen_gemini_reviewers_gemini_ac`):** two reviewers, Qwen (Ollama) and Gemini, and Gemini as Area Chair. The Area
+  Chair's disagreement penalty (gamma = clip(1 - 0.6 D, 0.6, 1)) applies only when 3 or more reviewers gave a score, so with two reviewers it
+  never fires: Sc is the plain mean of the two reviewers' scores and the Area Chair only writes the comments. **This review is not
+  disagreement-aware; do not describe it that way.** (Gemini is also the chair, so the two reviewers and the chair are not three independent
+  opinions; the Area Chair prompt still says "three independent reviewers" because the upstream prompt text is unchanged.) The penalty is also
+  driven by the `[Dist]` groups in the Area Chair's text: if the Area Chair call fails there are no groups and no penalty, even with 3 reviewers.
+  `macamp_round` now flags every failed reviewer / Area Chair call in the batch file, the summary (`llm_failures`) and the log.
+  With the old three-Qwen mode (`qwen_reviewers_gemini_ac`) a 3-reviewer panel can lose up to 40% on a dimension; those three are one model
+  sampled three times, not independent reviewers. A Dist group in which every reviewer picked a neutral state counts as maximal disagreement
+  (upstream's `1 - |mean|`). Gamma multiplies the dimension's mean score, so for a negative mean the "penalty" moves the score toward zero, i.e. up.
+- **Rescoring (`macamp.rescore_reviewer_scores: true`):** each reviewer's `[Score_*]` is recomputed from its own tags (upstream did this only for
+  Perplexity), because Qwen's own arithmetic was wrong in the one real test. Qwen's thinking stays off (`macamp.ollama.think: false`).
+- **Toxicity:** the ToxinPred 3 Hybrid Score (`toxicity`, plus `tox_failed`) and `tox_flag` (`toxicity >= macamp.tox_flag_threshold`, default 0.38,
+  the threshold the ported `toxinpred3_predict` uses; empty if the tool failed) are written to the scored, shortlist and top tables. The ranking
+  stays MAC-AMP-faithful: Stage 0 does not use toxicity, so a toxic peptide can rank high. `macamp.tox_filter` (default `false`) removes flagged
+  peptides from the final top-N when `true` (the next best take their places; `rank` keeps its gaps; peptides with no ToxinPred 3 value are not
+  removed). The hybrid score is the ML score plus a motif term (-0.5 for a non-toxin motif, clipped at 0), so a 0.00 does not mean the ML model
+  found the peptide non-toxic (e.g. ML 0.46 with a non-toxin motif gives 0.00; ML 0.895 with one gives 0.395, which is flagged).
+- **Missing Foldseek similarity (deviation, 27 Oct 2026):** Foldseek is not installed here, so similarity is missing for every peptide. The
+  reviewers used to get `null` and misread it (Gemini scored Orig +0.83 as "low homology", Qwen claimed "high similarity"). Now `sim_score` is the
+  text `"foldseek_similarity: not available"` for a missing value (numbers pass through unchanged), the reviewer prompt has a new provision 4
+  ("do not infer it; score Orig only from batch diversity and low-complexity / k-mer evidence"), and the round logs how many shortlisted peptides
+  had no similarity (`no_similarity` in the summary and per batch).
+- **Review repeats (deviation, 28 Oct 2026):** `macamp.review_repeats` (default 1 = one review per batch, the faithful behaviour). With N > 1 every
+  review batch is reviewed N times with fresh LLM calls and the batch's Sc is the mean of the N values; every Sc is stored in the batch json
+  (`Sc_repeats`, their sd in `Sc_sd`, every review in full under `repeats`). It costs N times the LLM calls. Why it exists: Sc is built from sampled
+  LLM text and moved by up to 0.47 between two runs of the same batch (Part B). It reduces that noise; it does not make the reviews independent
+  or disagreement-aware.
+- **Batch composition (deviation, 27 Oct 2026):** the shortlist is shuffled with a seeded RNG (`macamp.batch_shuffle_seed`, default 42; `null` =
+  off) before it is cut into review batches of 10. Before, batch 0 held the best 10 by pre-score, so the batch-level Sc noise fell systematically on
+  the best peptides. Each batch file lists the pre-score rank of its members (`prescore_ranks`).
+- **Gemini model:** `gemini-2.5-flash` (set in `config.yaml`; not yet Tanish's choice). With the key we tested (25-26 Oct 2026) `gemini-2.5-pro`
+  answered 404 ("no longer available to new users"), the 3.1 pro models 429 (quota), `gemini-3.5-flash` 503 ("high demand") on 6 of 6 Area Chair
+  attempts, and `gemini-2.5-flash` answered every call.
+- **Reviewer prompt (deviation, 27 Oct 2026):** line 141 of `INDEPENDENT_REVIEWER_AGENT_en.txt` said "the free-text Chinese comment" (an upstream
+  translation leftover; Gemini then wrote its comments in Chinese, Qwen did not). The word is now "English". Together with the new provision 4
+  above, that is the only difference to the upstream prompt (a test rebuilds our prompt from the upstream file and compares). The Area Chair
+  prompt and `CoreWordList_en.json` are still byte-identical copies.
+- **Qwen via Ollama:** `<think>` blocks are stripped before parsing; `num_ctx` is set to 16384 because the two prompts are ~5k and ~7k tokens and
+  Ollama's default window is 4096; `think` can be switched off in `config.yaml` (`macamp.ollama.think`).
+- **Tools:** Macrel's model needs scikit-learn 1.2.2 and ToxinPred3's hybrid model needs perl and a POSIX shell, so both run from a separate
+  venv (`AMPTOOLS_PYTHON`, `TOXINPRED3_CMD`, `AMP_TOOLS_PATH`); Foldseek has no Windows build (`FOLDSEEK_WSL=1`). `scripts/check_real_tools.py`
+  runs every tool on 5 peptides and prints the output or the error; `scripts/run_macamp_round.py` runs a round on a CSV of candidates.
+
+## Windows notes
+Developed and tested on Windows 11 / Python 3.11. Macrel is normally a Linux (conda) tool; ToxinPred 3, Macrel and Foldseek
+command lines in `config.yaml` have not been run here: check them against your installs before enabling.
+Qwen via Ollama: `reasoning_effort: none` on a reviewer switches thinking off (much faster; scores differ).
+
+## Before trusting a number
+- The regressor is moderate (R2 about 0.5, random split). Selection favours its errors; check finalists with an independent predictor.
+- The label tails are suspect (see CLAUDE.md, "pMIC labels"): about 2.6% of peptides have pMIC < -3, and the three lowest labels imply MICs above
+  1,000 mg/mL. The data are compiled from 14 databases and are used as they are (Saloni: the data is correct and must not be preprocessed); the
+  -6.85 label traces to DRAMP18471, where the source writes "7.07 M", almost certainly a unit typo for uM. A known source-data issue, documented,
+  not corrected. The V2 seed rule is `diverse_potent` (potency order with a similarity filter), not `top_pmic`.
+- Placeholders: scoring weights, seed rule parameters (`seed_max_identity`, `seed_exclude`), number of sites and k for ESM2, shortlist size. Tool command lines and output columns in `config.yaml` must be checked against your installs.
+- Foldseek needs a reference set (`tools.foldseek.target`); which one is not decided.

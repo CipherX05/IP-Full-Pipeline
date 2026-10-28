@@ -1,0 +1,572 @@
+{
+  "candidates": 1000,
+  "shortlisted": 100,
+  "kept": 20,
+  "review": true,
+  "experiment": "qwen_gemini_reviewers_gemini_ac",
+  "batch_seed": 42,
+  "review_repeats": 2,
+  "tox": {
+    "threshold": 0.38,
+    "filter": false,
+    "flagged_in_shortlist": 41,
+    "flagged_in_top": 7,
+    "failed_in_top": 0,
+    "removed_by_filter": 0
+  },
+  "no_similarity": 100,
+  "batches": [
+    {
+      "batch": 0,
+      "size": 10,
+      "Sc": 0.2125,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.7635000000000001,
+        "Safe": -0.22100000000000003,
+        "DevStruct": 0.48174999999999996,
+        "Orig": -0.17425000000000002
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "prescore_ranks": [
+        84,
+        54,
+        71,
+        46,
+        45,
+        40,
+        23,
+        81,
+        11,
+        1
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.346,
+        0.079
+      ],
+      "seconds": 205.1,
+      "Sc_sd": 0.1887975105768082
+    },
+    {
+      "batch": 1,
+      "size": 10,
+      "Sc": 0.21400000000000002,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.5445,
+        "Safe": -0.14875000000000005,
+        "DevStruct": 0.277,
+        "Orig": 0.18375
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "prescore_ranks": [
+        19,
+        31,
+        74,
+        34,
+        91,
+        5,
+        77,
+        78,
+        13,
+        32
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.34,
+        0.088
+      ],
+      "seconds": 180.7,
+      "Sc_sd": 0.17819090885901
+    },
+    {
+      "batch": 2,
+      "size": 10,
+      "Sc": 0.179,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.7145,
+        "Safe": -0.06375,
+        "DevStruct": 0.05499999999999999,
+        "Orig": 0.008750000000000008
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [],
+      "area_chair_failed": true,
+      "prescore_ranks": [
+        56,
+        89,
+        27,
+        43,
+        70,
+        16,
+        41,
+        97,
+        10,
+        73
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.166,
+        0.192
+      ],
+      "seconds": 225.8,
+      "Sc_sd": 0.018384776310850233
+    },
+    {
+      "batch": 3,
+      "size": 10,
+      "Sc": 0.367,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.54,
+        "Safe": 0.28500000000000003,
+        "DevStruct": 0.4,
+        "Orig": 0.2425
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "prescore_ranks": [
+        12,
+        48,
+        86,
+        29,
+        94,
+        6,
+        67,
+        66,
+        36,
+        17
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.314,
+        0.42
+      ],
+      "seconds": 171.1,
+      "Sc_sd": 0.07495331880577402
+    },
+    {
+      "batch": 4,
+      "size": 10,
+      "Sc": 0.3425,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.67,
+        "Safe": 0.41000000000000003,
+        "DevStruct": 0.05149999999999999,
+        "Orig": 0.2375
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "prescore_ranks": [
+        50,
+        35,
+        8,
+        96,
+        28,
+        20,
+        82,
+        26,
+        63,
+        14
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.369,
+        0.316
+      ],
+      "seconds": 171.5,
+      "Sc_sd": 0.03747665940288701
+    },
+    {
+      "batch": 5,
+      "size": 10,
+      "Sc": 0.2665,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.6325000000000001,
+        "Safe": -0.16,
+        "DevStruct": 0.37,
+        "Orig": 0.2225
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "prescore_ranks": [
+        25,
+        4,
+        18,
+        39,
+        9,
+        79,
+        7,
+        65,
+        37,
+        90
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.394,
+        0.139
+      ],
+      "seconds": 171.7,
+      "Sc_sd": 0.18031222920256962
+    },
+    {
+      "batch": 6,
+      "size": 10,
+      "Sc": 0.4575,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.61,
+        "Safe": 0.515,
+        "DevStruct": 0.505,
+        "Orig": 0.2
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "prescore_ranks": [
+        57,
+        100,
+        55,
+        44,
+        51,
+        68,
+        47,
+        69,
+        62,
+        98
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.415,
+        0.5
+      ],
+      "seconds": 171.5,
+      "Sc_sd": 0.060104076400856556
+    },
+    {
+      "batch": 7,
+      "size": 10,
+      "Sc": 0.35050000000000003,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.5700000000000001,
+        "Safe": 0.020000000000000018,
+        "DevStruct": 0.585,
+        "Orig": 0.22749999999999998
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "prescore_ranks": [
+        80,
+        42,
+        59,
+        49,
+        99,
+        58,
+        76,
+        33,
+        95,
+        60
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.389,
+        0.312
+      ],
+      "seconds": 171.7,
+      "Sc_sd": 0.05444722215136417
+    },
+    {
+      "batch": 8,
+      "size": 10,
+      "Sc": 0.292,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.595,
+        "Safe": -0.09000000000000002,
+        "DevStruct": 0.3775,
+        "Orig": 0.28500000000000003
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "prescore_ranks": [
+        64,
+        85,
+        38,
+        30,
+        2,
+        53,
+        22,
+        3,
+        24,
+        88
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.414,
+        0.17
+      ],
+      "seconds": 173.5,
+      "Sc_sd": 0.17253405460951757
+    },
+    {
+      "batch": 9,
+      "size": 10,
+      "Sc": 0.455,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.6325000000000001,
+        "Safe": 0.51,
+        "DevStruct": 0.52,
+        "Orig": 0.1575
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "prescore_ranks": [
+        92,
+        75,
+        87,
+        83,
+        21,
+        61,
+        72,
+        15,
+        93,
+        52
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.519,
+        0.391
+      ],
+      "seconds": 176.4,
+      "Sc_sd": 0.09050966799187808
+    }
+  ],
+  "llm_failures": {
+    "batches_with_failed_reviewer": 7,
+    "batches_with_failed_area_chair": 8
+  },
+  "failed": {
+    "macrel": 0,
+    "toxinpred3": 0,
+    "structure": 0,
+    "foldseek": 100
+  },
+  "seconds_stage": {
+    "cheap_tools_all_candidates": 35.2,
+    "structure_tools_shortlist": 271.6,
+    "llm_review": 1819.6,
+    "scoring_and_writing": 0.0
+  },
+  "tool_timings": {
+    "cheap": {
+      "Biopython": 0.1371924877166748,
+      "ToxinPred3": 31.755391597747803,
+      "Macrel": 1.7617864608764648,
+      "MIC_Predict": 0.052568674087524414
+    },
+    "structure": {
+      "esmfold": 271.56619000434875
+    }
+  },
+  "seconds": 2126.4
+}

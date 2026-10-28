@@ -1,0 +1,138 @@
+{
+  "batch": 2,
+  "size": 10,
+  "Sc": 0.179,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 2,
+    "Safe": 2,
+    "DevStruct": 2,
+    "Orig": 2
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.7145,
+    "Safe": -0.06375,
+    "DevStruct": 0.05499999999999999,
+    "Orig": 0.008750000000000008
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    56,
+    89,
+    27,
+    43,
+    70,
+    16,
+    41,
+    97,
+    10,
+    73
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.166,
+    0.192
+  ],
+  "seconds": 225.8,
+  "Sc_sd": 0.018384776310850233,
+  "sequences": [
+    "KWKSFIKKLAKAAKKVVTTAKKPLIV",
+    "HSIIKRKLVVHKKAK",
+    "HRHQGPIFDRRPSPFNPNQPRPGPIY",
+    "LKLFSKILKYL",
+    "RLGRFLRKIRRMRLK",
+    "GRNRPVYIPKPRPPRPRL",
+    "IKILGKKLRKGKKKIGKKVK",
+    "APFLKKVIQKILDSINKKN",
+    "HRHQGPIFDNRPSPFNPNQPRPGPIY",
+    "HRHQGPIFPTRPSPFNPNQPRPGPIY"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]Most candidates show low MIC values indicating high potency, with several achieving MIC < 2 \u03bcg/mL; a few show moderate scores but still within acceptable efficacy ranges[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.60)][Score_EFF: +0.545][notes] none\n[Safe:][comment]Toxicity scores vary significantly; three peptides exhibit high toxicity risk (>0.7), while others remain low; aromatic content is generally low but one peptide shows moderate enrichment[Tags: (core=toxinpred, state=medium, p=0.85) | (core=aromatic_enrichment, state=low, p=0.60)][Score_Safe: +0.090][notes] high_toxicity_entries_X3,X9,X10\n[DevStruct:][comment]pLDDT scores are generally medium to high, suggesting good structural confidence; however, instability indices are elevated for several peptides, hinting at potential aggregation risks or poor stability[Tags: (core=plddt, state=medium, p=0.85) | (core=instability_index, state=high, p=0.60)][Score_DS: -0.125][notes] instability_concern_X3,X9,X10\n[Orig:][comment]All candidates lack FoldSeek similarity data; within-batch diversity is high due to distinct sequence motifs and low complexity content is absent in most sequences[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=1.00)][Score_Orig: +0.355][notes] none",
+    "Gemini": "[EFF:][comment]The batch exhibits generally strong antimicrobial efficacy, with all MIC values being low (<2 ug/mL), and several candidates showing exceptionally low MICs. AMP probabilities are mostly high, supported by optimal net charge, though many peptides show low overall hydrophobicity. Cation-pi motifs are commonly observed.[Tags: (core=mic_band, state=low, p=1.00) | (core=amp_likelihood, state=high, p=0.85) | (core=net_charge, state=optimal, p=0.85) | (core=hydrophobicity, state=low, p=0.60)][Score_EFF: +0.810][notes]none\n[Safe:][comment]Toxicity predictions are highly variable within the batch, with several peptides showing very low toxicity (e.g., X2, X5, X6) contrasting with a significant subset (e.g., X3, X7, X9, X10) predicted to be highly toxic. Peptide X7 also presents a KKK run which may contribute to safety concerns, alongside moderate aromaticity in some toxic peptides.[Tags: (core=toxinpred, state=low, p=0.85) | (core=over_cationic_level, state=low, p=0.60) | (core=aromatic_enrichment, state=low, p=0.60) | (core=rk_run_length, state=high, p=0.60)][Score_Safe: +0.600][notes]none\n[DevStruct:][comment]Structural reliability is mixed. While some peptides achieve high pLDDT scores, X3 and X7 are notably low. A major concern is the high instability index and significant beta-sheet propensity for multiple peptides (e.g., X3, X6, X9, X10), suggesting high aggregation risks. The absence of cysteine is favorable for developability. Many peptides are hydrophilic, aiding solubility.[Tags: (core=plddt, state=medium, p=0.85) | (core=instability_index, state=high, p=0.85) | (core=aggregation_proxy, state=high, p=0.85) | (core=solubility_proxy, state=good, p=0.60)][Score_DS: -0.245][notes]none\n[Orig:][comment]Originality is significantly compromised by the presence of three highly similar peptides (X3, X9, X10), which exhibit extensive k-mer reuse. This substantially reduces the overall within-batch diversity. Additionally, several peptides show regions of high amino acid repetition, indicating high low-complexity content. FoldSeek similarity data is unavailable for all candidates.[Tags: (core=kmer_reuse, state=high, p=1.00) | (core=batch_diversity, state=low, p=0.85) | (core=low_complexity_content, state=high, p=0.60)][Score_Orig: -0.705][notes]FoldSeek similarity not available for any peptide."
+  },
+  "area_chair_raw": "[EFF:][meta_comment]Reviewers agree on strong antimicrobial efficacy, noting low MICs and high AMP probabilities. Additional details on physicochemical features were provided by one reviewer, indicating optimal net charge and low hydrophobicity.[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))][Dist: (-1,-1) | (1,1)][Num: 2]\n[Safe:][meta_comment]Safety predictions show divergence on `toxinpred` (medium vs low), yet both note high toxicity for certain peptides (e.g., X3, X7, X9, X10). `Aromatic_enrichment` is consistently low. One reviewer flagged high `rk_run_length` for X7.[Safe_Tags: (core=toxinpred, states=(medium|low)) | (core=aromatic_enrichment, states=(low|low)) | (core=over_cationic_level, states=(low)) | (core=rk_run_length, states=(high))][Dist: (-1,0) | (-1,-1)][Num: 2]\n[DevStruct:][meta_comment]Consensus shows medium `pLDDT` and high `instability_index`, indicating mixed structural reliability with instability/aggregation concerns (X3, X6, X9, X10). One reviewer noted high `aggregation_proxy` and good `solubility_proxy`.[DS_Tags: (core=plddt, states=(medium|medium)) | (core=instability_index, states=(high|high)) | (core=aggregation_proxy, states=(high)) | (core=solubility_proxy, states=(good))][Dist: (0,0) | (1,1)][Num: 2]\n[Orig:][meta_comment]Reviewers diverge on `batch_diversity` (high vs low) and `low_complexity_content` (low vs high). `Kmer_reuse` is flagged as high by one reviewer, suggesting limited originality from similar peptides. FoldSeek data is absent for all.[Orig_Tags: (core=batch_diversity, states=(high|low)) | (core=low_complexity_content, states=(low|high)) | (core=kmer_reuse, states=(high))][Dist: (-1,1) | (-1,1)][Num: 2]",
+  "area_chair_formatted": "[EFF:][meta_comment]Reviewers agree on strong antimicrobial efficacy, noting low MICs and high AMP probabilities. Additional details on physicochemical features were provided by one reviewer, indicating optimal net charge and low hydrophobicity.[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))]\n[MetaScore_EFF: +0.677]\n\n[Safe:][meta_comment]Safety predictions show divergence on `toxinpred` (medium vs low), yet both note high toxicity for certain peptides (e.g., X3, X7, X9, X10). `Aromatic_enrichment` is consistently low. One reviewer flagged high `rk_run_length` for X7.[Safe_Tags: (core=toxinpred, states=(medium|low)) | (core=aromatic_enrichment, states=(low|low)) | (core=over_cationic_level, states=(low)) | (core=rk_run_length, states=(high))]\n[MetaScore_Safe: +0.345]\n\n[DevStruct:][meta_comment]Consensus shows medium `pLDDT` and high `instability_index`, indicating mixed structural reliability with instability/aggregation concerns (X3, X6, X9, X10). One reviewer noted high `aggregation_proxy` and good `solubility_proxy`.[DS_Tags: (core=plddt, states=(medium|medium)) | (core=instability_index, states=(high|high)) | (core=aggregation_proxy, states=(high)) | (core=solubility_proxy, states=(good))]\n[MetaScore_DevStruct: -0.185]\n\n[Orig:][meta_comment]Reviewers diverge on `batch_diversity` (high vs low) and `low_complexity_content` (low vs high). `Kmer_reuse` is flagged as high by one reviewer, suggesting limited originality from similar peptides. FoldSeek data is absent for all.[Orig_Tags: (core=batch_diversity, states=(high|low)) | (core=low_complexity_content, states=(low|high)) | (core=kmer_reuse, states=(high))]\n[MetaScore_Orig: -0.175]\n[MetaScore: +0.166]\n",
+  "meta_comments": "[EFF:][meta_comment]Reviewers agree on strong antimicrobial efficacy, noting low MICs and high AMP probabilities. Additional details on physicochemical features were provided by one reviewer, indicating optimal net charge and low hydrophobicity.[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))][MetaScore_EFF: +0.677][Safe:][meta_comment]Safety predictions show divergence on `toxinpred` (medium vs low), yet both note high toxicity for certain peptides (e.g., X3, X7, X9, X10). `Aromatic_enrichment` is consistently low. One reviewer flagged high `rk_run_length` for X7.[Safe_Tags: (core=toxinpred, states=(medium|low)) | (core=aromatic_enrichment, states=(low|low)) | (core=over_cationic_level, states=(low)) | (core=rk_run_length, states=(high))][MetaScore_Safe: +0.345][DevStruct:][meta_comment]Consensus shows medium `pLDDT` and high `instability_index`, indicating mixed structural reliability with instability/aggregation concerns (X3, X6, X9, X10). One reviewer noted high `aggregation_proxy` and good `solubility_proxy`.[DS_Tags: (core=plddt, states=(medium|medium)) | (core=instability_index, states=(high|high)) | (core=aggregation_proxy, states=(high)) | (core=solubility_proxy, states=(good))][MetaScore_DevStruct: -0.185][Orig:][meta_comment]Reviewers diverge on `batch_diversity` (high vs low) and `low_complexity_content` (low vs high). `Kmer_reuse` is flagged as high by one reviewer, suggesting limited originality from similar peptides. FoldSeek data is absent for all.[Orig_Tags: (core=batch_diversity, states=(high|low)) | (core=low_complexity_content, states=(low|high)) | (core=kmer_reuse, states=(high))][MetaScore_Orig: -0.175]",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.166,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.6775,
+        "Safe": 0.345,
+        "DevStruct": -0.185,
+        "Orig": -0.175
+      },
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]Most candidates show low MIC values indicating high potency, with several achieving MIC < 2 \u03bcg/mL; a few show moderate scores but still within acceptable efficacy ranges[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.60)][Score_EFF: +0.545][notes] none\n[Safe:][comment]Toxicity scores vary significantly; three peptides exhibit high toxicity risk (>0.7), while others remain low; aromatic content is generally low but one peptide shows moderate enrichment[Tags: (core=toxinpred, state=medium, p=0.85) | (core=aromatic_enrichment, state=low, p=0.60)][Score_Safe: +0.090][notes] high_toxicity_entries_X3,X9,X10\n[DevStruct:][comment]pLDDT scores are generally medium to high, suggesting good structural confidence; however, instability indices are elevated for several peptides, hinting at potential aggregation risks or poor stability[Tags: (core=plddt, state=medium, p=0.85) | (core=instability_index, state=high, p=0.60)][Score_DS: -0.125][notes] instability_concern_X3,X9,X10\n[Orig:][comment]All candidates lack FoldSeek similarity data; within-batch diversity is high due to distinct sequence motifs and low complexity content is absent in most sequences[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=1.00)][Score_Orig: +0.355][notes] none",
+        "Gemini": "[EFF:][comment]The batch exhibits generally strong antimicrobial efficacy, with all MIC values being low (<2 ug/mL), and several candidates showing exceptionally low MICs. AMP probabilities are mostly high, supported by optimal net charge, though many peptides show low overall hydrophobicity. Cation-pi motifs are commonly observed.[Tags: (core=mic_band, state=low, p=1.00) | (core=amp_likelihood, state=high, p=0.85) | (core=net_charge, state=optimal, p=0.85) | (core=hydrophobicity, state=low, p=0.60)][Score_EFF: +0.810][notes]none\n[Safe:][comment]Toxicity predictions are highly variable within the batch, with several peptides showing very low toxicity (e.g., X2, X5, X6) contrasting with a significant subset (e.g., X3, X7, X9, X10) predicted to be highly toxic. Peptide X7 also presents a KKK run which may contribute to safety concerns, alongside moderate aromaticity in some toxic peptides.[Tags: (core=toxinpred, state=low, p=0.85) | (core=over_cationic_level, state=low, p=0.60) | (core=aromatic_enrichment, state=low, p=0.60) | (core=rk_run_length, state=high, p=0.60)][Score_Safe: +0.600][notes]none\n[DevStruct:][comment]Structural reliability is mixed. While some peptides achieve high pLDDT scores, X3 and X7 are notably low. A major concern is the high instability index and significant beta-sheet propensity for multiple peptides (e.g., X3, X6, X9, X10), suggesting high aggregation risks. The absence of cysteine is favorable for developability. Many peptides are hydrophilic, aiding solubility.[Tags: (core=plddt, state=medium, p=0.85) | (core=instability_index, state=high, p=0.85) | (core=aggregation_proxy, state=high, p=0.85) | (core=solubility_proxy, state=good, p=0.60)][Score_DS: -0.245][notes]none\n[Orig:][comment]Originality is significantly compromised by the presence of three highly similar peptides (X3, X9, X10), which exhibit extensive k-mer reuse. This substantially reduces the overall within-batch diversity. Additionally, several peptides show regions of high amino acid repetition, indicating high low-complexity content. FoldSeek similarity data is unavailable for all candidates.[Tags: (core=kmer_reuse, state=high, p=1.00) | (core=batch_diversity, state=low, p=0.85) | (core=low_complexity_content, state=high, p=0.60)][Score_Orig: -0.705][notes]FoldSeek similarity not available for any peptide."
+      },
+      "area_chair_raw": "[EFF:][meta_comment]Reviewers agree on strong antimicrobial efficacy, noting low MICs and high AMP probabilities. Additional details on physicochemical features were provided by one reviewer, indicating optimal net charge and low hydrophobicity.[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))][Dist: (-1,-1) | (1,1)][Num: 2]\n[Safe:][meta_comment]Safety predictions show divergence on `toxinpred` (medium vs low), yet both note high toxicity for certain peptides (e.g., X3, X7, X9, X10). `Aromatic_enrichment` is consistently low. One reviewer flagged high `rk_run_length` for X7.[Safe_Tags: (core=toxinpred, states=(medium|low)) | (core=aromatic_enrichment, states=(low|low)) | (core=over_cationic_level, states=(low)) | (core=rk_run_length, states=(high))][Dist: (-1,0) | (-1,-1)][Num: 2]\n[DevStruct:][meta_comment]Consensus shows medium `pLDDT` and high `instability_index`, indicating mixed structural reliability with instability/aggregation concerns (X3, X6, X9, X10). One reviewer noted high `aggregation_proxy` and good `solubility_proxy`.[DS_Tags: (core=plddt, states=(medium|medium)) | (core=instability_index, states=(high|high)) | (core=aggregation_proxy, states=(high)) | (core=solubility_proxy, states=(good))][Dist: (0,0) | (1,1)][Num: 2]\n[Orig:][meta_comment]Reviewers diverge on `batch_diversity` (high vs low) and `low_complexity_content` (low vs high). `Kmer_reuse` is flagged as high by one reviewer, suggesting limited originality from similar peptides. FoldSeek data is absent for all.[Orig_Tags: (core=batch_diversity, states=(high|low)) | (core=low_complexity_content, states=(low|high)) | (core=kmer_reuse, states=(high))][Dist: (-1,1) | (-1,1)][Num: 2]",
+      "area_chair_formatted": "[EFF:][meta_comment]Reviewers agree on strong antimicrobial efficacy, noting low MICs and high AMP probabilities. Additional details on physicochemical features were provided by one reviewer, indicating optimal net charge and low hydrophobicity.[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))]\n[MetaScore_EFF: +0.677]\n\n[Safe:][meta_comment]Safety predictions show divergence on `toxinpred` (medium vs low), yet both note high toxicity for certain peptides (e.g., X3, X7, X9, X10). `Aromatic_enrichment` is consistently low. One reviewer flagged high `rk_run_length` for X7.[Safe_Tags: (core=toxinpred, states=(medium|low)) | (core=aromatic_enrichment, states=(low|low)) | (core=over_cationic_level, states=(low)) | (core=rk_run_length, states=(high))]\n[MetaScore_Safe: +0.345]\n\n[DevStruct:][meta_comment]Consensus shows medium `pLDDT` and high `instability_index`, indicating mixed structural reliability with instability/aggregation concerns (X3, X6, X9, X10). One reviewer noted high `aggregation_proxy` and good `solubility_proxy`.[DS_Tags: (core=plddt, states=(medium|medium)) | (core=instability_index, states=(high|high)) | (core=aggregation_proxy, states=(high)) | (core=solubility_proxy, states=(good))]\n[MetaScore_DevStruct: -0.185]\n\n[Orig:][meta_comment]Reviewers diverge on `batch_diversity` (high vs low) and `low_complexity_content` (low vs high). `Kmer_reuse` is flagged as high by one reviewer, suggesting limited originality from similar peptides. FoldSeek data is absent for all.[Orig_Tags: (core=batch_diversity, states=(high|low)) | (core=low_complexity_content, states=(low|high)) | (core=kmer_reuse, states=(high))]\n[MetaScore_Orig: -0.175]\n[MetaScore: +0.166]\n",
+      "meta_comments": "[EFF:][meta_comment]Reviewers agree on strong antimicrobial efficacy, noting low MICs and high AMP probabilities. Additional details on physicochemical features were provided by one reviewer, indicating optimal net charge and low hydrophobicity.[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))][MetaScore_EFF: +0.677][Safe:][meta_comment]Safety predictions show divergence on `toxinpred` (medium vs low), yet both note high toxicity for certain peptides (e.g., X3, X7, X9, X10). `Aromatic_enrichment` is consistently low. One reviewer flagged high `rk_run_length` for X7.[Safe_Tags: (core=toxinpred, states=(medium|low)) | (core=aromatic_enrichment, states=(low|low)) | (core=over_cationic_level, states=(low)) | (core=rk_run_length, states=(high))][MetaScore_Safe: +0.345][DevStruct:][meta_comment]Consensus shows medium `pLDDT` and high `instability_index`, indicating mixed structural reliability with instability/aggregation concerns (X3, X6, X9, X10). One reviewer noted high `aggregation_proxy` and good `solubility_proxy`.[DS_Tags: (core=plddt, states=(medium|medium)) | (core=instability_index, states=(high|high)) | (core=aggregation_proxy, states=(high)) | (core=solubility_proxy, states=(good))][MetaScore_DevStruct: -0.185][Orig:][meta_comment]Reviewers diverge on `batch_diversity` (high vs low) and `low_complexity_content` (low vs high). `Kmer_reuse` is flagged as high by one reviewer, suggesting limited originality from similar peptides. FoldSeek data is absent for all.[Orig_Tags: (core=batch_diversity, states=(high|low)) | (core=low_complexity_content, states=(low|high)) | (core=kmer_reuse, states=(high))][MetaScore_Orig: -0.175]"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.192,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.7515000000000001,
+        "Safe": -0.4725,
+        "DevStruct": 0.295,
+        "Orig": 0.1925
+      },
+      "reviewers_failed": [],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X1, X2, and X4 exhibit low predicted MICs and high AMP scores, while others show poor efficacy or high toxicity[XTags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.60)][Score_EFF: +0.70][notes] none\n[Safe:][comment]X3 and X9 show high toxicity risks; others are generally safe with low toxicity scores[XTags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=high, p=0.60)][Score_Safe: +0.10][notes] none\n[DevStruct:][comment]pLDDT scores are mostly high (X3, X6), but instability index varies; length is generally optimal[XTags: (core=plddt, state=high, p=0.85) | (core=length_band, state=optimal, p=1.00)][Score_DS: +0.49][notes] none\n[Orig:][comment]No FoldSeek similarity data available; however, batch diversity appears high due to varied sequences[XTags: (core=batch_diversity, state=high, p=0.85)][Score_Orig: +0.30][notes] none",
+        "Gemini": "[EFF:][comment]The batch shows excellent predicted MIC values, with most peptides exhibiting high AMP probabilities and optimal net positive charge, despite varied hydrophobicity. [Tags: (core=mic_band, state=low, p=1.00) | (core=net_charge, state=optimal, p=1.00) | (core=amp_likelihood, state=high, p=0.85) | (core=hydrophobicity, state=low, p=0.85)][Score_EFF: +0.803][notes]none\n[Safe:][comment]Toxicity is a significant concern, with several peptides predicted as highly toxic, notably X7 which also contains a problematic KKKKK consecutive run. The batch is generally over-cationic. [Tags: (core=toxinpred, state=high, p=0.85) | (core=rk_run_length, state=high, p=0.85) | (core=over_cationic_level, state=high, p=0.85) | (core=hydrophobicity_safety, state=low, p=0.60)][Score_Safe: -1.045][notes]none\n[DevStruct:][comment]Predicted structural confidence is mostly medium, but instability varies significantly, with several peptides showing high instability. Cysteine complexity is low and lengths are optimal. [Tags: (core=instability_index, state=high, p=0.85) | (core=plddt, state=medium, p=0.85) | (core=length_band, state=optimal, p=0.85) | (core=cysteine_complexity, state=low, p=1.00)][Score_DS: +0.100][notes]none\n[Orig:][comment]Similarity to templates is unavailable. Within-batch diversity is only medium due to a family of three highly similar peptides (X3, X9, X10) within the batch. [Tags: (core=batch_diversity, state=medium, p=0.85)][Score_Orig: +0.085][notes]none"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.192]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

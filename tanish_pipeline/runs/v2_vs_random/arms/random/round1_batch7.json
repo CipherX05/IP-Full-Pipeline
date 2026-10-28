@@ -1,0 +1,144 @@
+{
+  "batch": 7,
+  "size": 10,
+  "Sc": 0.4675,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.595,
+    "Safe": 0.5700000000000001,
+    "DevStruct": 0.4,
+    "Orig": 0.3065
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    80,
+    42,
+    59,
+    49,
+    99,
+    58,
+    76,
+    33,
+    95,
+    60
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.412,
+    0.523
+  ],
+  "seconds": 176.1,
+  "Sc_sd": 0.0784888527117068,
+  "sequences": [
+    "SFIKRSLKLIVSLVLIK",
+    "GLWQKIKGKASELVSGIVEGVK",
+    "GLWQKIKDKASELVVGIVEGVK",
+    "RFIRPRPPRLPRPRPK",
+    "APFLKKVIQKIYDSGNKKN",
+    "APFLKKVIQKILDSKNKKN",
+    "TASTAEWFKARRWQWRMKKLGA",
+    "APFLKKVIQKIADSGNKKN",
+    "RRIRPRKPRLPRPRPRPLPYPRP",
+    "GRNIPVYIPKPRPPHPRL"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]X1\u2013X3 show extremely low MIC values (\u22642.1 \u03bcg/mL) with high AMP scores; however, X4 and X8 display very high MICs (>96 \u03bcg/mL), indicating inconsistent activity across the batch[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]Most peptides exhibit low toxicity scores (\u22640.1); however, X4 and X9 show elevated toxicity risks (>0.4), suggesting a safety concern for these specific candidates[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=medium, p=0.60)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]pLDDT scores are generally high for most candidates, indicating reliable structural confidence; X4 and X9 show slightly lower pLDDT but remain within acceptable ranges for developability[Tags: (core=plddt, state=high, p=0.85) | (core=plddt, state=medium, p=0.60)][Score_DS: +0.400][notes] none\n[Orig:][comment]Since FoldSeek similarity is unavailable for all entries, novelty relies on batch diversity; the sequences show distinct physicochemical profiles and low-complexity patterns, supporting moderate within-batch diversity[Tags: (core=batch_diversity, state=medium, p=0.85) | (core=low_complexity_content, state=low, p=0.60)][Score_Orig: +0.145][notes] none",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.412]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.412,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.595,
+        "Safe": 0.51,
+        "DevStruct": 0.4,
+        "Orig": 0.145
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X1\u2013X3 show extremely low MIC values (\u22642.1 \u03bcg/mL) with high AMP scores; however, X4 and X8 display very high MICs (>96 \u03bcg/mL), indicating inconsistent activity across the batch[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]Most peptides exhibit low toxicity scores (\u22640.1); however, X4 and X9 show elevated toxicity risks (>0.4), suggesting a safety concern for these specific candidates[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=medium, p=0.60)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]pLDDT scores are generally high for most candidates, indicating reliable structural confidence; X4 and X9 show slightly lower pLDDT but remain within acceptable ranges for developability[Tags: (core=plddt, state=high, p=0.85) | (core=plddt, state=medium, p=0.60)][Score_DS: +0.400][notes] none\n[Orig:][comment]Since FoldSeek similarity is unavailable for all entries, novelty relies on batch diversity; the sequences show distinct physicochemical profiles and low-complexity patterns, supporting moderate within-batch diversity[Tags: (core=batch_diversity, state=medium, p=0.85) | (core=low_complexity_content, state=low, p=0.60)][Score_Orig: +0.145][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.412]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.523,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.595,
+        "Safe": 0.63,
+        "DevStruct": 0.4,
+        "Orig": 0.468
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]Most candidates show low MIC and high AMP likelihood, with X1-X7 performing best; however, X4/X9/X10 exhibit higher MIC values indicating lower potency[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]Toxicity is generally low across the batch, but X5/X9 show moderate risk; overall hydrophobicity is balanced for most sequences[Tags: (core=toxinpred, state=low, p=0.85) | (core=hydrophobicity_safety, state=balanced, p=0.60)][Score_Safe: +0.630][notes] none\n[DevStruct:][comment]pLDDT scores are high for most sequences (X1-X3), suggesting good structural confidence; however, X9/X10 show lower pLDDT and higher instability indices[Tags: (core=plddt, state=high, p=0.85) | (core=instability_index, state=medium, p=0.60)][Score_DS: +0.400][notes] none\n[Orig:][comment]FoldSeek similarity unavailable for all sequences; within-batch diversity is high with low k-mer reuse and minimal template motif overlap[Tags: (core=batch_diversity, state=high, p=0.85) | (core=kmer_reuse, state=low, p=0.85)][Score_Orig: +0.468][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.523]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

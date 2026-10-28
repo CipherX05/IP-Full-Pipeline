@@ -1,0 +1,40 @@
+{
+  "n_train_with_pmic_ge_0.5": 75,
+  "n_used": 75,
+  "seed": 42,
+  "shuffles_identical_to_original": 0,
+  "mean_sb_original": 0.7037623762376238,
+  "mean_sb_shuffled": 0.5586974697469748,
+  "median_sb_original": 0.7425742574257426,
+  "median_sb_shuffled": 0.594059405940594,
+  "frac_sb_ge_0.5_original": 0.88,
+  "frac_sb_ge_0.5_shuffled": 0.68,
+  "auc_original_vs_shuffled": 0.7112,
+  "auc_95ci": [
+    0.6344822222222222,
+    0.7926511111111111
+  ],
+  "paired_frac_original_higher": 0.8133333333333334,
+  "paired_mean_difference": 0.14506490649064904,
+  "auc_over_10_other_shuffles": {
+    "mean": 0.7139111111111112,
+    "min": 0.6863999999999999,
+    "max": 0.7425777777777778
+  },
+  "mean_sb_shuffled_over_10_other_shuffles": {
+    "mean": 0.5533434543454345,
+    "min": 0.5326952695269528,
+    "max": 0.5771859185918591
+  },
+  "context_vs_least_potent_train": {
+    "n": 75,
+    "pmic_max_of_these": -2.7,
+    "mean_sb": 0.3082068206820682,
+    "auc_amps_vs_these": 0.8868444444444444,
+    "auc_95ci": [
+      0.8198200000000002,
+      0.9408977777777777
+    ]
+  },
+  "suspect_top_label_family_in_sample": 5
+}

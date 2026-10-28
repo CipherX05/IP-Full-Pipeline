@@ -1,0 +1,157 @@
+﻿{
+  "peptides": [
+    "SCTTCECCCSCS",
+    "KLLKLLKLLKLLKLWK",
+    "VGEDSIDRAMMNGLTPFYL",
+    "KKLALKALKLWLLALKKLALLALKK",
+    "PDENK"
+  ],
+  "tools": {
+    "ProtParam": {
+      "status": "ok",
+      "seconds": 0.0,
+      "output": [
+        {
+          "sequence": "SCTTCECCCSCS",
+          "MW": 1229.43,
+          "gravy": 0.642,
+          "charge_7.4": -1.89,
+          "instability": 127.3
+        },
+        {
+          "sequence": "KLLKLLKLLKLLKLWK",
+          "MW": 1991.68,
+          "gravy": 0.619,
+          "charge_7.4": 5.54,
+          "instability": -23.6
+        },
+        {
+          "sequence": "VGEDSIDRAMMNGLTPFYL",
+          "MW": 2129.41,
+          "gravy": 0.053,
+          "charge_7.4": -2.48,
+          "instability": 35.2
+        },
+        {
+          "sequence": "KKLALKALKLWLLALKKLALLALKK",
+          "MW": 2829.73,
+          "gravy": 0.748,
+          "charge_7.4": 7.54,
+          "instability": 0.2
+        },
+        {
+          "sequence": "PDENK",
+          "MW": 601.61,
+          "gravy": -3.2,
+          "charge_7.4": -1.1,
+          "instability": 40.3
+        }
+      ]
+    },
+    "Macrel (AMP probability, Sb)": {
+      "status": "ok",
+      "seconds": 1.6,
+      "output": [
+        0.44554455445544555,
+        0.8910891089108911,
+        0.09900990099009901,
+        0.6831683168316832,
+        0.2871287128712871
+      ]
+    },
+    "ToxinPred3 (model 2, threshold 0.38, Hybrid Score)": {
+      "status": "ok",
+      "seconds": 6.1,
+      "output": [
+        0.935,
+        0.955,
+        0.13,
+        0.395,
+        0.33
+      ]
+    },
+    "pMIC regressor -> MIC (ug/mL) -> Hill Sa": {
+      "status": "ok",
+      "seconds": 0.2,
+      "output": [
+        {
+          "sequence": "SCTTCECCCSCS",
+          "pMIC_pred": 3.0,
+          "MW": 1229.4,
+          "MIC_ug_per_ml": 0.001,
+          "Sa": 0.9988
+        },
+        {
+          "sequence": "KLLKLLKLLKLLKLWK",
+          "pMIC_pred": 0.11,
+          "MW": 1991.7,
+          "MIC_ug_per_ml": 1.546,
+          "Sa": 0.3928
+        },
+        {
+          "sequence": "VGEDSIDRAMMNGLTPFYL",
+          "pMIC_pred": -0.93,
+          "MW": 2129.4,
+          "MIC_ug_per_ml": 18.124,
+          "Sa": 0.0523
+        },
+        {
+          "sequence": "KKLALKALKLWLLALKKLALLALKK",
+          "pMIC_pred": -6.18,
+          "MW": 2829.7,
+          "MIC_ug_per_ml": 4282964.677,
+          "Sa": 0.0
+        },
+        {
+          "sequence": "PDENK",
+          "pMIC_pred": -4.08,
+          "MW": 601.6,
+          "MIC_ug_per_ml": 7232.905,
+          "Sa": 0.0001
+        }
+      ]
+    },
+    "ESMFold (pLDDT 0-1)": {
+      "status": "ok",
+      "seconds": 44.6,
+      "output": [
+        0.5491,
+        0.8262,
+        0.6073,
+        0.882,
+        0.671
+      ]
+    },
+    "Foldseek templates: ESMFold of the 10 most potent training peptides": {
+      "status": "ok",
+      "seconds": 26.1,
+      "output": {
+        "ref_pdbs": "C:\\Users\\tanis\\AppData\\Local\\Temp\\real_tools_lud42357\\templates\\ref_pdbs",
+        "files": [
+          "template_01.pdb",
+          "template_02.pdb",
+          "template_03.pdb",
+          "template_04.pdb",
+          "template_05.pdb",
+          "template_06.pdb",
+          "template_07.pdb",
+          "template_08.pdb",
+          "template_09.pdb",
+          "template_10.pdb",
+          "templates.csv"
+        ]
+      }
+    },
+    "Foldseek (similarity to the templates)": {
+      "status": "ERROR",
+      "seconds": 0.0,
+      "error": "FileNotFoundError: [WinError 2] The system cannot find the file specified",
+      "traceback_tail": [
+        "  File \"C:\\Users\\tanis\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\subprocess.py\", line 1538, in _execute_child",
+        "    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,",
+        "                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "FileNotFoundError: [WinError 2] The system cannot find the file specified"
+      ]
+    }
+  }
+}

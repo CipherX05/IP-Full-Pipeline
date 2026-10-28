@@ -1,0 +1,25 @@
+TRAIN: 1580 peptides, length 5 to 50 (median 20), 0 non-canonical, 0 outside 5-50
+epoch search: 1422 sequences to fit, 158 held out (used only to choose the epoch count), up to 100 epochs
+epoch 1/100: beta 0.05  train rec 62.17 kl 6.04 acc 0.179 active 32  | val loss 68.39 acc 0.175
+epoch 10/100: beta 0.50  train rec 50.25 kl 4.74 acc 0.321 active 32  | val loss 56.43 acc 0.298
+epoch 20/100: beta 1.00  train rec 46.07 kl 2.37 acc 0.388 active 32  | val loss 51.70 acc 0.338
+epoch 30/100: beta 1.00  train rec 41.50 kl 1.95 acc 0.462 active 32  | val loss 49.39 acc 0.385
+epoch 40/100: beta 1.00  train rec 37.52 kl 1.73 acc 0.519 active 32  | val loss 48.47 acc 0.405
+epoch 50/100: beta 1.00  train rec 33.93 kl 1.61 acc 0.566 active 29  | val loss 48.31 acc 0.416
+epoch 60/100: beta 1.00  train rec 31.08 kl 1.47 acc 0.601 active 26  | val loss 48.85 acc 0.415
+epoch 70/100: beta 1.00  train rec 28.57 kl 1.43 acc 0.638 active 25  | val loss 49.69 acc 0.426
+epoch 80/100: beta 1.00  train rec 26.55 kl 1.30 acc 0.662 active 22  | val loss 51.12 acc 0.423
+epoch 90/100: beta 1.00  train rec 24.70 kl 1.31 acc 0.689 active 17  | val loss 52.44 acc 0.426
+epoch 100/100: beta 1.00  train rec 23.29 kl 1.22 acc 0.705 active 16  | val loss 53.81 acc 0.425
+epoch count chosen: 46 (held-out loss 48.207)
+epoch 1/46: beta 0.05  train rec 61.82 kl 5.20 acc 0.183 active 32
+epoch 10/46: beta 0.50  train rec 49.45 kl 4.99 acc 0.331 active 32
+epoch 20/46: beta 1.00  train rec 45.09 kl 2.59 acc 0.405 active 32
+epoch 30/46: beta 1.00  train rec 40.78 kl 2.21 acc 0.470 active 32
+epoch 40/46: beta 1.00  train rec 36.67 kl 1.98 acc 0.527 active 32
+epoch 46/46: beta 1.00  train rec 34.64 kl 1.83 acc 0.553 active 32
+epochs chosen: 46 (searched up to 100 on 158 held-out peptides)
+final model on all 1580 TRAIN peptides: rec 34.64 nats, KL 1.83 nats, token accuracy 0.553, active latent units 32/32
+training time: epoch search 225.9 s + final model 112.2 s = 338.1 s on cpu
+saved C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\runs\v1_vae\vae.pt
+exit 0

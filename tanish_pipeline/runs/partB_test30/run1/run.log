@@ -1,0 +1,49 @@
+round 1: 30 candidates, cheap tools done, shortlist 30
+Loading weights:   0%|          | 0/4533 [00:00<?, ?it/s]Loading weights:   2%|▏         | 73/4533 [00:00<00:09, 494.82it/s]Loading weights:   3%|▎         | 123/4533 [00:00<00:16, 273.66it/s]Loading weights:   3%|▎         | 155/4533 [00:00<00:21, 200.49it/s]Loading weights:   4%|▍         | 178/4533 [00:01<00:31, 136.21it/s]Loading weights:   5%|▍         | 209/4533 [00:01<00:31, 139.46it/s]Loading weights:   5%|▍         | 226/4533 [00:01<00:36, 118.63it/s]Loading weights:   5%|▌         | 248/4533 [00:01<00:31, 135.44it/s]Loading weights:   6%|▌         | 277/4533 [00:01<00:26, 160.25it/s]Loading weights:   7%|▋         | 296/4533 [00:01<00:32, 130.25it/s]Loading weights:   7%|▋         | 312/4533 [00:02<00:33, 126.88it/s]Loading weights:   7%|▋         | 330/4533 [00:02<00:34, 120.45it/s]Loading weights:   8%|▊         | 345/4533 [00:02<00:34, 122.18it/s]Loading weights:   8%|▊         | 362/4533 [00:02<00:32, 129.21it/s]Loading weights:   8%|▊         | 381/4533 [00:02<00:39, 105.48it/s]Loading weights:   9%|▉         | 413/4533 [00:02<00:30, 135.85it/s]Loading weights:   9%|▉         | 430/4533 [00:02<00:31, 128.30it/s]Loading weights:  10%|▉         | 444/4533 [00:03<00:36, 112.71it/s]Loading weights:  10%|█         | 456/4533 [00:04<02:09, 31.46it/s] Loading weights:  12%|█▏        | 566/4533 [00:04<00:39, 100.78it/s]Loading weights:  13%|█▎        | 587/4533 [00:04<00:38, 102.74it/s]Loading weights:  13%|█▎        | 605/4533 [00:05<00:47, 82.58it/s] Loading weights:  16%|█▌        | 711/4533 [00:05<00:21, 180.55it/s]Loading weights:  46%|████▋     | 2100/4533 [00:05<00:01, 1896.90it/s]Loading weights:  90%|████████▉ | 4058/4533 [00:05<00:00, 4575.33it/s]Loading weights: 100%|██████████| 4533/4533 [00:05<00:00, 791.34it/s] 
+[1mEsmForProteinFolding LOAD REPORT[0m from: facebook/esmfold_v1
+Key                                | Status     | 
+-----------------------------------+------------+-
+esm.embeddings.position_ids        | UNEXPECTED | 
+esm.contact_head.regression.weight | MISSING    | 
+esm.contact_head.regression.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Foldseek comparison failed: [WinError 2] The system cannot find the file specified
+round 1: similarity not available for 30 of 30 shortlisted peptides (Foldseek missing or failed: the reviewers get 'foldseek_similarity: not available' and are told not to infer it)
+round 1: batch 0 Sc=-0.040 responders={'EFF': 2, 'Safe': 2, 'DevStruct': 2, 'Orig': 2} penalty_applied=False
+round 1: batch 1 Sc=+0.142 responders={'EFF': 2, 'Safe': 2, 'DevStruct': 2, 'Orig': 2} penalty_applied=False
+round 1: batch 2 Sc=+0.517 responders={'EFF': 2, 'Safe': 2, 'DevStruct': 2, 'Orig': 2} penalty_applied=False
+round 1: tox_flag (ToxinPred 3 >= 0.38): 15 of 30 shortlisted, 15 of the 30 kept; tox_filter off: ranking unchanged
+ rank                                         sequence  pmic_pred  mic_ug_ml       Sa       Sb  toxicity  tox_flag  plddt  similarity  batch     Sc        g        r
+    1          ATCDLASIWNVNHALCAAHCIARRYRGGYCNSKAVCVCR    0.08040   3.549149 0.219821 0.831683     0.730      True 0.7701        -1.0      0 -0.040 0.440286 0.188256
+    2                                  FKRLKKLFSKIWNWK   -0.65060   9.046588 0.099536 0.831683     0.270     False 0.7365        -1.0      1  0.142 0.575909 0.165700
+    3                                 LKKLLKLAKKLLKLAG   -0.85000  12.589820 0.073584 0.970297     0.865      True 0.8601        -1.0      1  0.142 0.575909 0.153886
+    4                                 LKKLLKLLKKLAKLAG   -0.85000  12.589820 0.073584 0.970297     0.865      True 0.8589        -1.0      1  0.142 0.575909 0.153886
+    5                        FKCRRWQRNMRKVRGPPVSCIKRDS   -0.57270  11.606942 0.079321 0.445545     0.070     False 0.5661        -1.0      2  0.517 0.807057 0.151721
+    6                                     STLHLVLRLRGG   -0.79720   8.284963 0.107701 0.306931     0.000     False 0.6144        -1.0      2  0.517 0.807057 0.146735
+    7                         FLPIIASVAAKVFSKIFCAISKKC   -0.77550  15.416918 0.060913 0.990099     0.000     False 0.7992        -1.0      1  0.142 0.575909 0.141432
+    8                        SMLSVLKNLGKVGLGFVACKIKKQC   -1.17080  39.495830 0.024694 0.861386     0.430      True 0.6472        -1.0      2  0.517 0.807057 0.117706
+    9                     IPCGESCVWIPCITAIAGCSCKNKVCYT   -0.83350  20.198253 0.047174 0.861386     0.500      True 0.6537        -1.0      1  0.142 0.575909 0.116092
+   10               KWLNALLHHGLNCAKGVLAALLHHGLNCAKGVLA   -0.79560  22.218457 0.043069 0.396040     0.405      True 0.7601        -1.0      2  0.517 0.807057 0.105404
+   11                                    WFKFFKKFFKKWK   -1.27030  35.317231 0.027535 0.772277     0.310     False 0.6948        -1.0      1  0.142 0.575909 0.083982
+   12                        SKCYQWQRRMRKLGAPSITCIRRTS   -0.95420  27.236451 0.035415 0.287129     0.025     False 0.7258        -1.0      2  0.517 0.807057 0.081384
+   13                          GIGKFLHSAKKFGKAFAGEIMNS   -1.62020 101.714774 0.009736 0.970297     0.940      True 0.8474        -1.0      2  0.517 0.807057 0.078440
+   14                HLLSGLLSAAKKAAKKAAKKALKKLLKKLLKKL   -0.98660  34.455802 0.028204 0.643564     0.295     False 0.8701        -1.0      1  0.142 0.575909 0.077590
+   15        APRKNVRWCAISLPEWSKCYQWQRRMRKLGAPSITCIRRTS   -0.49220  15.327442 0.061247 0.148515     0.045     False 0.5489        -1.0      2  0.517 0.807057 0.076972
+   16                        HLLSLLKKAAKKLLKKLLKKLAKKL   -1.52710  96.559479 0.010250 0.792079     0.395      True 0.8719        -1.0      2  0.517 0.807057 0.072720
+   17                                     PKLKTFLSKWIG   -1.14700  19.888201 0.047874 0.524752     0.135     False 0.6347        -1.0      0 -0.040 0.440286 0.069785
+   18                 SLGSFLKGVGTTLASVGKVVSDQFGKLLQAGQ   -1.08280  38.644435 0.025224 0.960396     0.500      True 0.8987        -1.0      0 -0.040 0.440286 0.068528
+   19                             FLGKVFKKAVKVFPAVFGKV   -1.49170  68.555887 0.014377 0.831683     0.655      True 0.5425        -1.0      1  0.142 0.575909 0.062975
+   20                                  RRWRRWNRFNRRRCR   -0.97790  21.617747 0.044213 0.455446     0.670      True 0.6090        -1.0      0 -0.040 0.440286 0.062478
+   21                                  QDNYWVKQGLNKLSK   -0.92355  15.271080 0.061459 0.128713     0.000     False 0.6751        -1.0      1  0.142 0.575909 0.051222
+   22              LYVFCCRTRAKTPSVIYTINLVVTDLLVGLSLPTR   -0.71540  20.390442 0.046750 0.287129     0.000     False 0.6204        -1.0      0 -0.040 0.440286 0.051011
+   23 FTCDVLSAEGGFRGVSIKLNHAACAAHCLYLKKRGGYCNDKAVCVCRK   -0.51570  16.977214 0.055626 0.198020     0.160     False 0.7573        -1.0      0 -0.040 0.440286 0.046209
+   24                          KNVNSIVKIQAFFRARKAQDDYR   -1.05110  31.137772 0.031116 0.237624     0.000     False 0.8037        -1.0      0 -0.040 0.440286 0.037859
+   25                                    PKLLETFLSKWIG   -1.28940  29.827179 0.032439 0.207921     0.000     False 0.7090        -1.0      0 -0.040 0.440286 0.036159
+   26                             KTVPVVLKASIKVSSAGFGF   -2.10300 258.021461 0.003861 0.356436     0.000     False 0.7062        -1.0      2  0.517 0.807057 0.029938
+   27                                AANIPFKVHFRCKSIFC   -2.12210 262.464029 0.003796 0.673267     0.680      True 0.6251        -1.0      1  0.142 0.575909 0.029113
+   28                                      ACTSIPPICGK   -2.12400 144.930311 0.006853 0.148515     0.710      True 0.5552        -1.0      2  0.517 0.807057 0.025746
+   29                                           ELAAAC   -2.68680 280.364139 0.003554 0.316832     0.595      True 0.6653        -1.0      0 -0.040 0.440286 0.014775
+   30                                       INPKSVQSLL   -2.21580 180.517045 0.005509 0.198020     1.000      True 0.6498        -1.0      0 -0.040 0.440286 0.014542

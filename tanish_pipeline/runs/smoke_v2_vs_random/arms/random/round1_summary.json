@@ -1,0 +1,99 @@
+{
+  "candidates": 30,
+  "shortlisted": 10,
+  "kept": 5,
+  "review": true,
+  "experiment": "qwen_gemini_reviewers_gemini_ac",
+  "batch_seed": 42,
+  "review_repeats": 2,
+  "tox": {
+    "threshold": 0.38,
+    "filter": false,
+    "flagged_in_shortlist": 4,
+    "flagged_in_top": 1,
+    "failed_in_top": 0,
+    "removed_by_filter": 0
+  },
+  "no_similarity": 10,
+  "batches": [
+    {
+      "batch": 0,
+      "size": 10,
+      "Sc": 0.3655,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.8125,
+        "Safe": 0.48875,
+        "DevStruct": 0.5045,
+        "Orig": -0.344
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "prescore_ranks": [
+        9,
+        2,
+        6,
+        1,
+        8,
+        3,
+        10,
+        5,
+        4,
+        7
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.479,
+        0.252
+      ],
+      "seconds": 265.5,
+      "Sc_sd": 0.16051323932934627
+    }
+  ],
+  "llm_failures": {
+    "batches_with_failed_reviewer": 0,
+    "batches_with_failed_area_chair": 0
+  },
+  "failed": {
+    "macrel": 0,
+    "toxinpred3": 0,
+    "structure": 0,
+    "foldseek": 10
+  },
+  "seconds_stage": {
+    "cheap_tools_all_candidates": 10.6,
+    "structure_tools_shortlist": 50.5,
+    "llm_review": 265.6,
+    "scoring_and_writing": 0.0
+  },
+  "tool_timings": {
+    "cheap": {
+      "Biopython": 0.010008811950683594,
+      "ToxinPred3": 8.52483606338501,
+      "Macrel": 1.5744483470916748,
+      "MIC_Predict": 0.03685641288757324
+    },
+    "structure": {
+      "esmfold": 50.484949350357056
+    }
+  },
+  "seconds": 326.7
+}

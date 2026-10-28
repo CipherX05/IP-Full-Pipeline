@@ -1,0 +1,99 @@
+{
+  "candidates": 30,
+  "shortlisted": 10,
+  "kept": 5,
+  "review": true,
+  "experiment": "qwen_gemini_reviewers_gemini_ac",
+  "batch_seed": 42,
+  "review_repeats": 2,
+  "tox": {
+    "threshold": 0.38,
+    "filter": false,
+    "flagged_in_shortlist": 4,
+    "flagged_in_top": 1,
+    "failed_in_top": 0,
+    "removed_by_filter": 0
+  },
+  "no_similarity": 10,
+  "batches": [
+    {
+      "batch": 0,
+      "size": 10,
+      "Sc": 0.38,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.8360000000000001,
+        "Safe": 0.15050000000000002,
+        "DevStruct": 0.57575,
+        "Orig": -0.04249999999999998
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "prescore_ranks": [
+        9,
+        2,
+        6,
+        1,
+        8,
+        3,
+        10,
+        5,
+        4,
+        7
+      ],
+      "no_similarity": 10,
+      "review_repeats": 2,
+      "Sc_repeats": [
+        0.316,
+        0.444
+      ],
+      "seconds": 169.4,
+      "Sc_sd": 0.09050966799187808
+    }
+  ],
+  "llm_failures": {
+    "batches_with_failed_reviewer": 0,
+    "batches_with_failed_area_chair": 0
+  },
+  "failed": {
+    "macrel": 0,
+    "toxinpred3": 0,
+    "structure": 0,
+    "foldseek": 10
+  },
+  "seconds_stage": {
+    "cheap_tools_all_candidates": 15.9,
+    "structure_tools_shortlist": 27.3,
+    "llm_review": 169.5,
+    "scoring_and_writing": 0.0
+  },
+  "tool_timings": {
+    "cheap": {
+      "Biopython": 0.006039142608642578,
+      "ToxinPred3": 13.479499816894531,
+      "Macrel": 1.9073479175567627,
+      "MIC_Predict": 0.044533729553222656
+    },
+    "structure": {
+      "esmfold": 27.27972984313965
+    }
+  },
+  "seconds": 212.7
+}

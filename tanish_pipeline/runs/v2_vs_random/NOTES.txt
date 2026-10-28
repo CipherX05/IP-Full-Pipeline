@@ -1,0 +1,5 @@
+V2 versus random-edit baseline, one loop each (28 Oct 2026).
+regressor: repro_paac_soc_etr.joblib  sha1 3bc2e59ac13decfd918c9e528f757c566c793a54  (PAAC + Length + SOC Extra Trees, 100 trees; the row reproduced on 25 Oct 2026)
+config_run.yaml = config.yaml + data paths / regressor / macamp.env from the Part B run + macamp.review_repeats 2 + loop n_loops 1, n_candidates 1000,
+n_keep 20, expensive_top_k 100. Both arms use this same file; --version v2 writes arms/v2, --version random writes arms/random.
+No API key is stored in any file here: GEMINI_API_KEY is read from the user-level Windows environment variable at call time.

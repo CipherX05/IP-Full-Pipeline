@@ -1,0 +1,162 @@
+{
+  "candidates": 30,
+  "shortlisted": 30,
+  "kept": 30,
+  "review": true,
+  "experiment": "qwen_gemini_reviewers_gemini_ac",
+  "batch_seed": 42,
+  "tox": {
+    "threshold": 0.38,
+    "filter": false,
+    "flagged_in_shortlist": 15,
+    "flagged_in_top": 15,
+    "failed_in_top": 0,
+    "removed_by_filter": 0
+  },
+  "no_similarity": 30,
+  "batches": [
+    {
+      "batch": 0,
+      "size": 10,
+      "Sc": 0.121,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.6085,
+        "Safe": -0.091,
+        "DevStruct": -0.1485,
+        "Orig": 0.115
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "prescore_ranks": [
+        28,
+        16,
+        24,
+        18,
+        9,
+        10,
+        29,
+        25,
+        13,
+        1
+      ],
+      "no_similarity": 10
+    },
+    {
+      "batch": 1,
+      "size": 10,
+      "Sc": 0.325,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.4725,
+        "Safe": 0.185,
+        "DevStruct": 0.5685,
+        "Orig": 0.074
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "prescore_ranks": [
+        5,
+        17,
+        6,
+        14,
+        12,
+        23,
+        2,
+        3,
+        26,
+        4
+      ],
+      "no_similarity": 10
+    },
+    {
+      "batch": 2,
+      "size": 10,
+      "Sc": 0.044,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.373,
+        "Safe": 0.06,
+        "DevStruct": -0.075,
+        "Orig": -0.18250000000000002
+      },
+      "reviewers": [
+        "Qwen",
+        "Gemini"
+      ],
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "prescore_ranks": [
+        22,
+        27,
+        19,
+        30,
+        21,
+        8,
+        11,
+        15,
+        20,
+        7
+      ],
+      "no_similarity": 10
+    }
+  ],
+  "llm_failures": {
+    "batches_with_failed_reviewer": 0,
+    "batches_with_failed_area_chair": 0
+  },
+  "failed": {
+    "macrel": 0,
+    "toxinpred3": 0,
+    "structure": 0,
+    "foldseek": 30
+  },
+  "seconds": 567.0
+}

@@ -1,0 +1,143 @@
+# Our pipeline (not MAC-AMP's). Items marked OPEN are decisions still to be made; values shown are placeholders.
+data:
+  train_csv: data/train.csv        # columns: sequence, pMIC   (1,580 peptides; pMIC = negative log MIC, HIGHER = MORE POTENT)
+  test_csv: data/test.csv          # 395 peptides; used only for the regressor report, never for generation or selection
+  seq_col: sequence
+  y_col: pMIC
+
+regressor:
+  featurizer: composition          # composition | esm2 | prot_bert | custom
+  custom: ""                       # for featurizer: custom, "module:factory" (e.g. my_features:make_featurizer); the factory takes no
+                                   # arguments and returns a function list[str] -> 2-D array (your Pfeature / Ankh / ESM3 extraction)
+  estimator: ETR                   # ETR | SVR
+  path: models/pmic_regressor.joblib
+
+vae:                               # Version 1: de novo design with an unconditional sequence VAE (embedding + BiGRU encoder, GRU decoder). Trained on TRAIN only.
+  path: models/vae.pt              # checkpoint (state_dict + architecture + parameters)
+  epochs: null                     # null = choose the epoch count: hold out 10% of TRAIN, search up to max_epochs, retrain on ALL of TRAIN; an integer skips the search
+  device: cpu                      # placeholder (auto = cuda if available)
+  # ---- specified by Tanish: latent 32, hold out 10% of TRAIN only to choose the epochs, lengths 5-50, canonical residues. EVERYTHING ELSE below is a PLACEHOLDER.
+  latent: 32
+  holdout: 0.10
+  min_len: 5
+  max_len: 50
+  hidden: 128                      # GRU hidden size (encoder and decoder)
+  emb: 32                          # residue embedding size
+  batch_size: 64
+  lr: 0.001
+  clip: 1.0                        # gradient-norm clip
+  beta_max: 1.0                    # KL weight after the annealing (1.0 = the plain ELBO; the earlier unreviewed default was 0.5)
+  anneal_epochs: 20                # linear KL annealing: beta = beta_max * min(1, epoch / anneal_epochs)
+  max_epochs: 100                  # upper limit of the epoch search
+  seed: 42                         # training seed and holdout-split seed
+  temperature: 1.0                 # decoder sampling temperature
+  noise: 0.5                       # sigma of the perturbed decodes around the previous winners' latent codes (loop 2+)
+  near_fraction: 0.5               # share of the draws that are perturbed decodes when there are winners
+  active_unit_threshold: 0.01      # a latent dimension counts as active if the variance of its posterior mean over the data exceeds this
+
+esm2:                              # Version 2: seed-guided design with ESM2 log-odds. Outputs are COMPUTATIONAL CANDIDATES (nothing synthesised or tested).
+  model: facebook/esm2_t33_650M_UR50D   # FROZEN: loaded for scoring only, nothing in this project trains or fine-tunes it
+  device: cpu                      # cpu is enough (about a few seconds per seed); "cuda" if you want it faster
+  use_finetuned: false             # keep false: ESM2 stays frozen. (scripts/finetune_esm2.py exists but is not used; true would load finetuned_dir if present.)
+  finetuned_dir: models/esm2_finetuned
+  # ---- site rule (placeholders, not decided by Tanish). Positions are 0-based.
+  protect_position_0: true         # never edit position 0
+  exclude_met: true                # never substitute to Met
+  exclude_cys: true                # never substitute to Cys
+  protect_wt_cys: true             # never edit a position where the seed has a Cys (so Cys is neither added nor removed)
+  drop_same_composition: true      # drop a candidate whose amino-acid composition equals its seed's (a swap): the composition-based regressor cannot tell it from the seed
+  n_sites: 3                       # per seed: the 3 positions with the largest best-gain (best log-odds over the allowed substitutions)
+  k_per_site: 3                    # per site: the 3 allowed substitutions with the largest log-odds -> up to 9 single mutants per seed
+                                   # if fewer than loop.n_candidates remain after dropping duplicates / TRAIN / seen: double mutants (two of the seed's
+                                   # chosen singles at different sites, best summed log-odds first) are added until the target or none are left
+  # ---- seeds
+  seed_rule: diverse_potent        # OPEN: diverse_potent | top_pmic | random. Seeds are taken in order (last loop's winners first, then down this ranking).
+                                   # top_pmic is NOT the default: the top labels look noisy (see CLAUDE.md), so seeds picked by potency alone inherit that.
+  n_seeds: 100                     # seeds per loop (winners of the previous loop first, then TRAIN seeds by the rule). Each seed is used once per run.
+  seed_max_identity: 0.5           # diverse_potent: skip a peptide while its identity (ampdesign.similarity) to a seed already taken is >= this (placeholder)
+  seed_exclude: []                 # peptides you reject as seeds after looking at the top labels by eye (list of sequences)
+  seed_min_net_charge: 1           # placeholder filter on TRAIN seeds (null = off): net charge K + R - D - E >= this. How many it removes is logged.
+  seed_max_cys_fraction: 0.15      # placeholder filter on TRAIN seeds (null = off): fraction of Cys <= this. Peptides with non-canonical residues are always dropped.
+  seed_max_cys_count: 1            # placeholder filter on TRAIN seeds (null = off; a missing key means 1): number of Cys <= this. Applied after the fraction filter.
+  random_baseline_seed: 42         # RNG seed of the random-edit baseline (scripts/run_loop.py --version random); a placeholder
+
+loop:
+  n_loops: 3                       # OPEN: stop rule
+  n_candidates: 1000
+  n_keep: 20
+  expensive_top_k: 100             # shortlist that gets structure prediction + LLM review (engineering choice)
+  review_batch_size: 10
+  finalist_check: ""               # optional "module:function": list[str] -> predicted pMIC (higher = more potent) from a predictor that is NOT
+                                   # the loop's regressor (the paper used APEX 1.1). Run on the finalists only; reported, never used to select.
+  out_dir: runs/run1
+
+tools:                             # output column names and command lines must be checked against your installs
+  protparam: true
+  macrel:
+    enabled: false
+    name: amp_prob
+    command: "macrel peptides --fasta {fasta} --output {out}/macrel"
+    out_path: "{out}/macrel/macrel.out.prediction"
+    sep: "\t"
+    seq_col: Sequence
+    prob_col: AMP_probability
+  toxinpred3:
+    enabled: false
+    name: tox_prob
+    command: "toxinpred3 -i {fasta} -o {out}/tox.csv"     # CHECK the real CLI
+    out_path: "{out}/tox.csv"
+    sep: ","
+    seq_col: Sequence                                    # CHECK
+    prob_col: Hybrid Score                               # CHECK
+  esmfold: false                   # slow; shortlist only (downloads facebook/esmfold_v1, an 8.05 GB file)
+  foldseek:                        # structural similarity of the shortlist's predicted structures to a reference set; needs esmfold: true
+    enabled: false
+    target: ""                     # OPEN: directory of reference PDB files (or a Foldseek database). Which reference set is not decided.
+    exe: foldseek
+    threads: 2                     # command line copied from upstream MAC-AMP; not run here (Foldseek is not installed)
+
+macamp:                            # MAC-AMP port: module 1 + module 2 + Stage-0 score (ampdesign/macamp_port). Used by scripts/run_macamp_round.py
+  structure: esmfold               # esmfold (our default) | omegafold (upstream's; not installed here)
+  n_templates: 10                  # Foldseek templates = the 10 most potent training peptides (highest pMIC); the paper used 10
+  review_batch_size: 10            # upstream reviews 10 peptides at a time and the Area Chair score Sc is shared by the batch
+  batch_shuffle_seed: 42           # DEVIATION: the shortlist is shuffled with this seed before it is cut into review batches (it used to be cut in
+                                   # pre-score order, so batch 0 held the best peptides and the batch-level Sc noise fell on them). null = no shuffle.
+  review_repeats: 1                # 1 = one review per batch (faithful). N > 1 (DEVIATION): each batch is reviewed N times with fresh LLM calls and Sc is the
+                                   # mean of the N values; every Sc is kept in the batch json (Sc_repeats). Costs N times the LLM calls. Sc is noisy
+                                   # (Part B: the same batch moved by up to 0.47 between two runs), so N > 1 is an option, not the default.
+  tox_flag_threshold: 0.38         # tox_flag = ToxinPred 3 Hybrid Score >= this (0.38 = the threshold the ported toxinpred3_predict uses); reporting only
+  tox_filter: false                # true: remove tox_flag peptides from the final top-N (the next best take their place). The ranking itself stays
+                                   # MAC-AMP-faithful and `rank` keeps its gaps. Peptides with no ToxinPred 3 value are not removed. Not decided yet.
+  experiment: qwen_gemini_reviewers_gemini_ac   # two reviewers (Qwen via Ollama, Gemini) + Gemini Area Chair. With 2 reviewers the disagreement
+                                   # penalty can never apply (it needs >= 3), so Sc is the plain mean of the two reviewers' scores: the review is
+                                   # NOT disagreement-aware. Other modes: qwen_reviewers_gemini_ac (3 x the same Qwen), all_qwen_local, all_llama_local.
+  qwen_tag: "qwen3.5:9b"
+  gemini_model: gemini-2.5-flash   # CHECK: with this key, 25-26 Oct 2026: gemini-2.5-pro 404 ("no longer available to new users"); gemini-3.1-pro-preview
+                                   # and gemini-pro-latest 429 (quota); gemini-3.5-flash answered a test but 503 ("high demand") on 6 of 6 Area Chair
+                                   # attempts; gemini-2.5-flash answered. Not Tanish's choice yet. Key from GOOGLE_API_KEY or GEMINI_API_KEY (never
+                                   # put the key in this file).
+  rescore_reviewer_scores: true    # recompute each [Score_*] from the reviewer's own tags (upstream did this only for Perplexity). ON: Qwen's own
+                                   # arithmetic was wrong in the one real test (Safe -0.20 reported, -0.68 from its tags).
+  ollama: {temperature: 0.7, top_p: 0.9, num_predict: 1024, num_ctx: 16384, think: false}  # think: null = server default. Real test with
+  #   qwen3.5:9b: thinking on + num_predict 1024 -> empty answers (131 s); off -> valid reviewer output in 14 s. Your call (OPEN item).
+  env:                             # applied only if the variable is not already set
+    # AMPTOOLS_PYTHON: C:\Users\tanis\tools\venv_amp_tools\Scripts\python.exe     # venv with scikit-learn 1.2.2 + macrel (Macrel's model needs it)
+    # TOXINPRED3_CMD:  C:\Users\tanis\tools\venv_amp_tools\Scripts\toxinpred3.exe
+    # AMP_TOOLS_PATH:  C:\Users\tanis\tools\shims                                 # folder with a perl (here: shim to WSL's perl)
+    # FOLDSEEK_WSL: "1"                                                           # no Windows build of Foldseek
+    # FOLDSEEK_EXE: /home/<user>/foldseek/bin/foldseek
+    # PFEATURE_PARENT: C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\tool     # if the regressor uses the Pfeature featurizer
+
+llm:
+  # Qwen via Ollama. `ollama list` on this PC shows qwen3.5:9b. Measured here (3 candidates, GPU): about 65-80 s with Qwen's thinking on,
+  # 7 s with `reasoning_effort: none` added to a reviewer below (scores differ; which to use is your call). Ollama runs it with a
+  # 4096-token context, so long thinking can be cut off.
+  reviewers:
+    efficacy: {name: qwen-a, base_url: "http://localhost:11434/v1", model: "qwen3.5:9b", api_key: ollama}
+    safety:   {name: qwen-b, base_url: "http://localhost:11434/v1", model: "qwen3.5:9b", api_key: ollama}
+  chair:                           # Gemini (proposed Area Chair and scoring-function writer)
+    name: gemini
+    base_url: "https://generativelanguage.googleapis.com/v1beta/openai/"
+    model: gemini-2.5-flash        # CHECK the model name available to your key (gemini-2.5-pro gave 404 for it on 25 Oct 2026)
+    api_key_env: GEMINI_API_KEY
+  agent_written_scorer: false      # true: Gemini writes the scoring function, validator checks it

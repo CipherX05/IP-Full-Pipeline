@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+scikit-learn
+joblib
+pyyaml
+biopython
+openai
+torch
+transformers
+pytest
