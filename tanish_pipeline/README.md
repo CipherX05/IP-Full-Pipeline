@@ -14,6 +14,31 @@ V2 takes `esm2.n_seeds` (100) seeds per loop (last loop's winners first, then TR
 once per run): up to 9 single mutants per seed, then double mutants if fewer than `n_candidates` remain. See "V2 generator" below.
 All generated sequences are **computational candidates**: nothing has been synthesised or tested.
 
+## Setup
+- **Python 3.11** (developed and tested on 3.11.9, Windows 11). `pip install -r requirements.txt` is enough for the tests, V1 (`train_vae.py`), `train_regressor.py` with the
+  default `composition` featurizer, and everything that does not use an external tool. `requirements-lock.txt` has the exact versions of a run in which the full test suite passed.
+- **The dataset is not in the repository.** `config.yaml` points to `data/train.csv` and `data/test.csv` (relative to this folder; columns `sequence`, `pMIC`; the project's
+  files are the 1,580 / 395 `Extracellular_Natural` split). `python scripts/make_split.py --all data/all.csv --out data` makes them from one file. The per-run configs under `runs/`
+  keep the author's absolute paths (`seq_col: Sequence`): edit them before reusing one.
+- **Optional external tools** (set as environment variables, never in a file; a missing tool is reported by the script, it does not break the others):
+
+| Tool | What it is used for | Setup |
+|---|---|---|
+| Macrel | Sb (AMP probability) in the MAC-AMP round: `run_macamp_round.py`, `run_loop.py --macamp`, `check_real_tools.py`, `check_sb.py`; one test | Its model only loads with scikit-learn 1.2.2: make a separate venv with `macrel` and scikit-learn 1.2.2 and set `AMPTOOLS_PYTHON` to its `python.exe` |
+| ToxinPred 3 | `toxicity` / `tox_flag` in the same scripts | The `toxinpred3` command (here in the same tools venv, `TOXINPRED3_CMD`); its hybrid model needs **Perl** on the PATH (`AMP_TOOLS_PATH` adds a folder to the PATH; on Windows this project used a small shim to WSL's perl) |
+| Foldseek | structural similarity of the shortlist to the template structures | No Windows build: install it in WSL and set `FOLDSEEK_WSL=1`, `FOLDSEEK_EXE` (path inside WSL) and, if it is not Ubuntu, `FOLDSEEK_WSL_DISTRO`. Without it the similarity is reported as "not available" and the reviewers are told so |
+| ESMFold | pLDDT and the template structures in the MAC-AMP round | `facebook/esmfold_v1` is downloaded on first use (about 8 GB; the language model runs in fp16 so it fits an 8 GB GPU) |
+| ESM2 650M | V2 and the random baseline (`generate_v2_candidates.py`, `run_loop.py --version v2` / `random`) | `facebook/esm2_t33_650M_UR50D` is downloaded on first use (about 2.6 GB; CPU is enough, frozen) |
+| Ollama | the Qwen reviewer | install Ollama and `ollama pull qwen3.5:9b` (about 6.6 GB); the server is expected at `http://localhost:11434` (`OLLAMA_HOST` to change it) |
+| Gemini | the second reviewer and the Area Chair | put the key in the **user-level environment variable `GEMINI_API_KEY`** (or `GOOGLE_API_KEY`); it is read at call time and never written to a file or a config. The `google-genai` SDK comes with `requirements.txt`. Quotas matter: the key used here ran out of quota during the V2-vs-random runs (HTTP 429), see CLAUDE.md |
+
+- **Pfeature** is needed only for the PAAC + Length + SOC regressor (`featurizer: custom`, `pfeature_features:make_paac_length_soc`, `configs/repro_paac_soc_etr.yaml`): set
+  `PFEATURE_PARENT` to the folder that contains the Pfeature package (see "Your own features"). It is not in the repository. With the default `composition` featurizer it is not needed; one test is skipped without it.
+- **Tests** (`python -m pytest tests`): the full suite needs no data. Two tests skip unless the optional tools are present: the Pfeature test (`PFEATURE_PARENT`) and the real-Macrel test (`AMPTOOLS_PYTHON`);
+  two more download the `esmfold_v1` tokenizer (a few KB) and skip when offline.
+- **Windows and line endings:** with Git for Windows' default `core.autocrlf=true`, a clone turns text files into CRLF. The root `.gitattributes` pins the prompt files that the tests compare with the
+  upstream MAC-AMP copies to LF, so those tests pass with the default git settings.
+
 ## Steps
 ```
 pip install -r requirements.txt

@@ -337,11 +337,12 @@ PROVISION_4 = ('4. When an entry of sim_score is "foldseek_similarity: not avail
 @pytest.mark.skipif(not os.path.isdir(UP), reason="MAC-AMP clone not next to the project")
 def test_the_reviewer_prompt_differs_from_upstream_only_by_the_two_documented_edits():
     name = "INDEPENDENT_REVIEWER_AGENT_en.txt"
-    upstream = open(os.path.join(UP, "utils", "prompt", name), encoding="utf-8", newline="").read()
+    lf = lambda s: s.replace("\r\n", "\n")          # a Windows checkout with core.autocrlf=true gives CRLF; .gitattributes pins LF, this makes the test independent of it anyway
+    upstream = lf(open(os.path.join(UP, "utils", "prompt", name), encoding="utf-8", newline="").read())
     expected = upstream.replace("free-text Chinese comment", "free-text English comment")
     assert expected.count(PROVISION_ANCHOR) == 1
     expected = expected.replace(PROVISION_ANCHOR, PROVISION_ANCHOR + PROVISION_4)
-    ours = open(os.path.join(os.path.dirname(da.__file__), "prompt", name), encoding="utf-8", newline="").read()
+    ours = lf(open(os.path.join(os.path.dirname(da.__file__), "prompt", name), encoding="utf-8", newline="").read())
     assert ours == expected
 
 

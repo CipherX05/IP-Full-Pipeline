@@ -19,4 +19,6 @@ Agent-guided, VAE- and ESM2-based generation of antibacterial peptide candidates
 pip install -r tanish_pipeline/requirements.txt
 cd tanish_pipeline && python -m pytest tests
 ```
-On the author's PC (Windows 11, Python 3.11.9, torch 2.6, transformers 5.5.3, 28 Oct 2026): 334 passed, 1 skipped (the skipped test needs the Pfeature copy).
+Setup details (optional tools, data, environment variables) are in [`tanish_pipeline/README.md`](tanish_pipeline/README.md#setup).
+Two tests skip unless an optional tool is present: the Pfeature test (`PFEATURE_PARENT`) and the real-Macrel test (`AMPTOOLS_PYTHON`, a venv with macrel and scikit-learn 1.2.2).
+With `AMPTOOLS_PYTHON` set and no Pfeature, a fresh clone gives 334 passed, 1 skipped (Windows 11, Python 3.11.9; versions in `tanish_pipeline/requirements-lock.txt`).

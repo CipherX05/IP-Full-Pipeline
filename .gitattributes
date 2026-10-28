@@ -1,0 +1,17 @@
+# Line endings.
+#
+# Git for Windows ships with core.autocrlf=true, which turns text files into CRLF on checkout. Two tests compare files with the upstream MAC-AMP copies
+# (tanish_pipeline/tests/test_macamp_llm.py, test_macamp_area_chair.py). To keep that comparison independent of the platform and of the user's git
+# settings, the files below are pinned to LF on checkout, our copies AND the upstream files they are compared with.
+# The pins on the upstream files affect only how Git checks them out; nothing inside MAC-AMP_v1-main is modified (the stored files are already LF).
+
+# our copies: the reviewer prompt, the Area Chair prompt and the core-word list (prompt/*)
+tanish_pipeline/ampdesign/macamp_port/prompt/* text eol=lf
+
+# the upstream files they are compared with
+MAC-AMP_v1-main/Generation_Module/utils/prompt/INDEPENDENT_REVIEWER_AGENT_en.txt text eol=lf
+MAC-AMP_v1-main/Generation_Module/utils/prompt/AREA_CHAIR_AGENT_en.txt text eol=lf
+MAC-AMP_v1-main/Generation_Module/utils/prompt/CoreWordList_en.json text eol=lf
+
+# compared byte-for-byte (md5): never convert
+*.pkl.gz binary

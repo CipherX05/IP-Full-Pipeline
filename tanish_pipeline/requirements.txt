@@ -6,6 +6,8 @@ joblib
 pyyaml
 biopython
 openai
+requests      # Ollama calls of the MAC-AMP port (ampdesign/macamp_port/discussion_agents.py imports it at the top)
+google-genai  # Gemini SDK of the MAC-AMP port; the tests' fake Gemini SDK also needs the `google` package this installs
 torch
 transformers
 pytest

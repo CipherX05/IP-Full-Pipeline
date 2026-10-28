@@ -357,11 +357,12 @@ def test_esmfold_predict_on_a_tiny_random_model(tmp_path):
         ef._CACHE.clear()
 
 
-# ---------------------------------------------------------------- real Macrel, only where the venv exists
-VENV_PY = os.environ.get("AMPTOOLS_PYTHON") or r"C:\Users\tanis\tools\venv_amp_tools\Scripts\python.exe"
+# ---------------------------------------------------------------- real Macrel, only where AMPTOOLS_PYTHON names a venv that has it
+VENV_PY = os.environ.get("AMPTOOLS_PYTHON")                     # no default path: the venv (macrel + scikit-learn 1.2.2) is set up by the user
 
 
-@pytest.mark.skipif(not os.path.exists(VENV_PY), reason="Macrel venv (scikit-learn 1.2.2) not present")
+@pytest.mark.skipif(not VENV_PY or not os.path.isfile(VENV_PY),
+                    reason="AMPTOOLS_PYTHON is not set (or is not a file): set it to the python.exe of a venv with macrel and scikit-learn 1.2.2 to run the real-Macrel test")
 def test_real_macrel_in_the_venv_gives_the_values_seen_when_it_was_set_up():
     seqs = ["KWKLFKKIGAVLKVL", "GIGKFLHSAKKFGKAFVGEIMNS", "FLPLLAGLAANFLPKIFCKITRKC", "DDEEGGSSTT", "RRIRRPRLPRPRVPRPRI"]
     out = es.macrel_predict(seqs, python_exe=VENV_PY)
