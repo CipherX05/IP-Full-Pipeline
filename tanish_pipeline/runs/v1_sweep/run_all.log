@@ -1,0 +1,86 @@
+=== beta_max 0.1, word_dropout 0: 1580 TRAIN peptides, epoch search up to 100
+held-out peptides identical to the first V1 run's: True
+epoch 1/100: beta 0.01  train rec 62.26 kl 18.72 acc 0.174 active 32  | val loss 64.42 acc 0.171
+epoch 10/100: beta 0.05  train rec 44.90 kl 37.03 acc 0.398 active 32  | val loss 50.75 acc 0.361
+epoch 20/100: beta 0.10  train rec 36.88 kl 38.75 acc 0.508 active 32  | val loss 44.32 acc 0.446
+epoch 30/100: beta 0.10  train rec 31.32 kl 41.99 acc 0.587 active 32  | val loss 40.80 acc 0.504
+epoch 40/100: beta 0.10  train rec 27.02 kl 46.56 acc 0.646 active 32  | val loss 38.92 acc 0.535
+epoch 50/100: beta 0.10  train rec 23.89 kl 49.48 acc 0.682 active 32  | val loss 37.74 acc 0.561
+epoch 60/100: beta 0.10  train rec 21.58 kl 51.04 acc 0.711 active 32  | val loss 37.60 acc 0.564
+epoch 70/100: beta 0.10  train rec 18.57 kl 52.76 acc 0.758 active 32  | val loss 37.25 acc 0.583
+epoch 80/100: beta 0.10  train rec 16.68 kl 53.92 acc 0.781 active 32  | val loss 37.74 acc 0.587
+epoch 90/100: beta 0.10  train rec 14.80 kl 55.13 acc 0.808 active 32  | val loss 38.29 acc 0.591
+epoch 100/100: beta 0.10  train rec 13.20 kl 55.99 acc 0.827 active 32  | val loss 38.69 acc 0.600
+done in 437 s: epoch 67, own-other at sigma 0.5 = +0.1991 (se 0.0096), valid 1.000, composition TV 0.0595, length KS 0.1981
+=== beta_max 0.1, word_dropout 0.3: 1580 TRAIN peptides, epoch search up to 100
+held-out peptides identical to the first V1 run's: True
+epoch 1/100: beta 0.01  train rec 62.77 kl 23.81 acc 0.148 active 32  | val loss 65.19 acc 0.150
+epoch 10/100: beta 0.05  train rec 47.84 kl 31.81 acc 0.348 active 32  | val loss 52.78 acc 0.317
+epoch 20/100: beta 0.10  train rec 40.26 kl 30.40 acc 0.453 active 32  | val loss 46.07 acc 0.408
+epoch 30/100: beta 0.10  train rec 34.65 kl 35.39 acc 0.531 active 32  | val loss 42.47 acc 0.464
+epoch 40/100: beta 0.10  train rec 30.83 kl 38.47 acc 0.586 active 32  | val loss 40.19 acc 0.496
+epoch 50/100: beta 0.10  train rec 27.19 kl 41.46 acc 0.640 active 32  | val loss 38.41 acc 0.531
+epoch 60/100: beta 0.10  train rec 24.57 kl 44.03 acc 0.674 active 32  | val loss 37.58 acc 0.554
+epoch 70/100: beta 0.10  train rec 22.35 kl 46.07 acc 0.707 active 32  | val loss 37.10 acc 0.558
+epoch 80/100: beta 0.10  train rec 20.13 kl 47.01 acc 0.735 active 32  | val loss 36.65 acc 0.567
+epoch 90/100: beta 0.10  train rec 18.52 kl 48.20 acc 0.756 active 32  | val loss 36.54 acc 0.580
+epoch 100/100: beta 0.10  train rec 16.98 kl 49.82 acc 0.781 active 32  | val loss 36.51 acc 0.574
+done in 432 s: epoch 88, own-other at sigma 0.5 = +0.2773 (se 0.0120), valid 1.000, composition TV 0.0534, length KS 0.2011
+=== beta_max 0.3, word_dropout 0: 1580 TRAIN peptides, epoch search up to 100
+held-out peptides identical to the first V1 run's: True
+epoch 1/100: beta 0.01  train rec 62.22 kl 13.31 acc 0.176 active 32  | val loss 66.48 acc 0.172
+epoch 10/100: beta 0.15  train rec 46.57 kl 17.40 acc 0.368 active 32  | val loss 53.64 acc 0.339
+epoch 20/100: beta 0.30  train rec 38.47 kl 16.84 acc 0.487 active 32  | val loss 47.14 acc 0.427
+epoch 30/100: beta 0.30  train rec 33.04 kl 18.63 acc 0.564 active 32  | val loss 44.05 acc 0.475
+epoch 40/100: beta 0.30  train rec 28.69 kl 21.21 acc 0.629 active 32  | val loss 42.79 acc 0.514
+epoch 50/100: beta 0.30  train rec 24.99 kl 22.52 acc 0.676 active 32  | val loss 41.76 acc 0.542
+epoch 60/100: beta 0.30  train rec 21.85 kl 23.85 acc 0.722 active 32  | val loss 41.68 acc 0.548
+epoch 70/100: beta 0.30  train rec 19.47 kl 24.57 acc 0.750 active 32  | val loss 42.20 acc 0.558
+epoch 80/100: beta 0.30  train rec 17.13 kl 25.34 acc 0.782 active 32  | val loss 42.79 acc 0.567
+epoch 90/100: beta 0.30  train rec 14.93 kl 26.20 acc 0.815 active 32  | val loss 44.03 acc 0.562
+epoch 100/100: beta 0.30  train rec 13.27 kl 26.67 acc 0.837 active 32  | val loss 44.60 acc 0.571
+done in 382 s: epoch 62, own-other at sigma 0.5 = +0.1615 (se 0.0098), valid 0.995, composition TV 0.0386, length KS 0.1079
+=== beta_max 0.3, word_dropout 0.3: 1580 TRAIN peptides, epoch search up to 100
+held-out peptides identical to the first V1 run's: True
+epoch 1/100: beta 0.01  train rec 62.72 kl 15.31 acc 0.154 active 32  | val loss 67.39 acc 0.160
+epoch 10/100: beta 0.15  train rec 49.43 kl 14.35 acc 0.324 active 32  | val loss 55.12 acc 0.300
+epoch 20/100: beta 0.30  train rec 42.77 kl 13.46 acc 0.416 active 32  | val loss 49.07 acc 0.377
+epoch 30/100: beta 0.30  train rec 37.91 kl 15.64 acc 0.489 active 32  | val loss 46.13 acc 0.433
+epoch 40/100: beta 0.30  train rec 34.40 kl 17.54 acc 0.541 active 32  | val loss 44.19 acc 0.474
+epoch 50/100: beta 0.30  train rec 31.17 kl 19.13 acc 0.591 active 32  | val loss 42.79 acc 0.502
+epoch 60/100: beta 0.30  train rec 28.60 kl 20.18 acc 0.623 active 32  | val loss 41.58 acc 0.526
+epoch 70/100: beta 0.30  train rec 26.56 kl 21.48 acc 0.651 active 32  | val loss 41.21 acc 0.533
+epoch 80/100: beta 0.30  train rec 24.68 kl 22.34 acc 0.674 active 32  | val loss 40.67 acc 0.547
+epoch 90/100: beta 0.30  train rec 23.01 kl 23.02 acc 0.697 active 32  | val loss 40.71 acc 0.548
+epoch 100/100: beta 0.30  train rec 21.41 kl 24.05 acc 0.720 active 32  | val loss 40.26 acc 0.565
+done in 425 s: epoch 95, own-other at sigma 0.5 = +0.2261 (se 0.0123), valid 0.998, composition TV 0.0503, length KS 0.1310
+=== beta_max 1, word_dropout 0: 1580 TRAIN peptides, epoch search up to 100
+held-out peptides identical to the first V1 run's: True
+epoch 1/100: beta 0.05  train rec 62.17 kl 6.04 acc 0.179 active 32  | val loss 68.39 acc 0.175
+epoch 10/100: beta 0.50  train rec 50.25 kl 4.74 acc 0.321 active 32  | val loss 56.43 acc 0.298
+epoch 20/100: beta 1.00  train rec 46.07 kl 2.37 acc 0.388 active 32  | val loss 51.70 acc 0.338
+epoch 30/100: beta 1.00  train rec 41.50 kl 1.95 acc 0.462 active 32  | val loss 49.39 acc 0.385
+epoch 40/100: beta 1.00  train rec 37.52 kl 1.73 acc 0.519 active 32  | val loss 48.47 acc 0.405
+epoch 50/100: beta 1.00  train rec 33.93 kl 1.61 acc 0.566 active 29  | val loss 48.31 acc 0.416
+epoch 60/100: beta 1.00  train rec 31.08 kl 1.47 acc 0.601 active 26  | val loss 48.85 acc 0.415
+epoch 70/100: beta 1.00  train rec 28.57 kl 1.43 acc 0.638 active 25  | val loss 49.69 acc 0.426
+epoch 80/100: beta 1.00  train rec 26.55 kl 1.30 acc 0.662 active 22  | val loss 51.12 acc 0.423
+epoch 90/100: beta 1.00  train rec 24.70 kl 1.31 acc 0.689 active 17  | val loss 52.44 acc 0.426
+epoch 100/100: beta 1.00  train rec 23.29 kl 1.22 acc 0.705 active 16  | val loss 53.81 acc 0.425
+done in 425 s: epoch 46, own-other at sigma 0.5 = +0.0177 (se 0.0026), valid 0.982, composition TV 0.0209, length KS 0.0516
+=== beta_max 1, word_dropout 0.3: 1580 TRAIN peptides, epoch search up to 100
+held-out peptides identical to the first V1 run's: True
+epoch 1/100: beta 0.05  train rec 62.73 kl 6.21 acc 0.159 active 32  | val loss 69.01 acc 0.162
+epoch 10/100: beta 0.50  train rec 52.56 kl 4.48 acc 0.284 active 32  | val loss 58.13 acc 0.264
+epoch 20/100: beta 1.00  train rec 49.90 kl 2.26 acc 0.324 active 31  | val loss 53.83 acc 0.296
+epoch 30/100: beta 1.00  train rec 47.04 kl 2.52 acc 0.371 active 32  | val loss 52.23 acc 0.331
+epoch 40/100: beta 1.00  train rec 44.18 kl 2.49 acc 0.415 active 31  | val loss 50.34 acc 0.361
+epoch 50/100: beta 1.00  train rec 41.88 kl 2.85 acc 0.444 active 31  | val loss 49.43 acc 0.390
+epoch 60/100: beta 1.00  train rec 39.93 kl 2.91 acc 0.476 active 32  | val loss 48.50 acc 0.396
+epoch 70/100: beta 1.00  train rec 38.36 kl 3.06 acc 0.493 active 30  | val loss 48.11 acc 0.407
+epoch 80/100: beta 1.00  train rec 36.89 kl 3.25 acc 0.513 active 28  | val loss 47.71 acc 0.413
+epoch 90/100: beta 1.00  train rec 35.63 kl 3.38 acc 0.530 active 29  | val loss 47.48 acc 0.417
+epoch 100/100: beta 1.00  train rec 34.50 kl 3.52 acc 0.545 active 29  | val loss 47.28 acc 0.426
+done in 430 s: epoch 98, own-other at sigma 0.5 = +0.0544 (se 0.0062), valid 0.979, composition TV 0.0359, length KS 0.0526
+all 6 configurations done in 2532 s
+exit 0

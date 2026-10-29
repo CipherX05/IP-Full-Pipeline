@@ -13,8 +13,12 @@ regressor:
   path: models/pmic_regressor.joblib
 
 vae:                               # Version 1: de novo design with an unconditional sequence VAE (embedding + BiGRU encoder, GRU decoder). Trained on TRAIN only.
-  path: models/vae.pt              # checkpoint (state_dict + architecture + parameters)
-  epochs: null                     # null = choose the epoch count: hold out 10% of TRAIN, search up to max_epochs, retrain on ALL of TRAIN; an integer skips the search
+  # DEFAULT V1 MODEL (set 29 Oct 2026): the one SELECTED by the latent sweep (scripts/vae_sweep.py, rule fixed before the run): beta_max 1.0, word_dropout 0.3, 98 epochs on ALL of TRAIN.
+  # FIRST V1 MODEL (28 Oct 2026, beta_max 1.0, word_dropout 0.0, 46 epochs): runs/v1_vae/vae.pt (settings in runs/v1_vae/config_v1.yaml); to use it set path to that file,
+  # epochs: 46 and word_dropout: 0.0. The loop only LOADS the checkpoint (its architecture is stored in it); word_dropout and epochs here describe how it was trained.
+  # Running scripts/train_vae.py with this file would retrain and OVERWRITE the files in the folder of `path`: pass another path (and --out-dir) first.
+  path: runs/v1_sweep/selected/vae.pt   # checkpoint (state_dict + architecture + parameters)
+  epochs: 98                       # the epoch count the sweep chose by held-out loss (the search limit max_epochs is 100); null would repeat the search: hold out 10% of TRAIN, search up to max_epochs, retrain on ALL
   device: cpu                      # placeholder (auto = cuda if available)
   # ---- specified by Tanish: latent 32, hold out 10% of TRAIN only to choose the epochs, lengths 5-50, canonical residues. EVERYTHING ELSE below is a PLACEHOLDER.
   latent: 32
@@ -32,6 +36,8 @@ vae:                               # Version 1: de novo design with an unconditi
   seed: 42                         # training seed and holdout-split seed
   temperature: 1.0                 # decoder sampling temperature
   noise: 0.5                       # sigma of the perturbed decodes around the previous winners' latent codes (loop 2+)
+  word_dropout: 0.3                # probability that a decoder INPUT token is replaced by an unknown token during training (0 = off, the first V1 run). Placeholder,
+                                   # chosen by the pre-registered sweep rule among 0.0 / 0.3 (scripts/vae_sweep.py). A model with word_dropout > 0 has one extra token (use_unk), see generators/vae.py
   near_fraction: 0.5               # share of the draws that are perturbed decodes when there are winners
   active_unit_threshold: 0.01      # a latent dimension counts as active if the variance of its posterior mean over the data exceeds this
 

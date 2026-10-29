@@ -13,6 +13,10 @@ decoded (a perturbed decode around the winner; no weight update, no reward). Fil
 duplicates, nothing in `known` (TRAIN and everything seen earlier in the run). The V2 edit rules (position 0, Met, Cys) do NOT apply: this is de novo.
 The generator counts what it drew and what each filter removed (`last_stats`), so memorisation (exact copies of TRAIN) can be measured.
 
+Word dropout (VAEParams.word_dropout, default 0.0 = off): during training each decoder INPUT token (not the start token, not padding) is replaced by an
+unknown token with that probability, so the decoder cannot rely only on the previous residues and has to use the latent. The unknown token exists only in
+models built with use_unk=True (word_dropout > 0): models with word_dropout 0 keep the original 23-token vocabulary, so older checkpoints still load.
+
 Every number in VAEParams except latent = 32, holdout = 0.10 and min_len / max_len = 5 / 50 is a PLACEHOLDER (config.yaml, vae:).
 """
 from __future__ import annotations
@@ -31,6 +35,7 @@ from .. import AA
 PAD, BOS, EOS = 0, 1, 2
 VOCAB = ["<pad>", "<bos>", "<eos>"] + list(AA)
 IDX = {c: i for i, c in enumerate(VOCAB)}
+UNK = len(VOCAB)                       # 23, only in models built with use_unk=True (word dropout); never a target, never sampled
 
 
 def encode(seqs, max_len):
@@ -47,7 +52,7 @@ def decode(ids) -> str:
         t = int(t)
         if t == EOS:
             break
-        if t > EOS:
+        if EOS < t < len(VOCAB):                     # the unknown token (id >= len(VOCAB)) is skipped
             out.append(VOCAB[t])
     return "".join(out)
 
@@ -71,6 +76,7 @@ class VAEParams:
     temperature: float = 1.0         # decoder sampling temperature
     noise: float = 0.5               # sigma of the perturbed decodes around the winners' latent codes
     near_fraction: float = 0.5       # share of the draws that are perturbed decodes when there are winners (loop 2+)
+    word_dropout: float = 0.0        # probability that a decoder input token is replaced by the unknown token during training (0 = off)
     active_unit_threshold: float = 0.01   # a latent dimension is "active" if the variance of mu over the data exceeds this
 
     @classmethod
@@ -81,20 +87,21 @@ class VAEParams:
 
 
 class SeqVAE(nn.Module):
-    def __init__(self, hidden: int = 128, latent: int = 32, emb: int = 32, max_len: int = 50):
+    def __init__(self, hidden: int = 128, latent: int = 32, emb: int = 32, max_len: int = 50, use_unk: bool = False):
         super().__init__()
-        self.max_len, self.latent, self.hidden, self.emb_dim = max_len, latent, hidden, emb
-        self.emb = nn.Embedding(len(VOCAB), emb, padding_idx=PAD)
+        self.max_len, self.latent, self.hidden, self.emb_dim, self.use_unk = max_len, latent, hidden, emb, use_unk
+        n_vocab = len(VOCAB) + (1 if use_unk else 0)
+        self.emb = nn.Embedding(n_vocab, emb, padding_idx=PAD)
         self.enc = nn.GRU(emb, hidden, batch_first=True, bidirectional=True)
         self.mu = nn.Linear(2 * hidden, latent)
         self.logvar = nn.Linear(2 * hidden, latent)
         self.z2h = nn.Linear(latent, hidden)
         self.dec = nn.GRU(emb + latent, hidden, batch_first=True)
-        self.out = nn.Linear(hidden, len(VOCAB))
+        self.out = nn.Linear(hidden, n_vocab)
 
     @property
     def arch(self) -> dict:
-        return {"hidden": self.hidden, "latent": self.latent, "emb": self.emb_dim, "max_len": self.max_len}
+        return {"hidden": self.hidden, "latent": self.latent, "emb": self.emb_dim, "max_len": self.max_len, "use_unk": self.use_unk}
 
     def encode(self, x):
         lens = (x != PAD).sum(1).clamp(min=1).cpu()
@@ -103,18 +110,23 @@ class SeqVAE(nn.Module):
         h = torch.cat([h[0], h[1]], dim=-1)
         return self.mu(h), self.logvar(h)
 
-    def decode_train(self, z, x):
+    def decode_train(self, z, x, word_dropout: float = 0.0):
         B = x.size(0)
         inp = torch.cat([torch.full((B, 1), BOS, dtype=torch.long, device=x.device), x[:, :-1]], dim=1)
+        if word_dropout > 0:                         # training only: replace decoder input tokens (not the start token, not padding) by the unknown token
+            if not self.use_unk:
+                raise ValueError("word dropout needs a model built with use_unk=True")
+            drop = (torch.rand(inp.shape, device=inp.device) < word_dropout) & (inp != PAD) & (inp != BOS)
+            inp = inp.masked_fill(drop, UNK)
         e = torch.cat([self.emb(inp), z.unsqueeze(1).expand(-1, inp.size(1), -1)], dim=-1)
         h0 = torch.tanh(self.z2h(z)).unsqueeze(0)
         o, _ = self.dec(e, h0)
         return self.out(o)
 
-    def forward(self, x):
+    def forward(self, x, word_dropout: float = 0.0):
         mu, logvar = self.encode(x)
         z = mu + torch.randn_like(mu) * torch.exp(0.5 * logvar)
-        logits = self.decode_train(z, x)
+        logits = self.decode_train(z, x, word_dropout)
         rec = F.cross_entropy(logits.reshape(-1, logits.size(-1)), x.reshape(-1), ignore_index=PAD, reduction="sum") / x.size(0)
         kl = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp()) / x.size(0)
         return rec, kl
@@ -130,6 +142,8 @@ class SeqVAE(nn.Module):
             o, h = self.dec(e, h)
             logits = self.out(o[:, -1]) / temperature
             logits[:, [PAD, BOS]] = -1e9               # never emit pad or bos
+            if self.use_unk:
+                logits[:, UNK] = -1e9                  # nor the unknown token
             tok = torch.multinomial(F.softmax(logits, dim=-1), 1)
             outs.append(tok)
         ids = torch.cat(outs, dim=1)
@@ -193,12 +207,15 @@ def token_accuracy_with_random_z(model: SeqVAE, data: torch.Tensor, batch_size: 
     return right / max(1, total)
 
 
-def fit(train_seqs, epochs: int, params: VAEParams = VAEParams(), val_seqs=None, device: str | None = None, log=print) -> tuple[SeqVAE, list[dict]]:
+def fit(train_seqs, epochs: int, params: VAEParams = VAEParams(), val_seqs=None, device: str | None = None, log=print,
+        on_epoch=None) -> tuple[SeqVAE, list[dict]]:
     """Train from scratch for `epochs` epochs. Returns (model in eval mode, one dict per epoch). Each row has the KL weight beta, the training-batch averages
-    (sampled z) and the deterministic evaluation (z = mean) on the training set and, if given, on val_seqs: rec, kl, loss, token_acc, active_units."""
+    (sampled z) and the deterministic evaluation (z = mean) on the training set and, if given, on val_seqs: rec, kl, loss, token_acc, active_units.
+    on_epoch(epoch, model, row), if given, is called after every epoch (e.g. to keep a snapshot of the best epoch). Word dropout (params.word_dropout) is
+    applied to the decoder inputs during training only, never in the evaluation."""
     _set_seed(params.seed)
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-    model = SeqVAE(params.hidden, params.latent, params.emb, params.max_len).to(device)
+    model = SeqVAE(params.hidden, params.latent, params.emb, params.max_len, use_unk=params.word_dropout > 0).to(device)
     data = encode(list(train_seqs), params.max_len).to(device)
     val = encode(list(val_seqs), params.max_len).to(device) if val_seqs is not None and len(val_seqs) else None
     opt = torch.optim.Adam(model.parameters(), lr=params.lr)
@@ -210,7 +227,7 @@ def fit(train_seqs, epochs: int, params: VAEParams = VAEParams(), val_seqs=None,
         tot_r = tot_k = 0.0
         for i in range(0, len(data), params.batch_size):
             x = data[perm[i:i + params.batch_size]]
-            rec, kl = model(x)
+            rec, kl = model(x, word_dropout=params.word_dropout)
             loss = rec + beta * kl
             opt.zero_grad()
             loss.backward()
@@ -223,6 +240,8 @@ def fit(train_seqs, epochs: int, params: VAEParams = VAEParams(), val_seqs=None,
         if val is not None:
             row.update({f"val_{k}": v for k, v in evaluate(model, val, params.beta_max, active_unit_threshold=params.active_unit_threshold).items()})
         history.append(row)
+        if on_epoch is not None:
+            on_epoch(ep + 1, model, row)
         if (ep + 1) % 10 == 0 or ep == 0 or ep + 1 == epochs:
             log(f"epoch {ep + 1}/{epochs}: beta {beta:.2f}  train rec {row['train_rec']:.2f} kl {row['train_kl']:.2f} acc {row['train_token_acc']:.3f} "
                 f"active {row['train_active_units']}" + (f"  | val loss {row['val_loss']:.2f} acc {row['val_token_acc']:.3f}" if val is not None else ""))

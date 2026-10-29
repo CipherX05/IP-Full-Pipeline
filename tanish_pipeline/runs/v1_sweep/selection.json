@@ -1,0 +1,60 @@
+{
+  "rule": {
+    "min_valid_fraction": 0.9,
+    "max_composition_tv": 0.05,
+    "max_length_ks": 0.1,
+    "criterion": "largest (mean identity of the sigma-0.5 decode to its own source) minus (to a different source), among configurations that pass the three limits; none passes -> change nothing"
+  },
+  "criterion": "own_minus_other_sigma_0.5",
+  "configs": [
+    {
+      "config": "b0.1_wd0",
+      "qualifies": false,
+      "fails": [
+        "composition TV 0.0595 > 0.05",
+        "length KS 0.1981 > 0.1"
+      ],
+      "own_minus_other_sigma_0.5": 0.1991089856634328
+    },
+    {
+      "config": "b0.1_wd0.3",
+      "qualifies": false,
+      "fails": [
+        "composition TV 0.0534 > 0.05",
+        "length KS 0.2011 > 0.1"
+      ],
+      "own_minus_other_sigma_0.5": 0.2772769747934259
+    },
+    {
+      "config": "b0.3_wd0",
+      "qualifies": false,
+      "fails": [
+        "length KS 0.1079 > 0.1"
+      ],
+      "own_minus_other_sigma_0.5": 0.1614555685277659
+    },
+    {
+      "config": "b0.3_wd0.3",
+      "qualifies": false,
+      "fails": [
+        "composition TV 0.0503 > 0.05",
+        "length KS 0.1310 > 0.1"
+      ],
+      "own_minus_other_sigma_0.5": 0.22608093102666696
+    },
+    {
+      "config": "b1_wd0",
+      "qualifies": true,
+      "fails": [],
+      "own_minus_other_sigma_0.5": 0.017667074590541353
+    },
+    {
+      "config": "b1_wd0.3",
+      "qualifies": true,
+      "fails": [],
+      "own_minus_other_sigma_0.5": 0.05438800769375357
+    }
+  ],
+  "chosen": "b1_wd0.3",
+  "chosen_epoch": 98
+}

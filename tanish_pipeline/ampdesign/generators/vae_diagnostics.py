@@ -112,30 +112,57 @@ def composition_cosine(a: str, b: str) -> float:
     return float(u @ v / (nu * nv)) if nu and nv else 0.0
 
 
-def perturbed_decode_check(generator, sources, sigmas, seed: int = 0) -> dict:
+def perturbed_decode_check(generator, sources, sigmas, seed: int = 0, repeats: int = 1) -> dict:
     """Sanity check of the perturbed-decode mode (loop 2+) with stand-in winners: each source peptide is encoded to its posterior mean mu, z = mu + sigma * N(0, I)
-    is decoded (one decode per source and sigma), and the decoded sequence is compared with ITS source and with a different, randomly chosen source (control).
-    sigma=None decodes z from the prior (no information about the source). identity = ampdesign.similarity.identity."""
+    is decoded (`repeats` decodes per source and sigma), and every decoded sequence is compared with ITS source and with a different, randomly chosen source
+    (control). sigma=None decodes z from the prior (no information about the source). identity = ampdesign.similarity.identity.
+    own_minus_other: the mean over sources of (mean identity to the own source - mean identity to the control source), with its standard error over sources.
+    With repeats=1 the draws are the same as in the first version of this function."""
     import torch
     from .vae import encode
     rng = np.random.RandomState(seed)
     n = len(sources)
-    other = [(i + 1 + rng.randint(n - 1)) % n for i in range(n)]               # a different source for every source
+    src = [j // repeats for j in range(n * repeats)]                           # source index of every decode
+    other = [(i + 1 + rng.randint(n - 1)) % n for i in src]                    # a different source for every decode
     x = encode(list(sources), generator.m.max_len).to(generator.dev)
     with torch.no_grad():
         mu, _ = generator.m.encode(x)
+    mu = mu.repeat_interleave(repeats, dim=0)
+    own_src = [sources[i] for i in src]
     out = {}
     for sg in sigmas:
         torch.manual_seed(seed)
         z = torch.randn_like(mu) if sg is None else mu + sg * torch.randn_like(mu)
         dec = generator.m.sample_from_z(z, generator.temp)
-        own = [identity(d, s) if d else 0.0 for d, s in zip(dec, sources)]
+        own = [identity(d, s) if d else 0.0 for d, s in zip(dec, own_src)]
         ctrl = [identity(d, sources[j]) if d else 0.0 for d, j in zip(dec, other)]
-        cos_own = [composition_cosine(d, s) for d, s in zip(dec, sources)]
+        cos_own = [composition_cosine(d, s) for d, s in zip(dec, own_src)]
         cos_ctrl = [composition_cosine(d, sources[j]) for d, j in zip(dec, other)]
+        per_source = np.array(own).reshape(n, repeats).mean(1) - np.array(ctrl).reshape(n, repeats).mean(1)
         out["prior" if sg is None else f"sigma_{sg:g}"] = {
-            "n": n, "identity_to_own_source": summarize(own), "identity_to_other_source": summarize(ctrl),
+            "n": n, "decodes": len(dec), "own_minus_other": {"mean": float(per_source.mean()), "se": float(per_source.std(ddof=1) / np.sqrt(n)) if n > 1 else float("nan")},
+            "identity_to_own_source": summarize(own), "identity_to_other_source": summarize(ctrl),
             "composition_cosine_to_own_source": summarize(cos_own), "composition_cosine_to_other_source": summarize(cos_ctrl),
-            "fraction_identical_to_source": float(np.mean([d == s for d, s in zip(dec, sources)])), "fraction_own_ge_0.5": float(np.mean([i >= 0.5 for i in own])),
+            "fraction_identical_to_source": float(np.mean([d == s for d, s in zip(dec, own_src)])), "fraction_own_ge_0.5": float(np.mean([i >= 0.5 for i in own])),
             "fraction_own_higher_than_other": float(np.mean([a > b for a, b in zip(own, ctrl)]))}
+    return out
+
+
+def prior_sample_metrics(generator, train, n: int = 1000, seed: int = 42, return_samples: bool = False) -> dict:
+    """The prior-sample numbers of the existing diagnostics (scripts/vae_diagnostics.py), in one call: n raw prior draws for the valid fraction, memorisation and
+    uniqueness, then generator.generate(n, known=TRAIN) (valid, unique, not in TRAIN) compared with ALL of `train`: nearest-TRAIN identity, length KS,
+    composition total variation, net-charge KS. Seeds: `seed` for the raw draws, `seed + 1` for the generated set (as in the script)."""
+    import torch
+    train = list(train)
+    train_set = set(train)
+    torch.manual_seed(seed)
+    raw = raw_prior_diagnostics(generator, train_set, n)
+    torch.manual_seed(seed + 1)
+    samples = generator.generate(n, known=train_set)
+    ni = nn_identity_summary(samples, train)
+    out = {"valid_fraction": raw["valid_fraction"], "raw_prior": raw, "n_samples": len(samples), "nn_identity": ni,
+           "nn_identity_median": ni["median"], "length_ks": length_comparison(samples, train)["ks_statistic"],
+           "composition_tv": composition_difference(samples, train)["total_variation"], "charge_ks": charge_comparison(samples, train)["ks_statistic"]}
+    if return_samples:
+        out["samples"] = samples
     return out

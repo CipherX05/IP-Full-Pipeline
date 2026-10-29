@@ -1,0 +1,26 @@
+data:
+  train_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TRAIN.csv
+  seq_col: Sequence
+  y_col: pMIC
+vae:
+  path: C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\runs\v1_sweep\selected\vae.pt
+  epochs: 98
+  device: cpu
+  latent: 32
+  holdout: 0.1
+  min_len: 5
+  max_len: 50
+  hidden: 128
+  emb: 32
+  batch_size: 64
+  lr: 0.001
+  clip: 1.0
+  beta_max: 1.0
+  anneal_epochs: 20
+  max_epochs: 100
+  seed: 42
+  temperature: 1.0
+  noise: 0.5
+  near_fraction: 0.5
+  active_unit_threshold: 0.01
+  word_dropout: 0.3

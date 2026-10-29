@@ -99,8 +99,25 @@ ESM2 (`esm2_t33_650M_UR50D`) is frozen: no parameter is trained or fine-tuned, i
 - **First real run (28 Oct 2026, `runs/v1_vae/`):** epoch search chose 46 epochs (held-out loss rises afterwards), 338 s on CPU; of 1,000 prior draws 0 of 980 valid ones were
   exact TRAIN copies and all were unique; nearest-TRAIN identity median 0.33 (random peptides with TRAIN's composition 0.25, natural held-out peptides 0.67); length, composition and
   net charge are close to TRAIN; KL only 1.8 nats per sequence and perturbed decodes around a source are barely related to it (a weak latent). Nothing was tuned afterwards.
+- **Latent sweep (29 Oct 2026, `scripts/vae_sweep.py`, `runs/v1_sweep/`):** beta_max {0.1, 0.3, 1.0} x word_dropout {0.0, 0.3} on TRAIN only (the 10% held out for the epoch search is also the evaluation set;
+  no test file, no LLM). Per configuration: the epoch by held-out loss, then identity of the decode of mu (sigma 0 and 0.5) to its own source vs another source on the held-out peptides, token accuracy,
+  and 1,000 prior samples (% valid, nearest-TRAIN identity, length KS, composition total variation, net-charge KS). Selection rule, fixed before the run: among configurations with >= 90% valid,
+  composition TV <= 0.05 and length KS <= 0.10, the largest (own - other identity at sigma 0.5); none qualifies = change nothing. Selected: beta_max 1.0, word dropout 0.3, epoch 98
+  (`runs/v1_sweep/selected/`, retrained on all of TRAIN). Word dropout: decoder input tokens (not the start token, not padding) are replaced
+  by an unknown token during training; that token exists only in models trained with it.
+- **Default V1 model (29 Oct 2026):** `config.yaml` now points at the selected model, `runs/v1_sweep/selected/vae.pt` (beta_max 1.0, word_dropout 0.3, 98 epochs). The first V1 model
+  is `runs/v1_vae/vae.pt` (beta_max 1.0, word_dropout 0.0, 46 epochs; its path is kept in a comment in `config.yaml`). Loading the default checkpoint through the config was checked;
+  no loop has been run with it. Do not run `train_vae.py` on this config without changing `path` first: it would overwrite the files in that folder.
+- **Rule and result of the sweep (rule written before the run):** only (beta_max 1.0, word dropout 0.0) and (1.0, 0.3) met the limits (>= 90% valid, composition TV <= 0.05, length KS <= 0.10); (1.0, 0.3) had the larger
+  own-minus-other identity (+0.054 vs +0.018). The four lower-beta configurations all missed the LENGTH limit (KS 0.108 to 0.201); three also missed the composition limit. The two nearest misses are small
+  (0.3 / 0.0: length by 0.008; 0.3 / 0.3: composition by 0.0003, but its length KS is 0.131 too, so it would not have qualified either). They use the latent more, but their prior samples do not match TRAIN's lengths.
+- **The latent of the default model is weak.** A decode of mu(source) + 0.5 * noise has identity 0.073 to its own source on the 158 held-out peptides and 0.095 around 100 TRAIN peptides (which the final model has seen);
+  only 6% of those decodes reach identity >= 0.5 to their source. Inference (no loop 2 has been run): the loop 2+ feedback around the winners therefore behaves almost like prior sampling with a weak composition bias.
+  Aggregate-posterior sampling (z drawn from the encoder's posteriors over TRAIN instead of N(0, I)) is an untested option: not implemented, not run.
+- **How reliable is the regressor far from TRAIN?** `scripts/regressor_by_identity.py` bins the 395 TEST peptides by nearest-TRAIN identity (<0.4: R2 0.32, 0.4-0.6: 0.35, 0.6-0.8: 0.55, >=0.8: 0.62).
+  `scripts/score_v1_cheap.py` puts V1 (cheap tools + regressor only) next to the saved V2 and random runs. Same regressor for selection and evaluation: no V1 / V2 / random claim.
 - **Placeholders:** everything in `vae:` except `latent` 32, `holdout` 0.10 and `min_len` / `max_len` 5 / 50: `hidden` 128, `emb` 32, `batch_size` 64, `lr` 1e-3, `clip` 1.0,
-  `beta_max` 1.0, `anneal_epochs` 20, `max_epochs` 100, `seed` 42, `temperature` 1.0, `noise` 0.5, `near_fraction` 0.5, `active_unit_threshold` 0.01, `device` cpu.
+  `beta_max` 1.0, `anneal_epochs` 20, `max_epochs` 100, `seed` 42, `temperature` 1.0, `noise` 0.5, `near_fraction` 0.5, `active_unit_threshold` 0.01, `device` cpu, `word_dropout` 0.3 (the value chosen by the sweep rule among 0.0 / 0.3; 0.0 = off, the first V1 run).
 
 ## Random-edit baseline for V2
 `RandomEditGenerator` in the same file, run with `scripts/run_loop.py --version random --match-candidates <V2 loop1_candidates.csv>` (one loop only).

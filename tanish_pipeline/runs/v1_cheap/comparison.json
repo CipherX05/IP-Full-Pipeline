@@ -1,0 +1,253 @@
+{
+  "arms": {
+    "V1 (VAE, de novo)": {
+      "n_candidates": 1000,
+      "top_n": 20,
+      "pmic_pred_top": {
+        "mean": -0.17655500000000007,
+        "median": -0.23994999999999994
+      },
+      "pmic_pred_all": {
+        "mean": -1.04441535,
+        "median": -0.9850499999999995
+      },
+      "tox_flag_top": {
+        "share": 0.55,
+        "flagged": 11,
+        "with_value": 20
+      },
+      "tox_flag_all": {
+        "share": 0.289,
+        "flagged": 289,
+        "with_value": 1000
+      },
+      "nn_identity_top": {
+        "n": 20,
+        "min": 0.21052631578947367,
+        "q25": 0.3333333333333333,
+        "median": 0.4402027027027027,
+        "mean": 0.4619262754087428,
+        "q75": 0.5637254901960784,
+        "max": 0.8648648648648649
+      },
+      "nn_identity_all": {
+        "n": 1000,
+        "min": 0.13333333333333333,
+        "q25": 0.25,
+        "median": 0.3333333333333333,
+        "mean": 0.3666590457811123,
+        "q75": 0.44,
+        "max": 0.9583333333333334
+      },
+      "bin_share_top": {
+        "<0.4": 0.4,
+        "0.4-0.6": 0.5,
+        "0.6-0.8": 0.05,
+        ">=0.8": 0.05
+      },
+      "bin_share_all": {
+        "<0.4": 0.639,
+        "0.4-0.6": 0.287,
+        "0.6-0.8": 0.053,
+        ">=0.8": 0.021
+      },
+      "distinct_sources_top": null,
+      "distinct_sources_all": null,
+      "distinct_nn_train_peptides_top": 20,
+      "distinct_nn_train_peptides_all": 612,
+      "Sa_mean_all": 0.051912281149469136,
+      "Sb_mean_all": 0.5531263554926922,
+      "top_sequences": [
+        "SISTCICTCSCSAQSTCCG",
+        "GSGCPFNQGQCARHCKSIRRRGGYCDGFLKKRCVCYR",
+        "GFGCNGPVNRDWIKCAAQNIRRRGGYCGGKVCKCYRC",
+        "RRPIRRRPRLPRPPRPP",
+        "RRIRPRLPRPPRPLPR",
+        "RLLKPRPIRIPRPIGRP",
+        "RYRRPPLPPRPIPHPRL",
+        "LSKLFSKIFGIVKKFFK",
+        "TLFKWILNRIVKKLKNLV",
+        "KYCCRFFVRSNRVCICRR",
+        "KALGKLFHHGLKKGA",
+        "GFGCPFNEDDGFNCACRSIRGYKGGGCTKGAKQCVCR",
+        "GIKKLLRKAKKFFKK",
+        "CVRWRNRYRGGFCASRRRVCVCR",
+        "GFGCPFNQGQCHNHKRRRCRRRFGVCKRGFYCAGFGVCVC",
+        "CATATACWSKTACTAAPAATLQPP",
+        "KLLGNNKLPVWGKRITKIAK",
+        "CYCRRRWKK",
+        "FKRVIKRIKKVFGLV",
+        "ANPRPVYIPPPRPGRIRPPPNL"
+      ]
+    },
+    "V2 (ESM2 edits, saved run)": {
+      "n_candidates": 1000,
+      "top_n": 20,
+      "pmic_pred_top": {
+        "mean": 0.6928275000000002,
+        "median": 0.45355000000000045
+      },
+      "pmic_pred_all": {
+        "mean": -0.26979325,
+        "median": -0.33004999999999984
+      },
+      "tox_flag_top": {
+        "share": 0.3,
+        "flagged": 6,
+        "with_value": 20
+      },
+      "tox_flag_all": {
+        "share": 0.35,
+        "flagged": 350,
+        "with_value": 1000
+      },
+      "nn_identity_top": {
+        "n": 20,
+        "min": 0.8823529411764706,
+        "q25": 0.9411764705882353,
+        "median": 0.9444444444444444,
+        "mean": 0.9441542057873324,
+        "q75": 0.9511363636363637,
+        "max": 0.9615384615384616
+      },
+      "nn_identity_all": {
+        "n": 1000,
+        "min": 0.8666666666666667,
+        "q25": 0.9333333333333333,
+        "median": 0.9444444444444444,
+        "mean": 0.9424601465212412,
+        "q75": 0.9583333333333334,
+        "max": 0.9767441860465116
+      },
+      "bin_share_top": {
+        "<0.4": 0.0,
+        "0.4-0.6": 0.0,
+        "0.6-0.8": 0.0,
+        ">=0.8": 1.0
+      },
+      "bin_share_all": {
+        "<0.4": 0.0,
+        "0.4-0.6": 0.0,
+        "0.6-0.8": 0.0,
+        ">=0.8": 1.0
+      },
+      "distinct_sources_top": 7,
+      "distinct_sources_all": 100,
+      "distinct_nn_train_peptides_top": 7,
+      "distinct_nn_train_peptides_all": 109,
+      "Sa_mean_all": 0.21079523916195808,
+      "Sb_mean_all": 0.6409094059405941,
+      "top_sequences": [
+        "SLIKRSLKLIKSLVLIK",
+        "SFIKRSLVLIKSLKLIK",
+        "SFIKRSLKLIKSLILIK",
+        "SFIKRSLKLIKSLNLIK",
+        "SSIKRSLKLIKSLVLIK",
+        "SKIKRSLKLIKSLVLIK",
+        "SFIKRSLKLIKSLKLIK",
+        "GRNRPVYIPKPRPPPPRL",
+        "GRNRPVYIPPPRPPHPRL",
+        "HRHQGPIFDNRPSPFNPNQPRPGPIY",
+        "GRNRPVYIPRPRPPHPRL",
+        "GLMSVLGHAVGNVLGGLFKG",
+        "APFLKKVIQKILKSGNKKN",
+        "GLWQKIKDKATELVSGIVEGVK",
+        "GRNRPVPIPKPRPPHPRL",
+        "GRNRPVYIPKPRPPRPRL",
+        "GRPNPVPNKPTPHPRPIRV",
+        "GLWQKIKDKASELVSGIVELVK",
+        "GLWQKIKDKASELVSGIVEAVK",
+        "HRHGGPIFDTRPSPFNPNQPRPGPIY"
+      ]
+    },
+    "Random edits (saved run)": {
+      "n_candidates": 1000,
+      "top_n": 20,
+      "pmic_pred_top": {
+        "mean": 0.42060499999999995,
+        "median": 0.38539999999999996
+      },
+      "pmic_pred_all": {
+        "mean": -0.3070995,
+        "median": -0.34000000000000014
+      },
+      "tox_flag_top": {
+        "share": 0.4,
+        "flagged": 8,
+        "with_value": 20
+      },
+      "tox_flag_all": {
+        "share": 0.334,
+        "flagged": 334,
+        "with_value": 1000
+      },
+      "nn_identity_top": {
+        "n": 20,
+        "min": 0.9090909090909091,
+        "q25": 0.9392156862745098,
+        "median": 0.9436507936507936,
+        "mean": 0.9414515522317378,
+        "q75": 0.9473684210526315,
+        "max": 0.96
+      },
+      "nn_identity_all": {
+        "n": 1000,
+        "min": 0.8666666666666667,
+        "q25": 0.9333333333333333,
+        "median": 0.9444444444444444,
+        "mean": 0.9421526465212412,
+        "q75": 0.9583333333333334,
+        "max": 0.9767441860465116
+      },
+      "bin_share_top": {
+        "<0.4": 0.0,
+        "0.4-0.6": 0.0,
+        "0.6-0.8": 0.0,
+        ">=0.8": 1.0
+      },
+      "bin_share_all": {
+        "<0.4": 0.0,
+        "0.4-0.6": 0.0,
+        "0.6-0.8": 0.0,
+        ">=0.8": 1.0
+      },
+      "distinct_sources_top": 11,
+      "distinct_sources_all": 100,
+      "distinct_nn_train_peptides_top": 11,
+      "distinct_nn_train_peptides_all": 104,
+      "Sa_mean_all": 0.19865696137934874,
+      "Sb_mean_all": 0.6256750825082509,
+      "top_sequences": [
+        "SFIKVSLKLIKSLVLIK",
+        "SFIKRSLKLIKSLVWIK",
+        "GRQRPVYIPKPRPPHPRL",
+        "GRNRPVYPPKPRPPHPRL",
+        "GRNRPVYIPKPRPPHPNL",
+        "FFGWLIRGALHAGKAIHGLIHRRRH",
+        "GFGSLFKFLAKKAVKTVAKQAAKQGAKYVANKHMQ",
+        "KWKLFKKVLKVFTTG",
+        "GLWQKIKDKASELVSGIVELVK",
+        "GRNRPVYIPKPRPPHPHL",
+        "RFGRFVRKIRRMRLK",
+        "FFGWLIRGLIHAGKAIHGLIHRRRH",
+        "SFIKRSLKLIKSLVDIK",
+        "LKLFKKIIKYL",
+        "RFGRFLRKIYRMRLK",
+        "APFLKKVIRKILDSGNKKN",
+        "GFGSLFKFLAKKVAKTVAKQAAKQVAKYTANKHMQ",
+        "GLWTKIKDKASELVSGIVEGVK",
+        "GRPNPVNNKPTPHLRPIRV",
+        "KVHGGLARAGK"
+      ]
+    }
+  },
+  "v1_identical_to_diagnostics_samples": true,
+  "earlier_numbers_reproduced": {
+    "v2": true,
+    "random": true
+  },
+  "tool_failures": {
+    "macrel": 0,
+    "toxinpred3": 0
+  }
+}

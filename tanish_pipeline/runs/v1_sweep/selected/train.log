@@ -1,0 +1,16 @@
+TRAIN: 1580 peptides, length 5 to 50 (median 20), 0 non-canonical, 0 outside 5-50
+epoch 1/98: beta 0.05  train rec 62.12 kl 6.35 acc 0.169 active 32
+epoch 10/98: beta 0.50  train rec 51.99 kl 4.80 acc 0.291 active 32
+epoch 20/98: beta 1.00  train rec 48.88 kl 2.68 acc 0.336 active 32
+epoch 30/98: beta 1.00  train rec 46.06 kl 2.76 acc 0.387 active 32
+epoch 40/98: beta 1.00  train rec 43.24 kl 3.09 acc 0.425 active 31
+epoch 50/98: beta 1.00  train rec 41.04 kl 3.24 acc 0.459 active 32
+epoch 60/98: beta 1.00  train rec 39.15 kl 3.39 acc 0.485 active 29
+epoch 70/98: beta 1.00  train rec 37.54 kl 3.63 acc 0.508 active 31
+epoch 80/98: beta 1.00  train rec 36.29 kl 3.48 acc 0.523 active 29
+epoch 90/98: beta 1.00  train rec 34.97 kl 3.78 acc 0.539 active 29
+epoch 98/98: beta 1.00  train rec 34.17 kl 3.68 acc 0.555 active 30
+epochs chosen: 98 (fixed by config)
+final model on all 1580 TRAIN peptides: rec 34.17 nats, KL 3.68 nats, token accuracy 0.555, active latent units 30/32
+training time: 442.6 s on cpu
+saved C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\runs\v1_sweep\selected\vae.pt

@@ -1,0 +1,30 @@
+{
+  "epochs_chosen": 98,
+  "epochs_fixed_by_config": true,
+  "n_all": 1580,
+  "params": {
+    "hidden": 128,
+    "emb": 32,
+    "latent": 32,
+    "min_len": 5,
+    "max_len": 50,
+    "batch_size": 64,
+    "lr": 0.001,
+    "clip": 1.0,
+    "beta_max": 1.0,
+    "anneal_epochs": 20,
+    "max_epochs": 100,
+    "holdout": 0.1,
+    "seed": 42,
+    "temperature": 1.0,
+    "noise": 0.5,
+    "near_fraction": 0.5,
+    "word_dropout": 0.3,
+    "active_unit_threshold": 0.01
+  },
+  "seconds_total": 442.61139965057373,
+  "train_file": "C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TRAIN.csv",
+  "n_params": 223448,
+  "device": "cpu",
+  "heldout_sequences": null
+}
