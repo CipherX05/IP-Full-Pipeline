@@ -160,6 +160,19 @@ Set `loop.finalist_check: "module:function"` where the function takes `list[str]
 from a predictor that is not the loop's regressor (the paper used APEX 1.1). It runs on the finalists only; `indep_pred` and
 the Spearman correlation with the regressor are written to the outputs. It is never used to select.
 
+## APEX as an independent predictor (sanity measure; run 2 Nov 2026)
+APEX (Wan et al., Nat Biomed Eng 2024; https://gitlab.com/machine-biology-group-public/apex) predicts the MIC of a peptide for 34 bacterial strains. **Its code and weights are not in this repo** (Penn Software
+APEX licence: non-profit research use, no distribution to commercial third parties; `.gitignore` blocks them): a shallow clone lives in `C:\Users\tanis\tools\apex` and runs in its own venv (`C:\Users\tanis\tools\venv_apex`,
+Python 3.11, torch 2.6.0+cu124, `torch.load(weights_only=False)` loaded all 40 pickles on the first attempt). `apex:` in `config.yaml` holds the settings, fixed before the run.
+- `scripts/run_apex.py --input FILE.csv --seq-col COL --out OUT.csv` (run with the venv's Python) writes, for every input row in order, `apex_flag`, `pmic_<strain>` (34 columns; pMIC = -log10 MIC in uM = network output - 6,
+  the 40 MICs averaged in uM as in APEX's own `predict.py`), `apex_primary` (PRIMARY: mean of the 34) and `apex_ecoli` (SECONDARY: mean of the 4 strains named "E. coli"). Sequences shorter than 8, longer than 50 or with a letter
+  outside the 20 amino acids get NaN and a flag; nothing is truncated or dropped. It reproduces the authors' own `predict.py` output (largest relative MIC difference 3.3e-7 on the clone's example peptides).
+- `scripts/summarize_apex.py` makes the validation on the TEST file (395) next to the saved regressor, and the per-arm statistics for the saved V1, V2 and random candidates (all 1,000 and the top 20 by G, shares flagged,
+  delta to the seed for V2 and random). `scripts/overlap_check.py` counts exact matches and identity >= 0.8 between our sets and other predictors' training CSVs (counts only).
+- **Result (RAN, details in `runs/apex_validation/`, `runs/apex_candidates/`, `runs/overlap_check/`, and CLAUDE.md):** on the 385 TEST peptides APEX scored, APEX PRIMARY has Spearman 0.015 with the true pMIC (our regressor 0.671 on the same
+  peptides, random split); its values are compressed (sd 0.22 against 0.97) and about one log unit less potent than the labels. APEX is therefore a weak checker for this data set. It was **not** used to select anything; the candidates were
+  selected with our regressor. APEX's training data include DBAASP (one of our 14 sources); no sanity measure here supports a claim that V1, V2 or random works.
+
 ## MAC-AMP port (module 1, module 2, Stage-0 ranking)
 `ampdesign/macamp_port/` holds the upstream code that is needed (each file says which upstream file and function it comes from and what was
 changed); `ampdesign/macamp_round.py` chains it. The generators and the agent-written scorer are untouched and parked; `review_simple.py` is
@@ -221,7 +234,7 @@ command lines in `config.yaml` have not been run here: check them against your i
 Qwen via Ollama: `reasoning_effort: none` on a reviewer switches thinking off (much faster; scores differ).
 
 ## Before trusting a number
-- The regressor is moderate (R2 about 0.5, random split). Selection favours its errors; check finalists with an independent predictor.
+- The regressor is moderate (R2 about 0.5, random split). Selection favours its errors; an independent predictor is needed, but APEX (the only one run so far) does not reproduce our TEST labels (Spearman 0.015), so it is a weak checker.
 - The label tails are suspect (see CLAUDE.md, "pMIC labels"): about 2.6% of peptides have pMIC < -3, and the three lowest labels imply MICs above
   1,000 mg/mL. The data are compiled from 14 databases and are used as they are (Saloni: the data is correct and must not be preprocessed); the
   -6.85 label traces to DRAMP18471, where the source writes "7.07 M", almost certainly a unit typo for uM. A known source-data issue, documented,

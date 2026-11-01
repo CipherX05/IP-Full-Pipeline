@@ -1,0 +1,138 @@
+{
+  "threshold": 0.8,
+  "refs": {
+    "bert_ec": {
+      "file": "bert_ampep60/EC.csv",
+      "n_rows": 4042,
+      "n_unique": 4042,
+      "bytes": 491417,
+      "sha1": "76b2a1db3bbfc0607735dff458a0e280c995571a"
+    },
+    "bert_sa": {
+      "file": "bert_ampep60/SA.csv",
+      "n_rows": 3275,
+      "n_unique": 3231,
+      "bytes": 397532,
+      "sha1": "db83474031ee0e1f2f60a9b17bd1c6d74b01378d"
+    },
+    "mbc_ec": {
+      "file": "mbc_attention/EC.csv",
+      "n_rows": 3929,
+      "n_unique": 3929,
+      "bytes": 230723,
+      "sha1": "560b88f9253eda931968e052bdbb2a8666939b77"
+    }
+  },
+  "sets": {
+    "TRAIN": {
+      "bert_ec": {
+        "n": 1580,
+        "n_exact": 748,
+        "n_ge": 942
+      },
+      "bert_sa": {
+        "n": 1580,
+        "n_exact": 481,
+        "n_ge": 724
+      },
+      "mbc_ec": {
+        "n": 1580,
+        "n_exact": 723,
+        "n_ge": 918
+      },
+      "any": {
+        "n": 1580,
+        "n_exact": 816,
+        "n_ge": 994
+      }
+    },
+    "TEST": {
+      "bert_ec": {
+        "n": 395,
+        "n_exact": 179,
+        "n_ge": 219
+      },
+      "bert_sa": {
+        "n": 395,
+        "n_exact": 120,
+        "n_ge": 161
+      },
+      "mbc_ec": {
+        "n": 395,
+        "n_exact": 179,
+        "n_ge": 219
+      },
+      "any": {
+        "n": 395,
+        "n_exact": 200,
+        "n_ge": 234
+      }
+    },
+    "V1": {
+      "bert_ec": {
+        "n": 1000,
+        "n_exact": 1,
+        "n_ge": 19
+      },
+      "bert_sa": {
+        "n": 1000,
+        "n_exact": 1,
+        "n_ge": 18
+      },
+      "mbc_ec": {
+        "n": 1000,
+        "n_exact": 1,
+        "n_ge": 19
+      },
+      "any": {
+        "n": 1000,
+        "n_exact": 1,
+        "n_ge": 22
+      }
+    },
+    "V2": {
+      "bert_ec": {
+        "n": 1000,
+        "n_exact": 3,
+        "n_ge": 460
+      },
+      "bert_sa": {
+        "n": 1000,
+        "n_exact": 1,
+        "n_ge": 338
+      },
+      "mbc_ec": {
+        "n": 1000,
+        "n_exact": 3,
+        "n_ge": 451
+      },
+      "any": {
+        "n": 1000,
+        "n_exact": 3,
+        "n_ge": 479
+      }
+    },
+    "random": {
+      "bert_ec": {
+        "n": 1000,
+        "n_exact": 0,
+        "n_ge": 459
+      },
+      "bert_sa": {
+        "n": 1000,
+        "n_exact": 0,
+        "n_ge": 325
+      },
+      "mbc_ec": {
+        "n": 1000,
+        "n_exact": 0,
+        "n_ge": 450
+      },
+      "any": {
+        "n": 1000,
+        "n_exact": 0,
+        "n_ge": 478
+      }
+    }
+  }
+}

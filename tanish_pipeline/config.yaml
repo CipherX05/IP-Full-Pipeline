@@ -147,3 +147,13 @@ llm:
     model: gemini-2.5-flash        # CHECK the model name available to your key (gemini-2.5-pro gave 404 for it on 25 Oct 2026)
     api_key_env: GEMINI_API_KEY
   agent_written_scorer: false      # true: Gemini writes the scoring function, validator checks it
+
+apex:                              # INDEPENDENT MIC predictor for a sanity measure (scripts/run_apex.py). Settings fixed on 2 Nov 2026 BEFORE any run.
+  # APEX = Wan et al., Nat Biomed Eng 2024, https://gitlab.com/machine-biology-group-public/apex (Penn Software APEX licence: non-profit research use). Its code and weights are NOT
+  # in this repo and must never be committed: a clone lives OUTSIDE it and OneDrive, run in its own venv (C:\Users\tanis\tools\venv_apex).
+  dir: C:/Users/tanis/tools/apex
+  min_len: 8                       # a sequence outside min_len..max_len, or with a letter outside the 20 amino acids, gets NaN and a flag (nothing is truncated or dropped)
+  max_len: 50
+  batch_size: 500
+  # PRIMARY aggregate = mean of APEX's 34 strain pMIC (pMIC = -log10 MIC in uM = network output - 6, the 40 MICs averaged in uM as in APEX's own predict.py);
+  # SECONDARY = mean over the strains whose name starts with "E. coli" (4). Higher = more potent, the same sign as our pMIC. DBAASP is in APEX's training data (one of our 14 sources).

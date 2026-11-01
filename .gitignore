@@ -36,3 +36,13 @@ desktop.ini
 *.joblib
 # trained-model folders of the default config
 /tanish_pipeline/models/
+
+# ---- APEX (Wan et al., Nat Biomed Eng 2024). Penn Software APEX licence: non-profit research use, no distribution to commercial third parties.
+# Its code and weights stay OUTSIDE this repo (clone in C:\Users\tanis\tools\apex) and must never be committed; only our scripts/run_apex.py and its OUTPUTS live here.
+/apex/
+/tanish_pipeline/apex/
+trained_models/
+trained_all_model_*
+best_key_list
+aaindex1.csv
+Predicted_MICs.csv
