@@ -8,13 +8,18 @@
 3. Runs scripts/run_loop.py --macamp for V1 and then V2 (separate out dirs <out-root>/arms/v1 and /v2, logs next to them) and keeps <out-root>/progress.json and progress.md up to date
    every 30 s: per loop the batches done, the Gemini calls and how many failed (a call = one Gemini reviewer answer or one Area Chair answer of one review; a batch is reviewed
    `review_repeats` times, so a full loop has 10 x 2 x 2 = 40 Gemini calls and 20 Qwen calls). A loop in which MORE than 20% of the Gemini calls failed is marked, and the run continues.
+4. (2 Nov 2026) Review quality: the progress file also shows, per loop and reviewer, how many reviews had no parsed score and how many Qwen retries were made and recovered
+   (macamp.retry_unparsed_review, macamp.review_guard). If the guard stops an ARM (scripts/run_loop.py exits with code 3 and writes arms/<v>/STOPPED_review_quality.json), the arm is
+   shown as STOPPED with the reason in progress.json / progress.md and the OTHER arm carries on. Any other non-zero exit code is still shown as CRASHED.
 Nothing here changes a setting between loops or after a result."""
 import argparse, glob, hashlib, json, os, re, subprocess, sys, threading, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import yaml
 from ampdesign.config import load_config
+from ampdesign.review_quality import reply_status
 
 FAIL_LIMIT = 0.20
+STOP_EXIT_CODE, STOP_FILE = 3, "STOPPED_review_quality.json"        # = scripts/run_loop.py
 N_LOOPS = 3
 REGRESSOR = r"C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\runs\v2_vs_random\models\repro_paac_soc_etr.joblib"
 DATA = {"train_csv": "C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TRAIN.csv",
@@ -60,9 +65,13 @@ def preflight(model: str, generate=None) -> dict:
 
 def loop_llm_stats(out_dir: str, loop: int, limit: float = FAIL_LIMIT) -> dict:
     """Gemini and Qwen call counts of one loop from its batch jsons (round<loop>_batch<b>.json). A review = one pass of the reviewers and the Area Chair over one batch;
-    Gemini calls = 2 per review (the Gemini reviewer and the Area Chair), Qwen calls = 1 per review."""
+    Gemini calls = 2 per review (the Gemini reviewer and the Area Chair), Qwen calls = 1 per review.
+    `reviewers`: per reviewer the reviews with NO parsed score (a failed call, or free text), counted from the reviewers' own replies (so also for batch files written
+    before the review guard existed), the Qwen retries made and the retries that recovered a score (format_check, written since 2 Nov 2026), and the unparsed share.
+    `unparsed_over_limit` is True if any reviewer's unparsed share of the reviews counted so far is above `limit`."""
     files = glob.glob(os.path.join(out_dir, f"round{loop}_batch*.json"))
     reviews = g_rev = chair = q_rev = 0
+    per = {}
     for f in files:
         d = json.load(open(f, encoding="utf-8"))
         for r in (d.get("repeats") or [d]):
@@ -71,10 +80,23 @@ def loop_llm_stats(out_dir: str, loop: int, limit: float = FAIL_LIMIT) -> dict:
             g_rev += "Gemini" in failed
             q_rev += "Qwen" in failed
             chair += bool(r.get("area_chair_failed"))
+            for name, text in (r.get("reviewer_outputs") or {}).items():
+                c = per.setdefault(name, {"reviews": 0, "unparsed": 0, "no_reply": 0, "no_score": 0, "retried": 0, "recovered": 0})
+                c["reviews"] += 1
+                st = reply_status(text)
+                c["no_reply"] += st == "no_reply"
+                c["no_score"] += st == "no_score"
+                c["unparsed"] += st in ("no_reply", "no_score")
+                fc = (r.get("format_check") or {}).get(name) or {}
+                c["retried"] += bool(fc.get("retried"))
+                c["recovered"] += bool(fc.get("recovered"))
+    for c in per.values():
+        c["unparsed_share"] = c["unparsed"] / c["reviews"] if c["reviews"] else 0.0
     calls, bad = 2 * reviews, g_rev + chair
     share = bad / calls if calls else 0.0
     return {"batches": len(files), "reviews": reviews, "gemini_calls": calls, "gemini_reviewer_failed": g_rev, "area_chair_failed": chair, "gemini_failed": bad,
-            "gemini_failure_share": share, "marked": bool(calls and share > limit), "qwen_calls": reviews, "qwen_failed": q_rev}
+            "gemini_failure_share": share, "marked": bool(calls and share > limit), "qwen_calls": reviews, "qwen_failed": q_rev,
+            "reviewers": per, "unparsed_over_limit": any(c["unparsed_share"] > limit + 1e-9 for c in per.values())}
 
 
 def version_status(out_dir: str, n_loops: int = N_LOOPS) -> list:
@@ -92,12 +114,22 @@ def write_progress(out_root: str, state: dict):
     with open(os.path.join(out_root, "progress.json"), "w", encoding="utf-8") as f:
         json.dump(state, f, indent=2)
     lines = [f"# Progress ({state['updated']}) phase: {state['phase']}", ""]
+    for v, why in (state.get("stopped_arms") or {}).items():
+        lines.append(f"**{v} STOPPED by the review-quality guard:** {why}")
+    if state.get("stopped_arms"):
+        lines.append("")
     for v, info in state.get("versions", {}).items():
         lines.append(f"## {v}: {info['status']}" + (f" (exit code {info['returncode']})" if info.get("returncode") is not None else ""))
         for r in info.get("loops", []):
             mark = "  <<< MARKED: more than 20% of the Gemini calls of this loop failed" if r["marked"] else ""
             lines.append(f"- loop {r['loop']}: {r['status']}; batches {r['batches']}/10; Gemini calls {r['gemini_calls']}, failed {r['gemini_failed']} "
                          f"({100 * r['gemini_failure_share']:.0f}%: reviewer {r['gemini_reviewer_failed']}, chair {r['area_chair_failed']}); Qwen failed {r['qwen_failed']} of {r['qwen_calls']}{mark}")
+            if r.get("reviewers"):
+                lines.append("  reviews with no parsed score / retried / recovered by the retry: " + "; ".join(
+                    f"{n} {c['unparsed']} of {c['reviews']} / {c['retried']} / {c['recovered']}" for n, c in r["reviewers"].items())
+                    + ("  <<< a reviewer is above the 20% limit" if r.get("unparsed_over_limit") else ""))
+        if info.get("stop_reason"):
+            lines.append(f"  **ARM STOPPED by the review-quality guard** (files already written are kept): {info['stop_reason'].get('message')}")
         if info.get("log_tail"):
             lines.append("  last log lines: " + " | ".join(info["log_tail"]))
         lines.append("")
@@ -151,7 +183,14 @@ def main(argv=None):
                 info["loops"], info["log_tail"] = version_status(out_dir), tail(log_path)
                 write_progress(out_root, state)
                 time.sleep(30)
-        info["returncode"], info["status"] = proc.returncode, ("finished" if proc.returncode == 0 else "CRASHED")
+        info["returncode"] = proc.returncode
+        info["status"] = "finished" if proc.returncode == 0 else ("STOPPED (review quality)" if proc.returncode == STOP_EXIT_CODE else "CRASHED")
+        if proc.returncode == STOP_EXIT_CODE:                       # the reason goes to the progress file; the next arm still runs
+            try:
+                info["stop_reason"] = json.load(open(os.path.join(out_dir, STOP_FILE), encoding="utf-8"))
+            except (OSError, ValueError):
+                info["stop_reason"] = {"message": f"exit code {STOP_EXIT_CODE} but {STOP_FILE} could not be read"}
+            state.setdefault("stopped_arms", {})[v] = info["stop_reason"].get("message")
         info["loops"], info["log_tail"] = version_status(out_dir), tail(log_path)
         write_progress(out_root, state)
     sha2 = hashlib.sha1(open(REGRESSOR, "rb").read()).hexdigest()

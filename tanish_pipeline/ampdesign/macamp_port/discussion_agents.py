@@ -47,6 +47,14 @@
 #      in Chinese; the word is now "English". (b) New general provision 4: when sim_score is "foldseek_similarity: not available", do not infer
 #      the similarity, and score Orig only from batch diversity and low-complexity / k-mer evidence. AREA_CHAIR_AGENT_en.txt and
 #      CoreWordList_en.json are still byte-identical to upstream.
+#  11. DEVIATION (2 Nov 2026, Tanish; OFF unless run_pipeline(retry_unparsed=True), which macamp.retry_unparsed_review switches on): one retry for a
+#      local (Ollama) reviewer whose reply has NO parsed [Score_*] tag at all, i.e. free text instead of the four-line format (seen in the three-loop
+#      run: all 20 Qwen replies of one loop were summaries of the data, Sc was 0.0 and nothing flagged it). The retry repeats the same request with
+#      FORMAT_REMINDER appended to the user message (the data) and keeps the second reply if it has at least one parsed score, otherwise the first. Upstream
+#      has no retry and feeds whatever comes back to the Area Chair. The reply of a FAILED call ("did not provide a comment") is not retried (the wrapper
+#      already tried three times), and a Gemini reply is not retried (a free-text Gemini reply is not what happened, and a retry costs a daily request).
+#      diagnostics["format_check"] records, per reviewer, how many scores the first reply had, whether it was retried and whether the retry recovered it.
+#      scored_dims() counts the parsed scores with upstream's own _extract_score_from_text, so "parsed" means exactly what the Area Chair arithmetic uses.
 import json
 import logging
 import os
@@ -57,7 +65,7 @@ from typing import Any, Dict, List, Optional
 
 import requests
 
-from .area_chair_calculate_helper import compute_metacore_all, compute_meta_score, format_area_meta_with_scores
+from .area_chair_calculate_helper import _extract_score_from_text, compute_metacore_all, compute_meta_score, format_area_meta_with_scores
 from .perplexity_helper import replace_scores_in_perplexity
 
 logger = logging.getLogger(__name__)
@@ -102,6 +110,27 @@ def strip_think(text: str) -> str:
 def is_failed_reply(text: Optional[str]) -> bool:
     """True when `text` is one of the wrappers' fixed failure replies ("... did not provide a comment ...") or empty."""
     return not (text or "").strip() or "did not provide a comment" in (text or "")[:120]
+
+
+SCORE_DIMS = ("EFF", "Safe", "DevStruct", "Orig")
+
+# appended to the data (the user message) when a local reviewer's reply had no parsed score and is asked once more (header change 11)
+FORMAT_REMINDER = ("\n\nREMINDER: your previous reply did not follow the required output format. Do not summarise, restructure or comment on the data. "
+                   "Reply with exactly the four review lines [EFF:], [Safe:], [DevStruct:], [Orig:] in the required format, each with its score tag "
+                   "[Score_EFF: x], [Score_Safe: x], [Score_DS: x], [Score_Orig: x].")
+
+
+def scored_dims(text: Optional[str]) -> int:
+    """How many of the four dimensions (EFF, Safe, DevStruct, Orig) have a parsed [Score_*] tag in a reviewer's reply: 0 for free text or a failed call.
+    Uses upstream's own parser, so 'parsed' is exactly what the Area Chair arithmetic counts as a responder."""
+    if not text:
+        return 0
+    return sum(_extract_score_from_text(text, d) is not None for d in SCORE_DIMS)
+
+
+def _is_local_reviewer(agent) -> bool:
+    """True for a reviewer that runs through Ollama (the only kind that gets the format retry)."""
+    return str(getattr(getattr(agent, "model", None), "name", "")).lower().startswith("ollama")
 
 
 def _api_key() -> Optional[str]:
@@ -451,6 +480,7 @@ def run_pipeline(
     rescore: bool = False,
     gemini_model: Optional[str] = None,
     agents_override=None,
+    retry_unparsed: bool = False,
 ):
     """
     - experiment: 'all_llama_local' | 'all_qwen_local' | 'qwen_reviewers_gemini_ac' | 'qwen_gemini_reviewers_gemini_ac'
@@ -459,6 +489,7 @@ def run_pipeline(
     - local_options: {'temperature': 0.7, 'top_p': 0.9, 'num_predict': 1024, 'num_ctx': 16384, 'think': None}
     - diagnostics: optional dict, filled in place (change 7)
     - agents_override: (agents, meta_reviewer) built by the caller (tests, or to reuse the same wrappers for many batches)
+    - retry_unparsed: header change 11 (default False = upstream behaviour)
     Returns (critical_comments, critical_score, evaluations) as upstream.
     """
     meta = dict(meta or {})
@@ -511,6 +542,7 @@ def run_pipeline(
 
     # three reviewers, independently
     evaluations = {}
+    format_check = {}
     for name, agent in agents.items():
         info = {**meta, "agent": name}
         if name in normalized_skips:
@@ -518,7 +550,18 @@ def run_pipeline(
             evaluations[name] = _load_default_empty_evaluation()
         else:
             logger.info("%s: evaluating", name)
-            evaluations[name] = agent.generate_response(json_str, meta=info)
+            text = agent.generate_response(json_str, meta=info)
+            n0 = scored_dims(text)
+            fc = {"first_scored_dims": n0, "retried": False, "recovered": False}
+            if retry_unparsed and n0 == 0 and not is_failed_reply(text) and _is_local_reviewer(agent):     # header change 11
+                logger.warning("%s: reply has no parsed [Score_*] tag (free text?); asking once more with a format reminder", name)
+                text2 = agent.generate_response(json_str + FORMAT_REMINDER, meta={**info, "retry": 1})
+                n1 = scored_dims(text2)
+                fc.update(retried=True, retry_scored_dims=n1, recovered=n1 > 0)
+                if n1 > 0:
+                    text = text2
+            evaluations[name] = text
+            format_check[name] = fc
             logger.info("[%s]:\n%s", name, evaluations[name])
 
     # Area Chair: aggregate and score
@@ -552,7 +595,7 @@ def run_pipeline(
         per_dim = compute_metacore_all(evaluations, raw_ac)
         overall, comps = compute_meta_score(per_dim)
         diagnostics.update({
-            "parse_ok": parse_ok, "attempts": attempt + 1, "ac_raw": raw_ac, "ac_formatted": meta_review_output,
+            "parse_ok": parse_ok, "attempts": attempt + 1, "ac_raw": raw_ac, "ac_formatted": meta_review_output, "format_check": format_check,
             "per_dim": per_dim, "components": comps, "overall": overall,
             "responders": {d: per_dim[d]["debug"]["num_responders"] for d in per_dim},
             "gamma": {d: per_dim[d]["debug"]["gamma"] for d in per_dim},

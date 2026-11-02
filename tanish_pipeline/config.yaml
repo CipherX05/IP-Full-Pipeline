@@ -114,6 +114,21 @@ macamp:                            # MAC-AMP port: module 1 + module 2 + Stage-0
   tox_flag_threshold: 0.38         # tox_flag = ToxinPred 3 Hybrid Score >= this (0.38 = the threshold the ported toxinpred3_predict uses); reporting only
   tox_filter: false                # true: remove tox_flag peptides from the final top-N (the next best take their place). The ranking itself stays
                                    # MAC-AMP-faithful and `rank` keeps its gaps. Peptides with no ToxinPred 3 value are not removed. Not decided yet.
+  # --- added 2 Nov 2026 at Tanish's direction (after the three-loop run, where all 20 Qwen replies of V1 loop 3 were free text, Sc was 0.0 and nothing flagged it).
+  #     Code and tests only so far: no loop has been run with these settings. A config written before this date has none of these keys and behaves as before (all off).
+  retry_unparsed_review: true      # DEVIATION from MAC-AMP: a Qwen reply with NO parsed [Score_*] tag (free text) is asked once more with a short format reminder;
+                                   # the second reply is kept if it has at least one score. Gemini replies and failed calls are not retried. Retries are counted per loop.
+  review_guard: true               # a reply with no parsed score counts as a failed call. If MORE than max_unparsed_share of one reviewer's reviews in a loop have none
+                                   # (any reviewer, Gemini included: a 429 is a review with no parsed score), or Sc is exactly 0.0 for every batch of the loop, the arm STOPS
+                                   # (files already written are kept, scripts/run_loop.py exits with code 3, STOPPED_review_quality.json, the driver's progress file
+                                   # shows the reason, and the other arm carries on). Exactly the limit is allowed.
+  max_unparsed_share: 0.20
+  max_per_root: null               # DEVIATION from MAC-AMP, OFF by default: at most N kept peptides may share one lineage root (V2: the TRAIN seed they descend from).
+                                   # The final selection walks the r ranking, skips a peptide whose root already has N kept, and goes on down the list; the skipped
+                                   # peptides are in round<L>_cap_skipped.csv and `rank` keeps the uncapped rank. It acts only inside the shortlist (it does not change
+                                   # what is shortlisted or reviewed): if the shortlist has too few peptides that fit, FEWER than n_keep are kept and the round says so.
+                                   # Not applied (and logged) for an arm without lineage files, i.e. V1.
+  max_per_nn: null                 # the same for the nearest-TRAIN peptide (made for V1, which has no lineage; works for any arm). Both caps may be set together.
   experiment: qwen_gemini_reviewers_gemini_ac   # two reviewers (Qwen via Ollama, Gemini) + Gemini Area Chair. With 2 reviewers the disagreement
                                    # penalty can never apply (it needs >= 3), so Sc is the plain mean of the two reviewers' scores: the review is
                                    # NOT disagreement-aware. Other modes: qwen_reviewers_gemini_ac (3 x the same Qwen), all_qwen_local, all_llama_local.

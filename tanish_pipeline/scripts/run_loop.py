@@ -15,6 +15,24 @@ from ampdesign.data import load_table
 from ampdesign.factory import build_llms, build_tools, load_independent, load_regressor
 from ampdesign.loop import run_loop, seed_options_from_config
 from ampdesign.macamp_round import apply_env, round_fn_from_config
+from ampdesign.review_quality import ReviewQualityError
+
+STOP_EXIT_CODE = 3          # the arm was stopped by the review-quality guard (macamp.review_guard); scripts/run_three_loops.py reads this code
+STOP_FILE = "STOPPED_review_quality.json"
+
+
+def run_and_record_stop(run, out_dir, version):
+    """Call run(). If the review-quality guard stops the arm (ReviewQualityError), the files already written stay, the reason is written to
+    <out_dir>/STOPPED_review_quality.json (read by scripts/run_three_loops.py for its progress file) and returned; otherwise None."""
+    try:
+        run()
+    except ReviewQualityError as e:
+        stopped = {"version": version, "time": time.strftime("%Y-%m-%d %H:%M:%S"), "message": str(e), **e.info}
+        with open(os.path.join(out_dir, STOP_FILE), "w", encoding="utf-8") as f:
+            json.dump(stopped, f, indent=2)
+        print(f"ARM STOPPED (review quality): {e}", flush=True)
+        return stopped
+    return None
 
 
 def build_generator(version, cfg, match_candidates=None):
@@ -54,10 +72,13 @@ if __name__ == "__main__":
     if a.macamp:
         round_fn, s2 = round_fn_from_config(cfg, train, reg, out_dir, review=not a.no_llm)
         setup.update(s2)
-    run_loop(version=a.version, generator=gen, regressor=reg, cheap_tools=cheap, expensive_tools=expensive, reviewers=reviewers, chair=chair,
-             train_df=train, out_dir=out_dir, n_loops=lp["n_loops"], n_candidates=lp["n_candidates"], n_keep=lp["n_keep"],
-             expensive_top_k=lp["expensive_top_k"], batch_size=lp["review_batch_size"], scorer_llm=scorer_llm,
-             seed_rule=cfg["esm2"]["seed_rule"], n_seeds=cfg["esm2"]["n_seeds"],
-             seed_opts=seed_options_from_config(cfg["esm2"]), independent=load_independent(cfg), round_fn=round_fn)
+    stopped = run_and_record_stop(
+        lambda: run_loop(version=a.version, generator=gen, regressor=reg, cheap_tools=cheap, expensive_tools=expensive, reviewers=reviewers, chair=chair,
+                         train_df=train, out_dir=out_dir, n_loops=lp["n_loops"], n_candidates=lp["n_candidates"], n_keep=lp["n_keep"],
+                         expensive_top_k=lp["expensive_top_k"], batch_size=lp["review_batch_size"], scorer_llm=scorer_llm,
+                         seed_rule=cfg["esm2"]["seed_rule"], n_seeds=cfg["esm2"]["n_seeds"],
+                         seed_opts=seed_options_from_config(cfg["esm2"]), independent=load_independent(cfg), round_fn=round_fn), out_dir, a.version)
     with open(os.path.join(out_dir, "setup_seconds.json"), "w", encoding="utf-8") as f:
         json.dump(setup, f, indent=2)
+    if stopped:
+        sys.exit(STOP_EXIT_CODE)

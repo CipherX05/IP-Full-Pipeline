@@ -25,6 +25,7 @@ from scipy.stats import spearmanr
 from . import review_simple as rv
 from . import selection as sel
 from . import AA
+from .review_quality import ReviewQualityError
 from .similarity import identity, nearest
 from .tools import collect
 
@@ -68,6 +69,24 @@ def run_loop(*, version: str, generator, regressor, cheap_tools, expensive_tools
         notes.append(msg)
         log(msg)
 
+    def write_outputs(stopped=None) -> pd.DataFrame:
+        """summary.csv and run_meta.json of the loops finished so far. `stopped` (a dict) is set when the arm was stopped by a review-quality error:
+        the finished loops are still documented, and run_meta says that the run did not finish."""
+        out = pd.DataFrame(summary)
+        out.to_csv(os.path.join(out_dir, "summary.csv"), index=False)
+        _write(os.path.join(out_dir, "run_meta.json"), json.dumps({
+            "version": version, "n_loops_requested": n_loops, "n_loops_done": len(summary), "n_candidates": n_candidates,
+            "n_keep": n_keep, "expensive_top_k": expensive_top_k, "n_train": len(train_df), "seed_rule": seed_rule, "n_seeds": n_seeds,
+            "seed_opts": {"max_identity": (seed_opts or {}).get("max_identity"), "n_excluded": len((seed_opts or {}).get("exclude") or ()),
+                          "min_net_charge": (seed_opts or {}).get("min_net_charge"), "max_cys_fraction": (seed_opts or {}).get("max_cys_fraction"),
+                          "max_cys_count": (seed_opts or {}).get("max_cys_count")},
+            "seed_filters": seed_filter_info,
+            "cheap_tools": [type(t).__name__ for t in cheap_tools], "expensive_tools": [type(t).__name__ for t in expensive_tools],
+            "reviewers": list(reviewers), "agent_written_scorer": scorer_llm is not None and scorer is None,
+            "independent_check": independent is not None, "pmic_convention": "negative log MIC, higher = more potent",
+            "stopped": stopped, "stage_seconds": stage_seconds, "messages": notes}, indent=2))
+        return out
+
     for loop in range(1, n_loops + 1):
         t0 = time.time()
         # 1. generate
@@ -95,7 +114,12 @@ def run_loop(*, version: str, generator, regressor, cheap_tools, expensive_tools
 
         if round_fn is not None:                       # MAC-AMP port: module 1 + module 2 + Stage-0 score do steps 3-6
             t1 = time.time()
-            short, top = round_fn(cands, loop)
+            try:
+                short, top = round_fn(cands, loop)
+            except ReviewQualityError as e:            # the review of this loop is not usable: keep what is written, document the finished loops, stop this arm
+                say(f"loop {loop}: STOPPED by the review-quality guard: {e}")
+                write_outputs(stopped={"loop": loop, "message": str(e), **e.info})
+                raise
             t_round = time.time() - t1
             stage_seconds.append({"loop": loop, "generate_seeds_and_candidates": round(t_gen, 1), "round_all_stages": round(t_round, 1)})
             rho = float("nan")
@@ -204,20 +228,7 @@ def run_loop(*, version: str, generator, regressor, cheap_tools, expensive_tools
             row["spearman_pred_vs_indep_top"] = rho
         summary.append(row)
         log(json.dumps(row))
-    out = pd.DataFrame(summary)
-    out.to_csv(os.path.join(out_dir, "summary.csv"), index=False)
-    _write(os.path.join(out_dir, "run_meta.json"), json.dumps({
-        "version": version, "n_loops_requested": n_loops, "n_loops_done": len(summary), "n_candidates": n_candidates,
-        "n_keep": n_keep, "expensive_top_k": expensive_top_k, "n_train": len(train_df), "seed_rule": seed_rule, "n_seeds": n_seeds,
-        "seed_opts": {"max_identity": (seed_opts or {}).get("max_identity"), "n_excluded": len((seed_opts or {}).get("exclude") or ()),
-                      "min_net_charge": (seed_opts or {}).get("min_net_charge"), "max_cys_fraction": (seed_opts or {}).get("max_cys_fraction"),
-                      "max_cys_count": (seed_opts or {}).get("max_cys_count")},
-        "seed_filters": seed_filter_info,
-        "cheap_tools": [type(t).__name__ for t in cheap_tools], "expensive_tools": [type(t).__name__ for t in expensive_tools],
-        "reviewers": list(reviewers), "agent_written_scorer": scorer_llm is not None and scorer is None,
-        "independent_check": independent is not None, "pmic_convention": "negative log MIC, higher = more potent",
-        "stage_seconds": stage_seconds, "messages": notes}, indent=2))
-    return out
+    return write_outputs()
 
 
 def _finite_scores(fn, rows: list[dict]):

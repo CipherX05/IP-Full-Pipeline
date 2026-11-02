@@ -19,6 +19,12 @@ already had (cheap tools on everything, structure and LLM review only on a short
     (ToxinPred 3 Hybrid Score >= `tox_flag_threshold`, default 0.38 = the threshold the ported toxinpred3_predict uses; <NA> if the tool failed).
     With `tox_filter=True` (default False) flagged peptides are removed from the final top `n_keep` (the next best take their place; `rank`
     stays the faithful rank, so it then has gaps). Peptides whose ToxinPred 3 call failed are not removed: they are not known to be toxic.
+    DEVIATION (2 Nov 2026), both OFF by default (caps.py): `max_per_root` (V2: at most N kept peptides share one TRAIN root seed) and `max_per_nn` (at
+    most N kept share one nearest-TRAIN peptide). The final selection walks the r ranking, skips a peptide whose root / nearest already has N kept, and goes
+    on down the list; the skipped peptides are written to round<L>_cap_skipped.csv. MAC-AMP keeps the top n_keep by r.
+ 7. Review quality (2 Nov 2026, review_quality.py; the flags are OFF in this function and ON in config.yaml): `retry_unparsed` asks a local reviewer once
+    more when its reply has no parsed [Score_*] tag; `review_guard` counts a reply with no parsed score as a failed call and stops the arm
+    (ReviewQualityError, files kept) if more than `max_unparsed_share` of one reviewer's reviews in the loop have none, or Sc is exactly 0.0 for every batch.
 
 Failed tools: upstream's fallback value is -1.0 (0.0 for a failed structure or MIC). The reviewer prompt promises "missing values are filled with
 null", so those sentinels become null in the JSON the reviewers see; the tables keep the raw value and a `*_failed` flag.
@@ -36,9 +42,12 @@ from typing import Callable, Optional
 import numpy as np
 import pandas as pd
 
+from .caps import apply_caps, check_cap
+from .lineage import parents_of, root_of
 from .macamp_port import boundary
-from .macamp_port.discussion_agents import build_agents_by_experiment, is_failed_reply, run_pipeline, _load_prompt
+from .macamp_port.discussion_agents import build_agents_by_experiment, is_failed_reply, run_pipeline, scored_dims, _load_prompt
 from .macamp_port.evaluation_service import Evaluator, compute_rewards, safe_pow
+from .review_quality import ReviewMonitor, ReviewQualityError, reply_status
 from .similarity import nearest
 
 _FAIL = {"amp_score": (-1.0,), "toxicity_score": (-1.0,), "plddt_score": (-1.0, 0.0), "similarity_score": (-1.0,), "mic_original": (-1.0, 0.0)}
@@ -117,10 +126,14 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
                      experiment: str = "qwen_gemini_reviewers_gemini_ac", local_models=None, ollama_host=None, local_options=None,
                      gemini_model=None, rescore: bool = False, agents=None, run_pipeline_fn: Callable = run_pipeline,
                      batch_seed: Optional[int] = 42, tox_flag_threshold: float = DEFAULT_TOX_FLAG_THRESHOLD, tox_filter: bool = False,
-                     review_repeats: int = 1, log: Callable = print):
+                     review_repeats: int = 1, retry_unparsed: bool = False, review_guard: bool = False, max_unparsed_share: float = 0.20,
+                     max_per_root: Optional[int] = None, max_per_nn: Optional[int] = None, log: Callable = print):
     """Returns (shortlist_df, top_df). review=False skips module 2: r is then G alone (Sc and g are NaN) and the table says so.
     batch_seed: seed of the shuffle of the shortlist before it is cut into review batches (None = keep the pre-score order).
     tox_flag_threshold / tox_filter: see the module docstring, item 6.
+    retry_unparsed / review_guard / max_unparsed_share: item 7. With review_guard False the function behaves as before (only the fixed failure texts
+      count as failed calls and nothing is raised); the per-reviewer format counts are written either way (round<L>_review_quality.json).
+    max_per_root / max_per_nn: item 6, caps on the kept set (None = off).
     review_repeats: 1 = one review per batch, as upstream. N > 1 (DEVIATION, 28 Oct 2026): every batch is reviewed N times with fresh LLM calls and
       the batch's Sc is the mean of the N values (Sc is a noisy number built from sampled LLM text). The batch json keeps every Sc (`Sc_repeats`),
       their sd (`Sc_sd`) and, for N > 1, every review in full (`repeats`); `responders` / `gamma` are the minimum over the reviews, `components`
@@ -128,6 +141,7 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
     if int(review_repeats) != review_repeats or review_repeats < 1:
         raise ValueError(f"review_repeats must be an integer >= 1, got {review_repeats!r}")
     review_repeats = int(review_repeats)
+    max_per_root, max_per_nn = check_cap("max_per_root", max_per_root), check_cap("max_per_nn", max_per_nn)      # a bad value stops here, not after the review
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
     boundary.set_regressor(regressor)
@@ -158,7 +172,8 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
     sec_struct, t_stage = time.time() - t_stage, time.time()
     short["plddt"] = struct["structure_prediction"]
     short["similarity"] = struct["similarity_analysis"]
-    short["nn_identity"] = [nearest(s, train_seqs)[0] for s in seqs]
+    nn = [nearest(s, train_seqs) for s in seqs]
+    short["nn_identity"], short["nn_train_seq"] = [x[0] for x in nn], [x[1] for x in nn]
     short["plddt_failed"] = [v in (-1.0, 0.0) for v in short["plddt"]]
     short["sim_failed"] = [v == -1.0 or (isinstance(v, float) and math.isnan(v)) for v in short["similarity"]]
     n_nosim = int(short["sim_failed"].sum())
@@ -182,6 +197,16 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
     sc_by_idx = np.full(len(seqs), np.nan)
     batch_id = np.full(len(seqs), -1)
     batch_notes = []
+    n_batches = -(-len(seqs) // batch_size) if seqs else 0
+    monitor = ReviewMonitor(planned=n_batches * review_repeats, max_share=max_unparsed_share, enforce=review_guard)
+    run_extra = {"retry_unparsed": True} if retry_unparsed else {}          # passed only when on, so a run_pipeline_fn without the argument keeps working
+
+    def write_review_quality(stopped=None):
+        with open(os.path.join(out_dir, f"round{loop_id}_review_quality.json"), "w", encoding="utf-8") as f:
+            json.dump({"loop": loop_id, "review_guard": bool(review_guard), "retry_unparsed": bool(retry_unparsed), "max_unparsed_share": max_unparsed_share,
+                       "batches_planned": n_batches, "review_repeats": review_repeats, "reviews_planned_per_reviewer": monitor.planned,
+                       "reviewers": monitor.summary(), "batch_Sc": [n["Sc"] for n in batch_notes], "stopped": stopped}, f, indent=2, default=str)
+
     if review and seqs:
         if agents is None:
             reviewer_prompt, chair_prompt = _load_prompt()
@@ -197,11 +222,18 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
             for rep in range(review_repeats):
                 diag: dict = {}
                 comments, sc_k, evaluations = run_pipeline_fn(chunk, skip_agents=[], experiment=experiment, diagnostics=diag, agents_override=agents,
-                                                              meta={"stage": "round", "iter": loop_id, "response_id": b, "repeat": rep})
-                # a failed LLM call comes back as a fixed "did not provide a comment" text and the round would otherwise carry on as if it were a review
+                                                              meta={"stage": "round", "iter": loop_id, "response_id": b, "repeat": rep}, **run_extra)
+                # a failed LLM call comes back as a fixed "did not provide a comment" text and the round would otherwise carry on as if it were a review.
+                # With review_guard a reply with no parsed [Score_*] at all (free text, after the retry) counts as failed too (review_quality.py).
+                status = {name: reply_status(text) for name, text in evaluations.items()}
+                no_reply = [n for n, t in evaluations.items() if is_failed_reply(t)]
+                no_score = [n for n, s in status.items() if s == "no_score"]
                 reps.append({"Sc": float(sc_k), "comments": comments, "evaluations": evaluations, "diag": diag,
-                             "reviewers_failed": [name for name, text in evaluations.items() if is_failed_reply(text)],
+                             "reviewers_failed": [n for n in evaluations if n in no_reply or (review_guard and n in no_score)],
+                             "reviewers_no_reply": no_reply, "reviewers_unparsed": no_score,
+                             "scored_dims": {n: scored_dims(t) for n, t in evaluations.items()}, "format_check": diag.get("format_check") or {},
                              "area_chair_failed": diag.get("ac_raw") is not None and is_failed_reply(diag.get("ac_raw"))})
+                monitor.add_review(evaluations, diag.get("format_check"))
             sc_list = [r["Sc"] for r in reps]
             sc = float(np.mean(sc_list))
             sc_by_idx[idx] = sc
@@ -218,6 +250,9 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
                     "penalty_applied": any(r["diag"].get("penalty_applied") for r in reps) if multi else d0.get("penalty_applied"),
                     "components": _merge_dim_dicts([r["diag"].get("components") for r in reps], lambda v: float(np.mean(list(v)))) if multi else d0.get("components"),
                     "reviewers": list(first["evaluations"]), "reviewers_failed": reviewers_failed, "area_chair_failed": chair_failed,
+                    "reviewers_unparsed": [n for n in first["evaluations"] if any(n in r["reviewers_unparsed"] for r in reps)],
+                    "reviewers_no_reply": [n for n in first["evaluations"] if any(n in r["reviewers_no_reply"] for r in reps)],
+                    "reviewers_retried": [n for n in first["evaluations"] if any((r["format_check"].get(n) or {}).get("retried") for r in reps)],
                     "prescore_ranks": [int(i) + 1 for i in idx], "no_similarity": sum(1 for p in chunk if p["similarity_score"] is None),
                     "review_repeats": review_repeats, "Sc_repeats": sc_list, "seconds": round(time.time() - t_batch, 1)}
             if multi:
@@ -235,6 +270,8 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
                 record["repeats"] = [{"repeat": k + 1, "Sc": r["Sc"], "parse_ok": r["diag"].get("parse_ok"), "responders": r["diag"].get("responders"),
                                       "gamma": r["diag"].get("gamma"), "penalty_applied": r["diag"].get("penalty_applied"),
                                       "components": r["diag"].get("components"), "reviewers_failed": r["reviewers_failed"],
+                                      "reviewers_no_reply": r["reviewers_no_reply"], "reviewers_unparsed": r["reviewers_unparsed"],
+                                      "scored_dims": r["scored_dims"], "format_check": r["format_check"],
                                       "area_chair_failed": r["area_chair_failed"], "reviewer_outputs": r["evaluations"],
                                       "area_chair_raw": r["diag"].get("ac_raw"), "area_chair_formatted": r["diag"].get("ac_formatted"),
                                       "meta_comments": r["comments"]} for k, r in enumerate(reps)]
@@ -243,6 +280,22 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
             log(f"round {loop_id}: batch {b} Sc={sc:+.3f}"
                 + (f" (mean of {review_repeats} reviews {[round(x, 3) for x in sc_list]}, sd {note['Sc_sd']:.3f})" if multi else "")
                 + f" responders={d0.get('responders')} penalty_applied={note['penalty_applied']}")
+            try:                                   # the batch file is written; a stop keeps everything written so far
+                monitor.check(loop_id, b)
+            except ReviewQualityError as e:
+                write_review_quality({"message": str(e), **e.info, "after_batch": b})
+                log(f"STOP round {loop_id}: {e}")
+                raise
+        try:
+            monitor.check_sc(loop_id, [n["Sc"] for n in batch_notes])
+        except ReviewQualityError as e:
+            write_review_quality({"message": str(e), **e.info})
+            log(f"STOP round {loop_id}: {e}")
+            raise
+        fmt = monitor.summary()
+        log(f"round {loop_id}: review format per reviewer (reviews / no parsed score / retried / recovered by the retry / partial): "
+            + "; ".join(f"{n} {c['reviews']} / {c['unparsed']} / {c['retried']} / {c['recovered']} / {c['partial']}" for n, c in fmt.items()))
+        write_review_quality()
     short["batch"], short["Sc"] = batch_id, sc_by_idx
     sec_review, t_stage = time.time() - t_stage, time.time()
 
@@ -255,11 +308,39 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
     short["rank"] = short.index + 1
     flagged = short["tox_flag"].fillna(False).astype(bool)
     top_unfiltered = short.head(n_keep)
-    top = (short[~flagged] if tox_filter else short).head(n_keep).copy()
+    pool = short[~flagged] if tox_filter else short
+    top_filter_only = pool.head(n_keep).copy()
+    cap_summary, skipped = None, None
+    if max_per_root is not None or max_per_nn is not None:      # caps (caps.py): walk the same ranking, skip what is over a cap, go on down the list
+        parents = parents_of(out_dir, loop_id)                  # the V2 lineage files of this arm; a de novo arm (V1) has none
+        root_on = max_per_root is not None and bool(parents)
+        if max_per_root is not None and not root_on:
+            log(f"round {loop_id}: max_per_root={max_per_root} is NOT applied: this arm has no lineage files (loop<L>_candidates.csv), i.e. it is de novo, and has no root seeds")
+        if root_on:
+            train_set = set(train_seqs)
+            short["root_seed"] = [root_of(s, parents, train_set) for s in short["sequence"]]
+        pool = short[~flagged] if tox_filter else short         # same rows as before, now with the root column
+        top, skipped = apply_caps(pool, n_keep, max_per_root=max_per_root if root_on else None, max_per_nn=max_per_nn)
+        short["cap_skipped"] = short["sequence"].isin(set(skipped["sequence"]))
+        underfilled = len(top) < min(n_keep, len(pool))
+        cap_summary = {"max_per_root": max_per_root, "max_per_root_applied": bool(root_on), "max_per_nn": max_per_nn, "kept": len(top), "n_keep": n_keep,
+                       "skipped": int(len(skipped)), "skipped_by": {k: int((skipped["reason"] == k).sum()) for k in ("root", "nn", "root+nn")},
+                       "uncapped_top_replaced": int((~top_filter_only["sequence"].isin(top["sequence"])).sum()), "underfilled": bool(underfilled),
+                       "distinct_roots_in_shortlist": int(short["root_seed"].nunique()) if root_on else None,
+                       "distinct_nearest_train_in_shortlist": int(short["nn_train_seq"].nunique())}
+        skipped.to_csv(os.path.join(out_dir, f"round{loop_id}_cap_skipped.csv"), index=False)
+        log(f"round {loop_id}: caps (max_per_root={max_per_root if root_on else 'off'}, max_per_nn={max_per_nn}): {len(skipped)} peptide(s) passed over in the r ranking, "
+            f"{cap_summary['uncapped_top_replaced']} of the uncapped top {len(top_filter_only)} replaced; shortlist has "
+            f"{cap_summary['distinct_roots_in_shortlist']} distinct roots and {cap_summary['distinct_nearest_train_in_shortlist']} distinct nearest-TRAIN peptides")
+        if underfilled:
+            log(f"WARNING round {loop_id}: the caps left only {len(top)} of the {n_keep} peptides to keep (the shortlist of {len(pool)} has no more that satisfy them); "
+                f"nothing was relaxed, so fewer than n_keep are kept")
+    else:
+        top = top_filter_only
     tox_summary = {"threshold": tox_flag_threshold, "filter": bool(tox_filter), "flagged_in_shortlist": int(flagged.sum()),
                    "flagged_in_top": int(top["tox_flag"].fillna(False).astype(bool).sum()),
                    "failed_in_top": int(top["tox_failed"].sum()),
-                   "removed_by_filter": int((~top_unfiltered["sequence"].isin(top["sequence"])).sum()) if tox_filter else 0}
+                   "removed_by_filter": int((~top_unfiltered["sequence"].isin(top_filter_only["sequence"])).sum()) if tox_filter else 0}
     log(f"round {loop_id}: tox_flag (ToxinPred 3 >= {tox_flag_threshold}): {tox_summary['flagged_in_shortlist']} of {len(short)} shortlisted, "
         f"{tox_summary['flagged_in_top']} of the {len(top)} kept"
         + (f"; tox_filter on: {tox_summary['removed_by_filter']} flagged peptide(s) removed from the top" if tox_filter else "; tox_filter off: ranking unchanged")
@@ -270,6 +351,8 @@ def run_macamp_round(candidates, *, evaluator: Evaluator, regressor, train_df: p
     with open(os.path.join(out_dir, f"round{loop_id}_summary.json"), "w", encoding="utf-8") as f:
         json.dump({"candidates": n, "shortlisted": len(seqs), "kept": len(top), "review": review, "experiment": experiment if review else None,
                    "batch_seed": batch_seed, "review_repeats": review_repeats, "tox": tox_summary, "no_similarity": n_nosim,
+                   "cap": cap_summary, "review_format": monitor.summary() if (review and seqs) else None,
+                   "review_settings": {"retry_unparsed": bool(retry_unparsed), "review_guard": bool(review_guard), "max_unparsed_share": max_unparsed_share},
                    "batches": batch_notes,
                    "llm_failures": {"batches_with_failed_reviewer": sum(1 for x in batch_notes if x["reviewers_failed"]),
                                     "batches_with_failed_area_chair": sum(1 for x in batch_notes if x["area_chair_failed"])},
@@ -314,5 +397,8 @@ def round_fn_from_config(cfg: dict, train_df: pd.DataFrame, regressor, out_dir: 
                        batch_size=m["review_batch_size"], review=review, experiment=m["experiment"], local_models={"qwen": m["qwen_tag"]},
                        local_options=opts, gemini_model=m["gemini_model"], rescore=m["rescore_reviewer_scores"], batch_seed=m.get("batch_shuffle_seed", 42),
                        tox_flag_threshold=m.get("tox_flag_threshold", 0.38), tox_filter=bool(m.get("tox_filter", False)),
-                       review_repeats=int(m.get("review_repeats", 1)), log=log)
+                       review_repeats=int(m.get("review_repeats", 1)),
+                       # 2 Nov 2026 (a missing key = off, so a config written before then behaves as it did): see review_quality.py and caps.py
+                       retry_unparsed=bool(m.get("retry_unparsed_review", False)), review_guard=bool(m.get("review_guard", False)),
+                       max_unparsed_share=float(m.get("max_unparsed_share", 0.20)), max_per_root=m.get("max_per_root"), max_per_nn=m.get("max_per_nn"), log=log)
     return fn, setup

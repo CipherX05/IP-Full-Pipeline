@@ -105,3 +105,112 @@ def test_a_failed_preflight_stops_with_exit_code_2_and_starts_no_loop(tmp_path, 
     assert rc == 2
     assert json.load(open(tmp_path / "root" / "preflight.json", encoding="utf-8"))["error"] == "429 RESOURCE_EXHAUSTED"
     assert "preflight failed" in json.load(open(tmp_path / "root" / "progress.json", encoding="utf-8"))["phase"] and not (tmp_path / "root" / "arms").exists()
+
+
+# ------------------------------------------------------------------ 2 Nov 2026: reviews with no parsed score, Qwen retries, a stopped arm
+from test_macamp_area_chair import rev                                                   # noqa: E402
+
+GOOD, FREE, FAILED = rev(.4, .2, .3, .1), "Based on the data provided, here is a table of the sequences.", "GenAI did not provide a comment"
+
+
+def write_review(d, loop, b, repeats):
+    """repeats: list of (qwen_text, gemini_text, qwen_format_check); the files are shaped like the ones macamp_round writes."""
+    reps = [{"reviewers_failed": [], "area_chair_failed": False, "reviewer_outputs": {"Qwen": q, "Gemini": g}, "format_check": {"Qwen": fc}} for q, g, fc in repeats]
+    json.dump({"batch": b, "repeats": reps}, open(os.path.join(d, f"round{loop}_batch{b}.json"), "w", encoding="utf-8"))
+
+
+def test_loop_stats_count_reviews_with_no_parsed_score_per_reviewer_from_the_replies(tmp_path):
+    d = str(tmp_path)
+    ok = (GOOD, GOOD, {"retried": False, "recovered": False})
+    write_review(d, 1, 0, [(FREE, GOOD, {"retried": True, "recovered": False}), (FREE, FAILED, {"retried": True, "recovered": True})])      # Qwen 2 unparsed (2 retries, 1 recovered), Gemini 1 failed call
+    write_review(d, 1, 1, [ok, ok])
+    s = r3.loop_llm_stats(d, 1)
+    q, g = s["reviewers"]["Qwen"], s["reviewers"]["Gemini"]
+    assert (q["reviews"], q["unparsed"], q["no_score"], q["no_reply"], q["retried"], q["recovered"]) == (4, 2, 2, 0, 2, 1)
+    assert (g["reviews"], g["unparsed"], g["no_reply"], g["no_score"]) == (4, 1, 1, 0) and q["unparsed_share"] == pytest.approx(0.5) and s["unparsed_over_limit"] is True
+
+
+def test_the_unparsed_limit_in_the_progress_file_is_more_than_twenty_percent(tmp_path):
+    d = str(tmp_path)
+    ok = (GOOD, GOOD, {})
+    for b in range(10):
+        write_review(d, 1, b, [ok, ok])                                                                  # 20 reviews, all fine
+    write_review(d, 1, 0, [(FREE, GOOD, {}), (FREE, GOOD, {})]); write_review(d, 1, 1, [(FREE, GOOD, {}), (FREE, GOOD, {})])   # 4 of 20 = exactly 20%
+    assert r3.loop_llm_stats(d, 1)["reviewers"]["Qwen"]["unparsed_share"] == pytest.approx(0.2) and r3.loop_llm_stats(d, 1)["unparsed_over_limit"] is False
+    write_review(d, 1, 2, [(FREE, GOOD, {}), ok])                                                        # 5 of 20
+    assert r3.loop_llm_stats(d, 1)["unparsed_over_limit"] is True
+
+
+def test_batch_files_written_before_the_guard_have_no_reviewer_outputs_and_still_work(tmp_path):
+    write_batch(str(tmp_path), 1, 0, [(True, False, True)])                                               # the old shape: only the failed-reviewer lists
+    s = r3.loop_llm_stats(str(tmp_path), 1)
+    assert s["reviewers"] == {} and s["unparsed_over_limit"] is False and s["gemini_failed"] == 2
+
+
+def test_progress_file_shows_unparsed_counts_and_a_stop_reason(tmp_path):
+    write_review(str(tmp_path), 1, 0, [(FREE, GOOD, {"retried": True, "recovered": False})] * 2)
+    state = {"phase": "running", "stopped_arms": {"v1": "review quality, loop 1: reviewer Qwen has 6 of the 20 reviews with no parsed score"},
+             "versions": {"v1": {"status": "STOPPED (review quality)", "returncode": 3, "loops": r3.version_status(str(tmp_path)), "stop_reason": {"message": "review quality, loop 1: boom"}}}}
+    os.makedirs(tmp_path / "root")
+    r3.write_progress(str(tmp_path / "root"), state)
+    md = open(tmp_path / "root" / "progress.md", encoding="utf-8").read()
+    assert "v1 STOPPED by the review-quality guard" in md and "reviewer Qwen has 6 of the 20" in md and "review quality, loop 1: boom" in md
+    assert "reviews with no parsed score / retried / recovered by the retry: Qwen 2 of 2 / 2 / 0; Gemini 0 of 2 / 0 / 0" in md and "above the 20% limit" in md
+    assert json.load(open(tmp_path / "root" / "progress.json", encoding="utf-8"))["versions"]["v1"]["stop_reason"]["message"] == "review quality, loop 1: boom"
+
+
+class FakeProc:
+    """Stands in for run_loop.py: finishes at once with the exit code chosen for its version; the stopped arm leaves its stop file, as run_loop.py does."""
+    codes, launched = {}, []
+    def __init__(self, args, **kw):
+        v = args[args.index("--version") + 1]
+        FakeProc.launched.append(v)
+        self.returncode = FakeProc.codes[v]
+        if self.returncode == 3:
+            out = os.path.join(os.path.dirname(kw["stdout"].name), v)
+            json.dump({"version": v, "message": "review quality, loop 3: Sc is exactly 0.0 for all 10 batches", "kind": "sc_all_zero", "loop": 3}, open(os.path.join(out, "STOPPED_review_quality.json"), "w", encoding="utf-8"))
+    def poll(self):
+        return self.returncode
+
+
+def run_main(tmp_path, monkeypatch, codes):
+    base = {"data": {}, "loop": {}, "macamp": {"gemini_model": "gemini-x"}}
+    (tmp_path / "base.yaml").write_text(yaml.safe_dump(base), encoding="utf-8")
+    (tmp_path / "reg.joblib").write_bytes(b"model")
+    FakeProc.codes, FakeProc.launched = codes, []
+    monkeypatch.setattr(r3, "preflight", lambda model: {"ok": True, "model": model})
+    monkeypatch.setattr(r3, "REGRESSOR", str(tmp_path / "reg.joblib"))
+    monkeypatch.setattr(r3.subprocess, "Popen", FakeProc)
+    monkeypatch.setattr(r3.time, "sleep", lambda s: None)
+    rc = r3.main(["--out-root", str(tmp_path / "root"), "--base-config", str(tmp_path / "base.yaml")])
+    return rc, json.load(open(tmp_path / "root" / "progress.json", encoding="utf-8"))
+
+
+def test_a_stopped_arm_is_recorded_with_its_reason_and_the_other_arm_still_runs(tmp_path, monkeypatch):
+    rc, state = run_main(tmp_path, monkeypatch, {"v1": 3, "v2": 0})
+    assert rc == 0 and FakeProc.launched == ["v1", "v2"] and state["phase"] == "done"
+    v1, v2 = state["versions"]["v1"], state["versions"]["v2"]
+    assert v1["status"] == "STOPPED (review quality)" and v1["returncode"] == 3 and "exactly 0.0" in v1["stop_reason"]["message"] and v1["stop_reason"]["kind"] == "sc_all_zero"
+    assert v2["status"] == "finished" and "stop_reason" not in v2
+    assert list(state["stopped_arms"]) == ["v1"] and "exactly 0.0" in state["stopped_arms"]["v1"]
+    assert "v1 STOPPED by the review-quality guard" in open(tmp_path / "root" / "progress.md", encoding="utf-8").read()
+
+
+def test_other_non_zero_exit_codes_are_still_a_crash_and_do_not_look_like_a_stop(tmp_path, monkeypatch):
+    rc, state = run_main(tmp_path, monkeypatch, {"v1": 1, "v2": 3})
+    assert FakeProc.launched == ["v1", "v2"] and state["versions"]["v1"]["status"] == "CRASHED" and "stop_reason" not in state["versions"]["v1"]
+    assert state["versions"]["v2"]["status"] == "STOPPED (review quality)" and list(state["stopped_arms"]) == ["v2"]
+
+
+def test_the_stop_exit_code_is_the_one_run_loop_uses():
+    spec_rl = importlib.util.spec_from_file_location("run_loop_script", os.path.join(ROOT, "scripts", "run_loop.py"))
+    m = importlib.util.module_from_spec(spec_rl)
+    spec_rl.loader.exec_module(m)
+    assert (r3.STOP_EXIT_CODE, r3.STOP_FILE) == (m.STOP_EXIT_CODE, m.STOP_FILE) == (3, "STOPPED_review_quality.json")
+
+
+def test_the_run_config_carries_the_guard_and_the_retry_from_the_project_config(tmp_path):
+    base = {"data": {}, "loop": {}, "macamp": {"retry_unparsed_review": True, "review_guard": True, "max_unparsed_share": 0.2, "max_per_root": None, "max_per_nn": None}}
+    (tmp_path / "b.yaml").write_text(yaml.safe_dump(base), encoding="utf-8")
+    m = r3.build_config(str(tmp_path / "b.yaml"), str(tmp_path / "r"))["macamp"]
+    assert m["retry_unparsed_review"] is True and m["review_guard"] is True and m["max_unparsed_share"] == 0.2 and m["max_per_root"] is None and m["max_per_nn"] is None
