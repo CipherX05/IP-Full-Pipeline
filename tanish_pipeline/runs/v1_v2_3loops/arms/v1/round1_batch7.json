@@ -1,0 +1,144 @@
+{
+  "batch": 7,
+  "size": 10,
+  "Sc": 0.357,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.315,
+    "Safe": 0.5549999999999999,
+    "DevStruct": 0.28,
+    "Orig": 0.2765
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    80,
+    42,
+    59,
+    49,
+    99,
+    58,
+    76,
+    33,
+    95,
+    60
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.274,
+    0.44
+  ],
+  "seconds": 180.4,
+  "Sc_sd": 0.11737972567696688,
+  "sequences": [
+    "FGIFGRKIVRRKL",
+    "FLGVVFKAALKVFKK",
+    "RKRPPRPPRLPHPRL",
+    "FWRKIVRRAVGKYLRKIFRL",
+    "PRLDPPRPRPPHIPRPIFPRPFPRW",
+    "GLGSIVKGLGKLLG",
+    "GLGTKIKKGAKIVKKFLGGPPAILSSN",
+    "WWKFFGKFRRKFFKL",
+    "GFGCPFWQECNRHGYCSRRRGYRGFGCKRRRFCVCY",
+    "RGLFKKLLRALFK"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]Most candidates show moderate MIC values; one candidate (X5) exhibits exceptionally high MIC while others remain low-to-moderate with decent AMP likelihoods[Tags: (core=mic_band, state=medium, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.340][notes] none\n[Safe:][comment]Toxicity scores are generally low to moderate; however, one candidate (X2) shows a notably elevated toxicity risk requiring caution[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=medium, p=0.60)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]Predicted structural confidence is mostly high, though one candidate (X9) presents a low pLDDT suggesting potential folding uncertainty; instability indices vary widely[Tags: (core=plddt, state=high, p=0.85) | (core=plddt, state=low, p=0.40)][Score_DS: +0.160][notes] none\n[Orig:][comment]Since all FoldSeek similarity checks failed or were unavailable, originality must be assessed solely through within-batch diversity metrics and low-complexity content observations[Tags: (core=batch_diversity, state=medium, p=0.85)][Score_Orig: +0.085][notes] none",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.274]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.274,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.34,
+        "Safe": 0.51,
+        "DevStruct": 0.16,
+        "Orig": 0.085
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]Most candidates show moderate MIC values; one candidate (X5) exhibits exceptionally high MIC while others remain low-to-moderate with decent AMP likelihoods[Tags: (core=mic_band, state=medium, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.340][notes] none\n[Safe:][comment]Toxicity scores are generally low to moderate; however, one candidate (X2) shows a notably elevated toxicity risk requiring caution[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=medium, p=0.60)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]Predicted structural confidence is mostly high, though one candidate (X9) presents a low pLDDT suggesting potential folding uncertainty; instability indices vary widely[Tags: (core=plddt, state=high, p=0.85) | (core=plddt, state=low, p=0.40)][Score_DS: +0.160][notes] none\n[Orig:][comment]Since all FoldSeek similarity checks failed or were unavailable, originality must be assessed solely through within-batch diversity metrics and low-complexity content observations[Tags: (core=batch_diversity, state=medium, p=0.85)][Score_Orig: +0.085][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.274]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.44,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.29,
+        "Safe": 0.6,
+        "DevStruct": 0.4,
+        "Orig": 0.468
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X2 and X6 show high AMP probability but MIC values are moderate; overall efficacy is mixed with some weak performers.[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=medium, p=0.60)][Score_EFF: +0.290][notes] none\n[Safe:][comment]Most peptides have low toxicity scores, but X2 and X8 show elevated toxicity; aromatic enrichment is generally low.[Tags: (core=toxinpred, state=low, p=0.85) | (core=aromatic_enrichment, state=low, p=0.60)][Score_Safe: +0.600][notes] none\n[DevStruct:][comment]pLDDT scores are generally high, but X9 is low; instability index varies with some high-risk candidates like X4 and X10.[Tags: (core=plddt, state=high, p=0.85) | (core=instability_index, state=medium, p=0.60)][Score_DS: +0.400][notes] none\n[Orig:][comment]FoldSeek similarity is unavailable for all; however, the batch shows diverse sequences with low k-mer reuse rates.[Tags: (core=batch_diversity, state=high, p=0.85) | (core=kmer_reuse, state=low, p=0.85)][Score_Orig: +0.468][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.440]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

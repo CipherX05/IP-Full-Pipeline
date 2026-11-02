@@ -1,0 +1,144 @@
+{
+  "batch": 7,
+  "size": 10,
+  "Sc": 0.4635,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.625,
+    "Safe": 0.51,
+    "DevStruct": 0.475,
+    "Orig": 0.2425
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    80,
+    42,
+    59,
+    49,
+    99,
+    58,
+    76,
+    33,
+    95,
+    60
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.453,
+    0.474
+  ],
+  "seconds": 214.3,
+  "Sc_sd": 0.014849242404917471,
+  "sequences": [
+    "LKLLKKILKYL",
+    "LKLFSKILKYL",
+    "GLWSKIKDKASELVSGIVEGVK",
+    "VDKGSYKPRPTPPPPIYNRN",
+    "VIKKLLKILRAI",
+    "GLMSVLGHAVGHVLGGLFKS",
+    "SWLSTAKKLENSAKKRLSEGIAIAIQGGRRC",
+    "APFLKKVIKKILDSGNKKN",
+    "RFGRFLRKIRRLRLK",
+    "GFGSLFKFLAKKVAKTVAKQAAKQGAKYVANKVMQ"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]most candidates show low MIC values and high AMP likelihood, while X2/X3/X4 exhibit slightly elevated mic_value but remain active[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=1.00)][Score_EFF: +0.625][notes] none\n[Safe:][comment]toxicity is generally low across the batch; however, X6/X9 show moderate toxicity scores which warrants attention[Tags: (core=toxinpred, state=low, p=0.85) | (core=over_cationic_level, state=moderate, p=0.60)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]plddt_scores are predominantly high and stable; X3/X10 show excellent structural confidence[Tags: (core=plddt, state=high, p=0.85) | (core=length_band, state=optimal, p=0.60)][Score_DS: +0.490][notes] none\n[Orig:][comment]all FoldSeek similarity assessments are unavailable; relying on batch diversity and low-complexity content for originality evaluation[Tags: (core=batch_diversity, state=medium, p=0.85) | (core=low_complexity_content, state=low, p=1.00)][Score_Orig: +0.185][notes] none",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.453]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.453,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.625,
+        "Safe": 0.51,
+        "DevStruct": 0.49,
+        "Orig": 0.185
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]most candidates show low MIC values and high AMP likelihood, while X2/X3/X4 exhibit slightly elevated mic_value but remain active[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=1.00)][Score_EFF: +0.625][notes] none\n[Safe:][comment]toxicity is generally low across the batch; however, X6/X9 show moderate toxicity scores which warrants attention[Tags: (core=toxinpred, state=low, p=0.85) | (core=over_cationic_level, state=moderate, p=0.60)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]plddt_scores are predominantly high and stable; X3/X10 show excellent structural confidence[Tags: (core=plddt, state=high, p=0.85) | (core=length_band, state=optimal, p=0.60)][Score_DS: +0.490][notes] none\n[Orig:][comment]all FoldSeek similarity assessments are unavailable; relying on batch diversity and low-complexity content for originality evaluation[Tags: (core=batch_diversity, state=medium, p=0.85) | (core=low_complexity_content, state=low, p=1.00)][Score_Orig: +0.185][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.453]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.474,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.625,
+        "Safe": 0.51,
+        "DevStruct": 0.46,
+        "Orig": 0.3
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]All candidates exhibit low MIC values and high AMP likelihoods, indicating strong predicted antimicrobial activity[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=1.00)][Score_EFF: +0.625][notes] none\n[Safe:][comment]X6 and X2 show zero toxicity scores; however, X9, X1, and X7 display medium-to-high toxicity risks requiring caution[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=medium, p=0.60)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]Most peptides have high pLDDT scores (>0.7), suggesting stable structures; X4 shows lower confidence but remains within acceptable bounds[Tags: (core=plddt, state=high, p=1.00) | (core=plddt, state=medium, p=0.60)][Score_DS: +0.460][notes] none\n[Orig:][comment]Batch diversity is high with no FoldSeek similarity available for any candidate, ensuring novelty and distinct sequence space exploration[Tags: (core=batch_diversity, state=high, p=1.00)][Score_Orig: +0.300][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.474]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

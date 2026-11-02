@@ -1,0 +1,90 @@
+{
+  "version": "v2",
+  "n_loops_requested": 3,
+  "n_loops_done": 3,
+  "n_candidates": 1000,
+  "n_keep": 20,
+  "expensive_top_k": 100,
+  "n_train": 1580,
+  "seed_rule": "diverse_potent",
+  "n_seeds": 100,
+  "seed_opts": {
+    "max_identity": 0.5,
+    "n_excluded": 0,
+    "min_net_charge": 1,
+    "max_cys_fraction": 0.15,
+    "max_cys_count": 1
+  },
+  "seed_filters": {
+    "n_train": 1580,
+    "removed": {
+      "noncanonical": 0,
+      "net_charge": 129,
+      "cys_fraction": 113,
+      "cys_count": 275
+    },
+    "fails": {
+      "noncanonical": 0,
+      "net_charge": 129,
+      "cys_fraction": 123,
+      "cys_count": 419
+    },
+    "min_net_charge": 1,
+    "max_cys_fraction": 0.15,
+    "max_cys_count": 1,
+    "eligible": 1063,
+    "eligible_length": {
+      "min": 5,
+      "median": 18.0,
+      "max": 50
+    },
+    "n_seeds": 100,
+    "seeds_length": {
+      "min": 6,
+      "median": 17.0,
+      "max": 50
+    }
+  },
+  "cheap_tools": [
+    "ProtParamTool"
+  ],
+  "expensive_tools": [],
+  "reviewers": [
+    "efficacy",
+    "safety"
+  ],
+  "agent_written_scorer": false,
+  "independent_check": false,
+  "pmic_convention": "negative log MIC, higher = more potent",
+  "stage_seconds": [
+    {
+      "loop": 1,
+      "generate_seeds_and_candidates": 453.6,
+      "round_all_stages": 2759.9
+    },
+    {
+      "loop": 2,
+      "generate_seeds_and_candidates": 436.4,
+      "round_all_stages": 2388.7
+    },
+    {
+      "loop": 3,
+      "generate_seeds_and_candidates": 493.9,
+      "round_all_stages": 2344.2
+    }
+  ],
+  "messages": [
+    "loop 1: seed filters on 1580 TRAIN peptides, applied in this order: removed 0 with non-canonical residues; net charge >= 1: removed 129; Cys fraction <= 0.15: removed 113; Cys count <= 1: removed 275; 1063 eligible (on their own, 129 fail the charge filter, 123 the Cys-fraction filter and 419 the Cys-count filter)",
+    "loop 1: length of the 1063 eligible seeds: min 5, median 18, max 50",
+    "loop 1: 100 seeds (0 winners of the previous loop, 100 from TRAIN by rule diverse_potent); seed length min 8, median 18, max 43",
+    "loop 1: 897 single + 103 double mutants = 1000 computational candidates (target 1000; dropped as known 3, as duplicate 0, as same composition as the seed 1); ESM2 scoring 4.5 s per seed; seed selection 2.4 s, candidate generation 451.1 s",
+    "loop 2: seed filters on 1580 TRAIN peptides, applied in this order: removed 0 with non-canonical residues; net charge >= 1: removed 129; Cys fraction <= 0.15: removed 113; Cys count <= 1: removed 275; 1063 eligible (on their own, 129 fail the charge filter, 123 the Cys-fraction filter and 419 the Cys-count filter)",
+    "loop 2: length of the 1063 eligible seeds: min 5, median 18, max 50",
+    "loop 2: 100 seeds (20 winners of the previous loop, 80 from TRAIN by rule diverse_potent); seed length min 6, median 19, max 48",
+    "loop 2: 881 single + 119 double mutants = 1000 computational candidates (target 1000; dropped as known 13, as duplicate 6, as same composition as the seed 3); ESM2 scoring 4.4 s per seed; seed selection 0.0 s, candidate generation 436.4 s",
+    "loop 3: seed filters on 1580 TRAIN peptides, applied in this order: removed 0 with non-canonical residues; net charge >= 1: removed 129; Cys fraction <= 0.15: removed 113; Cys count <= 1: removed 275; 1063 eligible (on their own, 129 fail the charge filter, 123 the Cys-fraction filter and 419 the Cys-count filter)",
+    "loop 3: length of the 1063 eligible seeds: min 5, median 18, max 50",
+    "loop 3: 100 seeds (20 winners of the previous loop, 80 from TRAIN by rule diverse_potent); seed length min 6, median 17, max 50",
+    "loop 3: 859 single + 141 double mutants = 1000 computational candidates (target 1000; dropped as known 20, as duplicate 21, as same composition as the seed 8); ESM2 scoring 4.9 s per seed; seed selection 0.0 s, candidate generation 493.9 s"
+  ]
+}

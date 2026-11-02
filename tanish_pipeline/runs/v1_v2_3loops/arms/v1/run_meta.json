@@ -1,0 +1,52 @@
+{
+  "version": "v1",
+  "n_loops_requested": 3,
+  "n_loops_done": 3,
+  "n_candidates": 1000,
+  "n_keep": 20,
+  "expensive_top_k": 100,
+  "n_train": 1580,
+  "seed_rule": "diverse_potent",
+  "n_seeds": 100,
+  "seed_opts": {
+    "max_identity": 0.5,
+    "n_excluded": 0,
+    "min_net_charge": 1,
+    "max_cys_fraction": 0.15,
+    "max_cys_count": 1
+  },
+  "seed_filters": null,
+  "cheap_tools": [
+    "ProtParamTool"
+  ],
+  "expensive_tools": [],
+  "reviewers": [
+    "efficacy",
+    "safety"
+  ],
+  "agent_written_scorer": false,
+  "independent_check": false,
+  "pmic_convention": "negative log MIC, higher = more potent",
+  "stage_seconds": [
+    {
+      "loop": 1,
+      "generate_seeds_and_candidates": 0.6,
+      "round_all_stages": 2299.7
+    },
+    {
+      "loop": 2,
+      "generate_seeds_and_candidates": 0.6,
+      "round_all_stages": 2052.7
+    },
+    {
+      "loop": 3,
+      "generate_seeds_and_candidates": 0.8,
+      "round_all_stages": 2879.0
+    }
+  ],
+  "messages": [
+    "loop 1: V1 drew 2008 decodes (2008 from the prior, 0 perturbed around 0 winners): invalid length 22, exact copies of TRAIN or earlier candidates 2, duplicates 2, kept 1000",
+    "loop 2: V1 drew 3016 decodes (2008 from the prior, 1008 perturbed around 20 winners): invalid length 38, exact copies of TRAIN or earlier candidates 4, duplicates 0, kept 1000",
+    "loop 3: V1 drew 3016 decodes (2008 from the prior, 1008 perturbed around 20 winners): invalid length 59, exact copies of TRAIN or earlier candidates 5, duplicates 0, kept 1000"
+  ]
+}

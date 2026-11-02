@@ -1,0 +1,144 @@
+{
+  "batch": 8,
+  "size": 10,
+  "Sc": 0.0,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.0,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    64,
+    85,
+    38,
+    30,
+    2,
+    53,
+    22,
+    3,
+    24,
+    88
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.0
+  ],
+  "seconds": 248.5,
+  "Sc_sd": 0.0,
+  "sequences": [
+    "GFGCNGPWQWAEDQCKKHCKSIRRRGGYCAKGKFVCKCY",
+    "GFGCNGPWISDDLRCHNHCKSIKGYKGGYCAKGGFVCKCYC",
+    "GFGCPFNQGQCAARRRCHSIGGYGGMIKGTLCKCYNN",
+    "GFGCNGPWNEDDLRCHNHCKSIKGYKGGFCAKGGFVCKCY",
+    "GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFVCKCYR",
+    "GFGCPANQPAQRHDKTCHNRCRAYRGYSGGLCVSFAVCVCR",
+    "GFCCPLNQGQCHKHCQSIRRRRGGYCDGFIKCTCYCA",
+    "GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFACKCY",
+    "GFGCPFNQAQCHRHCQSIRRRGGYCAGFLTTGVCSCYR",
+    "GFGCPFNQGRCHSHCQSIRRRGGYCDGFLMTCCNSKQ"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "Based on the data provided, here is a structured analysis of the protein variants (likely antibody fragments or similar peptides) containing Cysteine-rich motifs (indicated by high Cysteine percentages and specific sequences).\n\n### **Data Summary Table**\n\n| Variant ID | Sequence | MW (Da) | Instability Index | pI | Charge @ pH 7.4 | Flexibility (Avg) | Aromaticity |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Var-1** | `GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFVCKCYR` | 4573.18 | 20.99 | 8.86 | +3.47 | ~1.00 | 0.146 |\n| **Var-2** | `GFGCPANQPAQRHDKTCHNRCRAYRGYSGGLCVSFAVCVCR` | 4490.10 | 34.13 | 9.18 | +4.48 | ~0.97 | 0.098 |\n| **Var-3** | `GFCCPLNQGQCHKHCQSIRRRRGGYCDGFIKCTCYCA` | 4213.90 | **92.82** | 8.94 | +4.43 | ~0.97 | 0.108 |\n| **Var-4** | `GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFACKCY` | 4388.95 | 36.48 | 8.62 | +2.47 | ~1.00 | 0.150 |\n| **Var-5** | `GFGCPFNQAQCHRHCQSIRRRGGYCAGFLTTGVCSCYR` | 4241.83 | 69.95 | 9.22 | +4.48 | ~0.97 | 0.132 |\n| **Var-6** | `GFGCPFNQGRCHSHCQSIRRRGGYCDGFLMTCCNSKQ` | 4155.71 | 77.28 | 8.96 | +3.48 | ~0.97 | 0.108 |\n\n---\n\n### **Key Observations & Analysis**\n\n#### **1. Stability Assessment (Instability Index)**\n*   **Most Stable:** **Var-1** has the lowest Instability Index (**20.99**), suggesting it is likely stable at room temperature for extended periods. Its pI is slightly basic (~8.86).\n*   **Least Stable:** **Var-3** shows a very high Instability Index (**92.82**), indicating a high probability of degradation or aggregation quickly. This correlates with its high Arginine content (10.8%) and lower Glycine content compared to others, which can sometimes lead to higher flexibility/instability in specific contexts, though here the index is the primary driver.\n*   **Threshold Warning:** Generally, an Instability Index < 40 suggests stability; > 50 suggests instability. **Var-3** (92.8) and **Var-6** (77.3) are predicted to be unstable.\n\n#### **2. Electrostatic Properties (pI & Charge)**\n*   **Most Positive:** **Var-2**, **Var-5**, and **Var-6** have the highest positive charges at pH 7.4 (+4.48), likely due to high Arginine (R) content in their sequences (e.g., `...IRRR...`). This may affect binding to negatively charged membranes or nucleic acids.\n*   **Least Positive:** **Var-1** and **Var-4** have lower charges (~+2.5 to +3.5).\n\n#### **3. Structural Characteristics**\n*   **Cysteine Content:** All variants are rich in Cysteine (C), ranging from ~14% to 21%. This suggests they form disulfide bonds, typical for antibody variable domains or engineered cysteine-knot proteins.\n    *   **Var-3** has the highest Cysteine content (~21.6%), which might indicate a highly cross-linked but potentially rigid structure if not properly folded, though its high instability index suggests otherwise.\n*   **Flexibility:** All variants show flexibility values clustered around **0.97 \u2013",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured analysis of the protein variants (likely antibody fragments or similar peptides) containing Cysteine-rich motifs (indicated by high Cysteine percentages and specific sequences).\n\n### **Data Summary Table**\n\n| Variant ID | Sequence | MW (Da) | Instability Index | pI | Charge @ pH 7.4 | Flexibility (Avg) | Aromaticity |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Var-1** | `GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFVCKCYR` | 4573.18 | 20.99 | 8.86 | +3.47 | ~1.00 | 0.146 |\n| **Var-2** | `GFGCPANQPAQRHDKTCHNRCRAYRGYSGGLCVSFAVCVCR` | 4490.10 | 34.13 | 9.18 | +4.48 | ~0.97 | 0.098 |\n| **Var-3** | `GFCCPLNQGQCHKHCQSIRRRRGGYCDGFIKCTCYCA` | 4213.90 | **92.82** | 8.94 | +4.43 | ~0.97 | 0.108 |\n| **Var-4** | `GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFACKCY` | 4388.95 | 36.48 | 8.62 | +2.47 | ~1.00 | 0.150 |\n| **Var-5** | `GFGCPFNQAQCHRHCQSIRRRGGYCAGFLTTGVCSCYR` | 4241.83 | 69.95 | 9.22 | +4.48 | ~0.97 | 0.132 |\n| **Var-6** | `GFGCPFNQGRCHSHCQSIRRRGGYCDGFLMTCCNSKQ` | 4155.71 | 77.28 | 8.96 | +3.48 | ~0.97 | 0.108 |\n\n---\n\n### **Key Observations & Analysis**\n\n#### **1. Stability Assessment (Instability Index)**\n*   **Most Stable:** **Var-1** has the lowest Instability Index (**20.99**), suggesting it is likely stable at room temperature for extended periods. Its pI is slightly basic (~8.86).\n*   **Least Stable:** **Var-3** shows a very high Instability Index (**92.82**), indicating a high probability of degradation or aggregation quickly. This correlates with its high Arginine content (10.8%) and lower Glycine content compared to others, which can sometimes lead to higher flexibility/instability in specific contexts, though here the index is the primary driver.\n*   **Threshold Warning:** Generally, an Instability Index < 40 suggests stability; > 50 suggests instability. **Var-3** (92.8) and **Var-6** (77.3) are predicted to be unstable.\n\n#### **2. Electrostatic Properties (pI & Charge)**\n*   **Most Positive:** **Var-2**, **Var-5**, and **Var-6** have the highest positive charges at pH 7.4 (+4.48), likely due to high Arginine (R) content in their sequences (e.g., `...IRRR...`). This may affect binding to negatively charged membranes or nucleic acids.\n*   **Least Positive:** **Var-1** and **Var-4** have lower charges (~+2.5 to +3.5).\n\n#### **3. Structural Characteristics**\n*   **Cysteine Content:** All variants are rich in Cysteine (C), ranging from ~14% to 21%. This suggests they form disulfide bonds, typical for antibody variable domains or engineered cysteine-knot proteins.\n    *   **Var-3** has the highest Cysteine content (~21.6%), which might indicate a highly cross-linked but potentially rigid structure if not properly folded, though its high instability index suggests otherwise.\n*   **Flexibility:** All variants show flexibility values clustered around **0.97 \u2013",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured summary and analysis of the six protein variants. These appear to be engineered or mutant versions of a single-chain antibody fragment (scFv) or similar small protein construct, characterized by their sequence, physicochemical properties, and structural flexibility.\n\n### **Data Overview**\n\n| Variant | Sequence Length (approx.) | Instability Index* | Flexibility Avg* | Isoelectric Point (pI) | Charge @ pH 7.4 | Aromaticity* |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: |\n| **Var 1** | ~35 AA | 27.6 | 0.99 - 1.05 | 8.63 | +2.47 | 0.146 |\n| **Var 2** | ~35 AA | 21.0 | 0.97 - 1.05 | 8.86 | +3.47 | 0.146 |\n| **Var 3** | ~35 AA | 34.1 | 0.94 - 1.04 | 9.18 | +4.48 | 0.098 |\n| **Var 4** | ~34 AA | **92.8** | 0.94 - 1.02 | 8.94 | +4.43 | 0.108 |\n| **Var 5** | ~34 AA | 36.5 | 0.97 - 1.05 | 8.62 | +2.47 | 0.150 |\n| **Var 6** | ~34 AA | 70.0 | 0.94 - 1.02 | 9.22 | +4.48 | 0.132 |\n| **Var 7** | ~34 AA | 77.3 | 0.94 - 1.02 | 8.96 | +3.48 | 0.108 |\n\n*\\*Note: Flexibility is represented as a normalized list per residue; values >1 indicate higher flexibility relative to the mean.*\n\n---\n\n### **Detailed Analysis by Variant**\n\n#### **1. Low Instability / High Stability Candidates**\nProteins with an Instability Index (II) < 40 are generally considered stable.\n*   **Variant 2 (`...CHNHCKSIKGY...`)**: The most stable candidate in the set.\n    *   **II:** 21.0 (Highly Stable).\n    *   **pI:** 8.86 (Near neutral to slightly basic).\n    *   **Charge:** +3.47 at pH 7.4. Good solubility expected due to moderate positive charge.\n    *   **Aromaticity:** High (0.146), suggesting good stacking interactions for structural integrity.\n\n#### **2. Moderate Instability**\n*   **Variant 1 (`...CHNHCKSIKGY...`)**: Very similar sequence to Var 2 but slightly different C-terminus (`...VCKCYR` vs `...ACKCY`).\n    *   **II:** 27.6 (Stable).\n    *   **Charge:** Lower (+2.47) compared to Var 2, which might affect binding or solubility depending on the target environment.\n*   **Variant 5 (`...VCKCYR`)**: Note: This sequence appears identical to Variant 1 in the provided text block (both end in `...ACKCY` or similar contexts), but listed separately with slightly different stats in the raw JSON. Assuming distinct mutations, it maintains stability around II=36.5.\n\n#### **3. High Instability / Aggregation Risk**\nProteins with an Instability Index > 40 are prone to aggregation or degradation *in vitro*.\n*   **Variant 4 (`...CHKHCQSIRRRRGGYCDGFIKCTCYCA`)**:\n    *   **II:** **92.8** (Very Unstable). This is likely the highest risk for aggregation.\n    *   **Reasoning:** Contains a high density of basic residues (`RRRR`) and potentially hydrophobic patches that disrupt folding or promote self-association.\n*   **Variant 7 (`...CHSHCQSIRRRGGYCDGFLMTCCNSKQ`)**:\n    *   **II:** 77.3 (Unstable).\n    *   **",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

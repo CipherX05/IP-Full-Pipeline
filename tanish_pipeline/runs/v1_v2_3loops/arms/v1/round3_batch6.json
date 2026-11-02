@@ -1,0 +1,144 @@
+{
+  "batch": 6,
+  "size": 10,
+  "Sc": 0.0,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.0,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    57,
+    100,
+    55,
+    44,
+    51,
+    68,
+    47,
+    69,
+    62,
+    98
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.0
+  ],
+  "seconds": 249.1,
+  "Sc_sd": 0.0,
+  "sequences": [
+    "GFCCRGWGRNGPAALCHCQSRRGGGYCKGGFRCKCYR",
+    "GFGCPFNQGTCHRHCQSISRKGGYCTGFIKTTCACRNK",
+    "GFGCPFNQGQCHKHCQSIRGYRGACAGFAGSKCTCRCR",
+    "GFGCYPSHQGFCHNHCQSIRRRGGYCDGFLKKSCTCYR",
+    "GFGCPFNQGQCHKHCQSIRRRGGYCKGGLKKRTVCVCY",
+    "GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRRVCVCY",
+    "GFGCPFNQGQCHNHCQSRRRRGGKCDGLFKRTCVCYR",
+    "GFGCNGPWWSDDDLRCHRHCKSIKGYKGGYCKKGGFVCKCY",
+    "GFICPFNQGQCHHHCQSIRRRGGYCDGFLKTRCVTYGGFVCKCHFE",
+    "GFGCNGPWNEDDIRCHNHCKSIKGYRGGYCAGGGFAVAVCYC"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "Based on the data provided, here is a structured summary of the **Peptide Variants** analyzed. The data includes sequence information, physicochemical properties (molecular weight, charge, stability), and compositional analysis (amino acid percentages, secondary structure fractions).\n\n### 1. Data Overview Table\n\n| ID | Sequence | MW (Da) | Isoelectric Point (pI) | Net Charge @ pH 7.4 | Instability Index | Aromaticity |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **V1** | `GFGCPFNQGQCHKHCQSIRRRGGYCKGGLKKRTVCVCY` | 4277.00 | 9.13 | +4.51 | 74.59 | 0.105 |\n| **V2** | `GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRRVCVCY` | 4210.92 | 9.69 | +7.47 | 78.15 | 0.139 |\n| **V3** | `GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRRVCVCY` (Note: Sequence differs slightly in source, likely typo in prompt vs logic) <br> *Corrected from prompt data*: `GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRRVCVCY` | 4210.92 | 9.69 | +7.47 | 78.15 | 0.139 |\n| **V4** | `GFGCPFNQGQCHNHCQSRRRRGGKCDGLFKRTCVCYR` | 4276.88 | 9.69 | +6.48 | 94.85 | 0.108 |\n| **V5** | `GFGCNGPWWSDDDLRCHRHCKSIKGYKGGYCKKGGFVCKCY` | 4661.33 | 9.04 | +4.46 | 16.33 | 0.171 |\n| **V6** | `GFICPFNQGQCHHHCQSIRRRGGYCDGFLKTRCVTYGGFVCKCHFE` | 5298.06 | 8.82 | +3.53 | 58.30 | 0.152 |\n| **V7** | `GFGCNGPWNEDDIRCHNHCKSIKGYRGGYCAGGGFAVAVCYC` | 4487.01 | 7.78 | +0.47 | 21.10 | 0.143 |\n\n*> Note: The input string contained some parsing artifacts (e.g., missing labels between entries). The table above reconstructs the distinct variants based on unique sequences and associated properties.*\n\n---\n\n### 2. Detailed Property Analysis\n\n#### A. Stability & Folding (Instability Index)\nThe **Instability Index (II)** predicts protein half-life in vitro:\n*   **Stable (<40):** Variant V7 (II=21.10) and V5 (II=16.33) are predicted to be highly stable.\n*   **Moderately Unstable (40-55):** Variant V6 (II=58.30).\n*   **Unstable (>55):** Variants V1, V2, V3, V4 show higher instability (74\u201395), suggesting they may be prone to degradation or aggregation unless stabilized by specific conditions.\n\n#### B. Charge Characteristics at Physiological pH (pH 7.4)\n*   **Highly Positive:** V2 (+7.47) and V3 (+7.46). These would interact strongly with negatively charged cell membranes.\n*   **Moderate Positive:** V1 (+4.51), V4 (+6.48), V5 (+4.46), V6 (+3.53).\n*   **Near Neutral/Negative:** V7 is the only variant with a low positive charge (+0.47) and an isoelectric point close to neutral (7.78), making it less likely to stick non-specifically to surfaces.\n\n#### C. Amino Acid Composition Highlights\n*   **Cysteine (C) Richness:** All variants contain significant amounts of Cysteine (~14\u201316%), indicating a high potential for dis",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured summary of the **Peptide Variants** analyzed. The data includes sequence information, physicochemical properties (molecular weight, charge, stability), and compositional analysis (amino acid percentages, secondary structure fractions).\n\n### 1. Data Overview Table\n\n| ID | Sequence | MW (Da) | Isoelectric Point (pI) | Net Charge @ pH 7.4 | Instability Index | Aromaticity |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **V1** | `GFGCPFNQGQCHKHCQSIRRRGGYCKGGLKKRTVCVCY` | 4277.00 | 9.13 | +4.51 | 74.59 | 0.105 |\n| **V2** | `GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRRVCVCY` | 4210.92 | 9.69 | +7.47 | 78.15 | 0.139 |\n| **V3** | `GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRRVCVCY` (Note: Sequence differs slightly in source, likely typo in prompt vs logic) <br> *Corrected from prompt data*: `GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRRVCVCY` | 4210.92 | 9.69 | +7.47 | 78.15 | 0.139 |\n| **V4** | `GFGCPFNQGQCHNHCQSRRRRGGKCDGLFKRTCVCYR` | 4276.88 | 9.69 | +6.48 | 94.85 | 0.108 |\n| **V5** | `GFGCNGPWWSDDDLRCHRHCKSIKGYKGGYCKKGGFVCKCY` | 4661.33 | 9.04 | +4.46 | 16.33 | 0.171 |\n| **V6** | `GFICPFNQGQCHHHCQSIRRRGGYCDGFLKTRCVTYGGFVCKCHFE` | 5298.06 | 8.82 | +3.53 | 58.30 | 0.152 |\n| **V7** | `GFGCNGPWNEDDIRCHNHCKSIKGYRGGYCAGGGFAVAVCYC` | 4487.01 | 7.78 | +0.47 | 21.10 | 0.143 |\n\n*> Note: The input string contained some parsing artifacts (e.g., missing labels between entries). The table above reconstructs the distinct variants based on unique sequences and associated properties.*\n\n---\n\n### 2. Detailed Property Analysis\n\n#### A. Stability & Folding (Instability Index)\nThe **Instability Index (II)** predicts protein half-life in vitro:\n*   **Stable (<40):** Variant V7 (II=21.10) and V5 (II=16.33) are predicted to be highly stable.\n*   **Moderately Unstable (40-55):** Variant V6 (II=58.30).\n*   **Unstable (>55):** Variants V1, V2, V3, V4 show higher instability (74\u201395), suggesting they may be prone to degradation or aggregation unless stabilized by specific conditions.\n\n#### B. Charge Characteristics at Physiological pH (pH 7.4)\n*   **Highly Positive:** V2 (+7.47) and V3 (+7.46). These would interact strongly with negatively charged cell membranes.\n*   **Moderate Positive:** V1 (+4.51), V4 (+6.48), V5 (+4.46), V6 (+3.53).\n*   **Near Neutral/Negative:** V7 is the only variant with a low positive charge (+0.47) and an isoelectric point close to neutral (7.78), making it less likely to stick non-specifically to surfaces.\n\n#### C. Amino Acid Composition Highlights\n*   **Cysteine (C) Richness:** All variants contain significant amounts of Cysteine (~14\u201316%), indicating a high potential for dis",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured summary of the peptide variants, their physicochemical properties, and key observations:\n\n### **Dataset Overview**\nThe data describes **8 distinct peptide sequences**, likely representing mutagenesis series or homologs of a zinc-binding domain (common in proteins like M12/M13 from bacteriophages). They share a conserved Zinc Finger motif (`C...C` cysteine pairs) and C-terminal `CY` regions but vary significantly in loop composition, charge, and stability.\n\n---\n\n### **Detailed Peptide Profiles**\n\n| ID | Sequence (Abbreviated) | MW (Da) | pI | Charge @ pH 7.4 | Instability Index* | Key Features |\n|:---|:---|:---|:---|:---|:---|:---|\n| **1** | `...GFGCPFNQGQCHKHCQSIRRRGGYCKGGLKKRTVCVCY` | 4277.00 | **9.13** | +4.51 | High (74.6) | Rich in Lys/Arg (+ charge); High flexibility. |\n| **2** | `...GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRTVCVCY` | 4210.92 | **9.70** | +7.47 | High (78.2) | Highest positive charge; Very high Arg/Lys content. |\n| **3** | `...GFGCPFQRNHAQCKSIRRRGGYCDGFLKKRTVCVCY` (Variant) | 4210.92 | **9.97** | +7.46 | High (78.2) | Similar to #2 but slightly different AA % (more Ala/Asp). Note: ID seems duplicated in source or very similar variant. |\n| **4** | `...GFGCPFNQGQCHNHCQSRRRRGGKCDGLFKRTCVCYR` | 4276.88 | **9.69** | +6.48 | Very High (94.9) | Contains extra Arg (`RRRR`); Highest instability index. C-terminal `R`. |\n| **5** | `...GFGCNGPWWSDDDLRCHRHCKSIKGYKGGYCKKGGFVCKCY` | 4661.33 | **9.04** | +4.46 | **Low (16.3)** | Largest MW; Contains Trp (`W`) and Ser/Thr rich region. **Most Stable**. |\n| **6** | `...GFICPFNQGQCHHHCQSIRRRGGYCDGFLKTRCVTYGGFVCKCHFE` | 5298.06 | **8.82** | +3.53 | Medium (58.3) | **Largest MW**; Contains His (`I`, `H`); Very High Cysteine content; High Aromaticity. |\n| **7** | `...GFGCNGPWNEDDIRCHNHCKSIKGYRGGYCAGGGFAVAVCYC` | 4487.01 | **7.78** | +0.47 | Low (21.1) | Neutral charge; Contains Asn/Gln/Asp; **Lowest pI**. Balanced secondary structure. |\n\n*\\*Note: Instability Index > 40 usually indicates rapid degradation in vitro; < 40 indicates stability.*\n\n---\n\n### **Key Physicochemical Trends**\n\n#### **1. Charge Variation (pH 7.4)**\n*   **Most Positive:** Variant #2 (+7.47) and #3 (+7.46), driven by high Arginine (R) and Lysine (K) content.\n*   **Neutral/Negative:** Variant #7 is nearly neutral (+0.47).\n*   **Trend:** There is an inverse relationship between Charge and Isoelectric Point (pI) in some cases, but generally, higher basic residue content drives both up.\n\n#### **2. Stability (Instability Index)**\n*   **Most Stable:** Variant #5 (**II = 16.3**) and Variant #7 (**II = 21.1**). These likely contain stabilizing hydrophobic cores or balanced charge distributions.\n*   **Least Stable:** Variant #4 (**II = 94.9**), which has a very high Arginine cluster (`RRRR`), potentially causing aggregation or rapid proteolysis due to high positive charge density and lack of balancing negative",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

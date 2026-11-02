@@ -1,0 +1,144 @@
+{
+  "batch": 3,
+  "size": 10,
+  "Sc": 0.0,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.0,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    12,
+    48,
+    86,
+    29,
+    94,
+    6,
+    67,
+    66,
+    36,
+    17
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.0
+  ],
+  "seconds": 249.3,
+  "Sc_sd": 0.0,
+  "sequences": [
+    "GFGCPGNQGQCHAHCSSIRRRGGYCAGFLKTGCVCYR",
+    "GFNRPVYIPQPRPHPRLA",
+    "LRCICRRGRRVCVCLR",
+    "GFGCNGPWNEDDLCHNHCKSIKGYRGGYCAKGGFVCKCYR",
+    "GFGCNGPWNEDDDKCRSFCKRIKGYRGGFCAKGGFVCKCYR",
+    "GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFVCKCYS",
+    "GRGCPFNQGQCHKHCQSIGSRGGYCDGFIKATCTCY",
+    "GFFCPFNQGQCASHCICRRRRGGYCAGWFITKCTCYRN",
+    "RCVCRRGRCRCVCYR",
+    "GFNCPFNQGQCHSHCQSIGRRGGYCGGSLKTCTCYRN"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "Based on the data provided, here is a structured summary and analysis of the peptide sequences, their physicochemical properties, and amino acid compositions.\n\n### 1. Data Overview\nThe dataset contains **8 distinct peptide entries**. Each entry includes:\n*   **Sequence**: The primary amino acid sequence.\n*   **Molecular Weight (MW)**: Ranging from ~1,889 Da to ~4,630 Da.\n*   **Aromaticity**: Percentage of aromatic residues (F, Y, W).\n*   **Instability Index**: Indicator of protein stability (<40 stable, >40 unstable).\n*   **Flexibility**: A list of flexibility values per residue.\n*   **Isoelectric Point (pI)**: Ranging from ~8.6 to 11.3.\n*   **GRAVY**: Grand Average of Hydropathy (negative values indicate hydrophilic peptides).\n*   **Charge at pH 7.4**: Net charge under physiological conditions.\n*   **Secondary Structure Fraction**: Distribution across three structural classes (likely Helix, Sheet, Coil/Other).\n*   **Amino Acid Percentages**: Composition breakdown.\n\n---\n\n### 2. Detailed Entry Analysis\n\n#### Entry 1: Short Peptide\n*   **Sequence**: `LRCICRRGRRVCVCLR`\n*   **MW**: 1962.49 Da\n*   **Key Characteristics**:\n    *   **High Positivity**: High Arginine (R) content leads to a very high pI (**11.31**) and positive charge at pH 7.4 (**+5.46**).\n    *   **Unstable**: Instability index is extremely high (**107.07**), suggesting it may be rapidly degraded or not stable as a free peptide.\n    *   **Composition**: Rich in Cysteine (25%) and Arginine (37.5%).\n\n#### Entry 2: Medium Peptide\n*   **Sequence**: `GFGCNGPWNEDDLCHNHCKSIKGYRGGYCAKGGFVCKCYR`\n*   **MW**: 4445.01 Da\n*   **Key Characteristics**:\n    *   **Balanced Charge**: pI of **8.63**, slightly acidic/neutral at pH 7.4 (+2.47).\n    *   **Stable**: Low instability index (**12.22**), indicating high stability.\n    *   **Structure**: Moderate aromaticity (15%).\n\n#### Entry 3: Variant of Entry 2\n*   **Sequence**: `GFGCNGPWNEDDDKCRSFCKRIKGYRGGFCAKGGFVCKCYR`\n*   **MW**: 4630.28 Da\n*   **Key Characteristics**:\n    *   **Higher MW**: Slightly heavier than Entry 2 due to insertions (e.g., `DDDKCRS`).\n    *   **Increased Aromaticity**: Aromaticity rises to **17.07%**.\n    *   **Stability**: Instability index increases slightly to **17.11**, but remains stable (<40).\n    *   **Charge**: More positive at pH 7.4 (**+4.40**) due to added Lysine/Arginine residues.\n\n#### Entry 4: Another Variant of Entry 2\n*   **Sequence**: `GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFVCKCYS`\n*   **MW**: 4504.08 Da\n*   **Key Characteristics**:\n    *   **Unstable**: Instability index jumps to **25.11** (borderline stability).\n    *   **Composition**: Similar profile to Entry 2 but with substitutions affecting flexibility and charge distribution.\n\n#### Entry 5: Shorter Peptide\n*   **Sequence**: `GRGCPFNQGQCHKHCQSIGSRGGYCDGFIKATCTCY`\n*   **MW**: 3884.37 Da\n*   **Key Characteristics**:\n    *   **Moderate Stability**: Instability index **55.73** (unstable).\n    *   **Structure**: Low helical fraction (**8.3%**), high coil/random structure (**22.2%**).\n    *   **Charge**: Positive net charge at pH 7.4 (**+2.47**).\n\n#### Entry 6: Large Peptide\n*   **Sequence**: `GFFCPFNQGQCASHCICRRRRGGYCAGWFITKCTCYRN`\n*   **MW",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured summary and analysis of the peptide sequences, their physicochemical properties, and amino acid compositions.\n\n### 1. Data Overview\nThe dataset contains **8 distinct peptide entries**. Each entry includes:\n*   **Sequence**: The primary amino acid sequence.\n*   **Molecular Weight (MW)**: Ranging from ~1,889 Da to ~4,630 Da.\n*   **Aromaticity**: Percentage of aromatic residues (F, Y, W).\n*   **Instability Index**: Indicator of protein stability (<40 stable, >40 unstable).\n*   **Flexibility**: A list of flexibility values per residue.\n*   **Isoelectric Point (pI)**: Ranging from ~8.6 to 11.3.\n*   **GRAVY**: Grand Average of Hydropathy (negative values indicate hydrophilic peptides).\n*   **Charge at pH 7.4**: Net charge under physiological conditions.\n*   **Secondary Structure Fraction**: Distribution across three structural classes (likely Helix, Sheet, Coil/Other).\n*   **Amino Acid Percentages**: Composition breakdown.\n\n---\n\n### 2. Detailed Entry Analysis\n\n#### Entry 1: Short Peptide\n*   **Sequence**: `LRCICRRGRRVCVCLR`\n*   **MW**: 1962.49 Da\n*   **Key Characteristics**:\n    *   **High Positivity**: High Arginine (R) content leads to a very high pI (**11.31**) and positive charge at pH 7.4 (**+5.46**).\n    *   **Unstable**: Instability index is extremely high (**107.07**), suggesting it may be rapidly degraded or not stable as a free peptide.\n    *   **Composition**: Rich in Cysteine (25%) and Arginine (37.5%).\n\n#### Entry 2: Medium Peptide\n*   **Sequence**: `GFGCNGPWNEDDLCHNHCKSIKGYRGGYCAKGGFVCKCYR`\n*   **MW**: 4445.01 Da\n*   **Key Characteristics**:\n    *   **Balanced Charge**: pI of **8.63**, slightly acidic/neutral at pH 7.4 (+2.47).\n    *   **Stable**: Low instability index (**12.22**), indicating high stability.\n    *   **Structure**: Moderate aromaticity (15%).\n\n#### Entry 3: Variant of Entry 2\n*   **Sequence**: `GFGCNGPWNEDDDKCRSFCKRIKGYRGGFCAKGGFVCKCYR`\n*   **MW**: 4630.28 Da\n*   **Key Characteristics**:\n    *   **Higher MW**: Slightly heavier than Entry 2 due to insertions (e.g., `DDDKCRS`).\n    *   **Increased Aromaticity**: Aromaticity rises to **17.07%**.\n    *   **Stability**: Instability index increases slightly to **17.11**, but remains stable (<40).\n    *   **Charge**: More positive at pH 7.4 (**+4.40**) due to added Lysine/Arginine residues.\n\n#### Entry 4: Another Variant of Entry 2\n*   **Sequence**: `GFGCNGPWNEDDLRCHNHCKSIKGYKGGYCAKGGFVCKCYS`\n*   **MW**: 4504.08 Da\n*   **Key Characteristics**:\n    *   **Unstable**: Instability index jumps to **25.11** (borderline stability).\n    *   **Composition**: Similar profile to Entry 2 but with substitutions affecting flexibility and charge distribution.\n\n#### Entry 5: Shorter Peptide\n*   **Sequence**: `GRGCPFNQGQCHKHCQSIGSRGGYCDGFIKATCTCY`\n*   **MW**: 3884.37 Da\n*   **Key Characteristics**:\n    *   **Moderate Stability**: Instability index **55.73** (unstable).\n    *   **Structure**: Low helical fraction (**8.3%**), high coil/random structure (**22.2%**).\n    *   **Charge**: Positive net charge at pH 7.4 (**+2.47**).\n\n#### Entry 6: Large Peptide\n*   **Sequence**: `GFFCPFNQGQCASHCICRRRRGGYCAGWFITKCTCYRN`\n*   **MW",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data you provided, here is a structured analysis of the peptide sequences, their physicochemical properties, and comparative insights. The dataset contains **9 distinct peptide entries**, ranging from small cyclic peptides to larger linear variants with varying amino acid compositions.\n\n### 1. Data Overview & Summary Table\n\n| ID / Sequence | MW (Da) | pI (Isoelectric Point) | Charge @ pH 7.4 | Instability Index | Aromaticity | Key Feature |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Seq 1** (`LRCICRRGRRVCVCLR`) | 1962.49 | 11.31 | +5.46 | 107.07 (Very Unstable) | 0.00% | High Arginine content, Cysteine-rich. |\n| **Seq 2** (`GFGCNGPWNEDDLCHNH...`) | 4445.01 | 8.63 | +2.47 | 12.22 (Stable) | 15.00% | Balanced composition, stable structure. |\n| **Seq 3** (`GFGCNGPWNEDDDKCR...`) | 4630.28 | 9.08 | +4.40 | 17.11 (Stable) | 17.07% | Similar to Seq 2 but higher charge/weight. |\n| **Seq 4** (`GFGCNGPWNEDDLRCH...`) | 4504.08 | 8.62 | +2.47 | 25.11 (Moderate) | 14.63% | Variant of Seq 2/3; Moderate instability. |\n| **Seq 5** (`GRGCPFNQGQCHKHC...`) | 3884.37 | 8.66 | +2.47 | 55.73 (Unstable) | 11.11% | Low molecular weight variant; Unstable. |\n| **Seq 6** (`GFFCPFNQGQCASHCIC...`) | 4412.10 | 9.27 | +5.41 | 70.53 (Unstable) | 18.42% | Highest aromaticity; High positive charge. |\n| **Seq 7** (`RCVCRRGRCRCVCYR`) | 1889.33 | 9.94 | +5.43 | 20.53 (Moderate) | 6.67% | Shortest sequence; Very High Cysteine (33%). |\n| **Seq 8** (`GFNCPFNQGQCHSHC...`) | 4041.50 | 8.94 | +3.48 | 56.78 (Unstable) | 10.81% | Moderate properties; Unstable. |\n\n*(Note: Sequences labeled as \"Seq X\" correspond to the raw strings provided in your input.)*\n\n---\n\n### 2. Detailed Physicochemical Analysis\n\n#### A. Stability Assessment (Instability Index)\nThe Instability Index (II) predicts peptide stability at $37^\\circ\\text{C}$.\n*   **Stable Peptides (II < 40):**\n    *   **Seq 2** (12.22) and **Seq 3** (17.11) are the most stable candidates, likely suitable for long-term storage or therapeutic application.\n    *   **Seq 7** (20.53) is also relatively stable despite its short length.\n*   **Unstable Peptides (II > 50):**\n    *   **Seq 1** has a critically high instability index of **107.07**, suggesting it will degrade rapidly unless stabilized by specific folding or formulation.\n    *   **Seq 6** (70.53) and **Seq 8** (56.78) also show significant instability risks.\n\n#### B. Charge Characteristics\n*   **Basic Peptides:** All sequences exhibit a positive charge at physiological pH (7.4).\n    *   **Highly Positive (+5.0 to +5.5):** Seq 1, Seq 6, and Seq 7. These are likely to bind strongly to negatively charged cell membranes or DNA.\n    *   **Moderately Positive (+2.5 to +3.5):** Seq 2, Seq 3,",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "batch": 9,
+  "size": 10,
+  "Sc": 0.0,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.0,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    92,
+    75,
+    87,
+    83,
+    21,
+    61,
+    72,
+    15,
+    93,
+    52
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.0
+  ],
+  "seconds": 248.4,
+  "Sc_sd": 0.0,
+  "sequences": [
+    "GFGCPFPWNQEDDLCHNHCKSIKGYRGGYCAKGGFVCKCY",
+    "CSGRCRCGVCRCRR",
+    "FFGCPFNQGQCHSHCQSISRQGGYCDGFLKRRCVCYRRG",
+    "GFGCPANQGQCHAHCKSIRRRGGYCDGFLKTHCYW",
+    "GFGCPFNQDQCHNHCRSIARRGYCGGFAKSLTRCYRD",
+    "GFGCPFNQGQCHHHCQSISCRRGGYCDGFLKTFCVCY",
+    "GWGCTFPSNEDTCHRHCLRRRRYQGGYCAKGVKVCKC",
+    "GAGCPFNQGRCHHQSCKRIRRVRGYCDGFAKTCCAVCYG",
+    "GFGCNFPWNVDDLRCHNHCKSIKGYRGGFCAKSGFVCKCYR",
+    "GFGCPFNQGQCHNHCQSIQRRGGYCDGFLKSKCVCYRA"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "Based on the data provided in your input, here is a structured summary of the protein sequence properties extracted. The input contains **8 distinct protein entries**, each characterized by their amino acid sequence and various physicochemical parameters (molecular weight, instability index, flexibility, etc.).\n\n### 1. Summary Table of Protein Properties\n\n| ID | Sequence Length (inferred) | Molecular Weight (Da) | Isoelectric Point (pI) | GRAVY Index* | Instability Index | Key Characteristics |\n| :--- | :---: | :---: | :---: | :---: | :---: | :--- |\n| **P1** | 28 AA | 4,225.72 | 9.04 | -0.68 | 58.01 | High positive charge at pH 7.4 (3.54); Moderate instability. |\n| **P2** | 28 AA | 4,160.72 | 9.07 | -0.80 | 61.96 | Highest aromaticity (0.162); Very hydrophobic. |\n| **P3** | 26 AA | 4,160.72*\u2020 | 8.27 | -0.21 | 61.96 | Lowest pI in this set; Low net charge at pH 7.4 (1.49). |\n| **P4** | 31 AA | 4,276.91 | 9.34 | -0.87 | 98.47 | **Highest Instability Index**; Highest positive charge (5.47). |\n| **P5** | 34 AA | 4,309.97 | 9.23 | -0.45 | 64.95 | High aromaticity; Moderate instability. |\n| **P6** | 32 AA | 4,675.36 | 9.10 | -0.42 | 14.33 | **Lowest Instability Index** (Most stable); Highest MW in set. |\n| **P7** | 32 AA | 4,269.83 | 8.92 | -0.60 | 50.55 | Balanced properties; Moderate charge. |\n\n*\\*GRAVY: Grand Average of Hydropathy Index (Negative = Hydrophilic, Positive = Hydrophobic)*\n*\\*\u2020Note: P3 and P2 share the same MW in the raw text provided; however, P3 has a shorter sequence (26 AA) compared to typical structures, suggesting potential data variation or specific truncation in the source.*\n\n---\n\n### 2. Detailed Analysis by Entry\n\n#### **Entry 1**\n*   **Sequence:** `GFGCPFNQDQCHNHCRSIARRGYCGGFAKSLTRCYRD`\n*   **Properties:**\n    *   **Stability:** Moderate (Instability Index: 58.0).\n    *   **Charge:** Strongly basic environment at pH 7.4 ($+3.54$).\n    *   **Structure:** Secondary structure fraction indicates significant helical content (~14%).\n\n#### **Entry 2**\n*   **Sequence:** `GFGCPFNQGQCHHHCQSISCRRGGYCDGFLKTFCVCY`\n*   **Properties:**\n    *   **Stability:** Unstable (Instability Index: 62.0).\n    *   **Aromaticity:** High ($0.162$), suggesting strong stacking interactions.\n    *   **Charge:** Strongly basic ($+3.50$ at pH 7.4).\n\n#### **Entry 3**\n*   **Sequence:** `GWGCTFPSNEDTCHRHCLRRRRYQGGYCAKGVKVCKC`\n*   **Properties:**\n    *   **Stability:** Highly Unstable (Instability Index: $98.5$). This protein is predicted to be unstable in vivo or prone to rapid degradation.\n    *   **Charge:** Highest net positive charge ($+5.47$ at pH 7.4) due to high Arginine/Lysine content.\n    *   **Sequence Note:** Contains a long poly-Arginine stretch (`RRRR`).\n\n#### **Entry 4**\n*   **Sequence:** `GFGCPFNQGRCHHQSCKRIRRVRGYCDGFAKTCCAVCYG`\n*   **Properties:**\n    *   **Stability:** Unstable (Instability Index",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided in your input, here is a structured summary of the protein sequence properties extracted. The input contains **8 distinct protein entries**, each characterized by their amino acid sequence and various physicochemical parameters (molecular weight, instability index, flexibility, etc.).\n\n### 1. Summary Table of Protein Properties\n\n| ID | Sequence Length (inferred) | Molecular Weight (Da) | Isoelectric Point (pI) | GRAVY Index* | Instability Index | Key Characteristics |\n| :--- | :---: | :---: | :---: | :---: | :---: | :--- |\n| **P1** | 28 AA | 4,225.72 | 9.04 | -0.68 | 58.01 | High positive charge at pH 7.4 (3.54); Moderate instability. |\n| **P2** | 28 AA | 4,160.72 | 9.07 | -0.80 | 61.96 | Highest aromaticity (0.162); Very hydrophobic. |\n| **P3** | 26 AA | 4,160.72*\u2020 | 8.27 | -0.21 | 61.96 | Lowest pI in this set; Low net charge at pH 7.4 (1.49). |\n| **P4** | 31 AA | 4,276.91 | 9.34 | -0.87 | 98.47 | **Highest Instability Index**; Highest positive charge (5.47). |\n| **P5** | 34 AA | 4,309.97 | 9.23 | -0.45 | 64.95 | High aromaticity; Moderate instability. |\n| **P6** | 32 AA | 4,675.36 | 9.10 | -0.42 | 14.33 | **Lowest Instability Index** (Most stable); Highest MW in set. |\n| **P7** | 32 AA | 4,269.83 | 8.92 | -0.60 | 50.55 | Balanced properties; Moderate charge. |\n\n*\\*GRAVY: Grand Average of Hydropathy Index (Negative = Hydrophilic, Positive = Hydrophobic)*\n*\\*\u2020Note: P3 and P2 share the same MW in the raw text provided; however, P3 has a shorter sequence (26 AA) compared to typical structures, suggesting potential data variation or specific truncation in the source.*\n\n---\n\n### 2. Detailed Analysis by Entry\n\n#### **Entry 1**\n*   **Sequence:** `GFGCPFNQDQCHNHCRSIARRGYCGGFAKSLTRCYRD`\n*   **Properties:**\n    *   **Stability:** Moderate (Instability Index: 58.0).\n    *   **Charge:** Strongly basic environment at pH 7.4 ($+3.54$).\n    *   **Structure:** Secondary structure fraction indicates significant helical content (~14%).\n\n#### **Entry 2**\n*   **Sequence:** `GFGCPFNQGQCHHHCQSISCRRGGYCDGFLKTFCVCY`\n*   **Properties:**\n    *   **Stability:** Unstable (Instability Index: 62.0).\n    *   **Aromaticity:** High ($0.162$), suggesting strong stacking interactions.\n    *   **Charge:** Strongly basic ($+3.50$ at pH 7.4).\n\n#### **Entry 3**\n*   **Sequence:** `GWGCTFPSNEDTCHRHCLRRRRYQGGYCAKGVKVCKC`\n*   **Properties:**\n    *   **Stability:** Highly Unstable (Instability Index: $98.5$). This protein is predicted to be unstable in vivo or prone to rapid degradation.\n    *   **Charge:** Highest net positive charge ($+5.47$ at pH 7.4) due to high Arginine/Lysine content.\n    *   **Sequence Note:** Contains a long poly-Arginine stretch (`RRRR`).\n\n#### **Entry 4**\n*   **Sequence:** `GFGCPFNQGRCHHQSCKRIRRVRGYCDGFAKTCCAVCYG`\n*   **Properties:**\n    *   **Stability:** Unstable (Instability Index",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data you provided, here is a structured summary and analysis of the protein sequences and their physicochemical properties. It appears you have data for **8 different protein variants** (likely mutants or homologs), each characterized by sequence, molecular weight, instability index, flexibility, secondary structure fractions, and amino acid composition.\n\n### \ud83d\udcca Data Summary Table\n\n| Variant # | Sequence Length (approx) | Molecular Weight (Da) | Instability Index | Isoelectric Point (pI) | Charge at pH 7.4 | Aromaticity (%) | Key Features |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **1** | ~29 AA* | 4225.7 | **58.0** | 9.04 | +3.54 | 13.5% | High instability; contains Cys, His, Arg. |\n| **2** | ~27 AA* | 4160.7 | **62.0** | 8.27 | +1.49 | 16.2% | Lower pI; high Cys/Arg content; low aromaticity (no Trp/Tyr). |\n| **3** | ~29 AA* | 4276.9 | **98.5** | 9.34 | **+5.47** | 10.8% | **Highest Instability**; High positive charge; many Arg/Lys. |\n| **4** | ~31 AA* | 4309.9 | **64.9** | 9.23 | +5.45 | 10.3% | Balanced properties; high Cys/Arg. |\n| **5** | ~31 AA* | 4675.3 | **14.3** | 9.10 | +4.47 | 17.1% | **Most Stable** (Low Instability); High aromaticity (Phe, Trp, Tyr). |\n| **6** | ~32 AA* | 4269.8 | **50.5** | 8.92 | +3.47 | 13.2% | Moderate stability; balanced composition. |\n\n*\\*Note: The provided `sequence` strings appear to be truncated or formatted in a specific way (e.g., starting with \"GFG...\"). The molecular weights suggest these are likely **Zinc Finger** or similar structural motifs containing Cysteine and Histidine residues, rather than full-length proteins.*\n\n### \ud83d\udd0d Detailed Analysis\n\n#### 1. Stability & Instability Index\nThe **Instability Index** predicts whether a protein is stable (index < 40) or unstable (index > 40).\n*   **Most Stable:** Variant 5 has the lowest instability index (**14.3**), suggesting it forms a stable structure under physiological conditions.\n*   **Least Stable:** Variant 3 has a very high index (**98.5**), indicating a tendency to aggregate or degrade rapidly. This correlates with its high number of basic residues (Arg/Lys) which may cause electrostatic repulsion at neutral pH if not properly folded, though the charge is also highest here (+5.47).\n*   **Moderate:** Variants 1, 2, 4, and 6 fall in the moderate range (50\u201365), suggesting they might be marginally stable or require specific chaperones/conditions.\n\n#### 2. Charge & Isoelectric Point (pI)\n*   All variants are basic proteins with pI values ranging from **8.27 to 9.34**.\n*   At physiological pH (7.4), all variants carry a significant positive charge (**+1.5 to +5.5**).\n*   **Variant 3** and **Variant 4** have the highest net positive charges (+5.47 and +5.45 respectively), likely due to high Arginine (R) content (13.5% and 12.8%).\n\n#### 3. Secondary Structure Prediction\nThe `secondary_structure_fraction` lists three values, typically representing: **Helix**, **Sheet**, and **Coil** (in order).\n*   **Variant 5:** Shows a high coil fraction (~0.34) but significant helix/sheet balance.\n*   **Variants 1 & 6:** Show roughly equal distribution between Helix, Sheet, and Coil (~0.14, ~0.28, ~0.22).\n*   These motifs (rich in Cys, His, Gly) are characteristic of zinc-binding domains",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

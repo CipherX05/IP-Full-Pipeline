@@ -1,0 +1,144 @@
+{
+  "batch": 4,
+  "size": 10,
+  "Sc": 0.0,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.0,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    50,
+    35,
+    8,
+    96,
+    28,
+    20,
+    82,
+    26,
+    63,
+    14
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.0
+  ],
+  "seconds": 248.7,
+  "Sc_sd": 0.0,
+  "sequences": [
+    "GFGCNGPMISDDLRRRCHRHCKAFSRRYCGGFVCKCY",
+    "GFGCPFNQGQCAAHCLSIGRRGGYCDGFLKGKCVCYR",
+    "GFGCPFNQGQCHQHCRSISRSGGYCDGFLKTRCVCYR",
+    "GFGCNGPWISMQCHKHCKSIKGYGGGGCAKRGGVCKCY",
+    "GFGCPFNQGHCHRHCRSIKKRGGYCDGFLSTRCVCYR",
+    "GFGCNGPWNEDDLQQRCHRHCRSIKGYRGGYCAKGGFVCKCY",
+    "GFFCPRNQSQCHEHSQSISHGGYCDGLFKATCYCRRGG",
+    "GFGCNGPWNEDDLRRRCNRHCKSIKGYRGGYCAKGGFVCKCYF",
+    "GFGCPNWQDDACHNHCKSIKGYKGGYCAKGGFVCKCY",
+    "GAGCPFNQGQCHQHCLSIRRRGGYCAGFLKTRCVCYR"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "Based on the data provided, here is a structured summary of the protein variants. The data appears to describe several mutant forms of a protein (likely an engineered variant of Manganese Peroxidase or a similar peroxidase domain), characterized by their amino acid sequences and physicochemical properties.\n\n### **Protein Variants Summary**\n\n| Variant | Sequence Length | Molecular Weight (Da) | pI | GRAVY | Instability Index | Key Features |\n| :--- | :---: | :---: | :---: | :---: | :---: | :--- |\n| **Variant 1** | ~27 AA* | 4,250.88 | 9.38 | -0.63 | 37.90 | Low Cysteine content (2/12), High Lysine/Arginine. |\n| **Variant 2** | ~27 AA* | 4,771.37 | 8.89 | -0.86 | 37.90 | Highest Cysteine count; Contains Trp (W). |\n| **Variant 3** | ~27 AA* | 4,238.67 | 8.42 | -0.72 | 67.44 | Highest Instability Index; Low Cysteine (1/11). |\n| **Variant 4** | ~29 AA* | 4,923.60 | 9.27 | -0.81 | 38.51 | Longest sequence; Balanced hydrophobicity. |\n| **Variant 5** | ~27 AA* | 4,046.60 | 8.62 | -0.55 | 37.33 | Lowest Molecular Weight; High Lysine content. |\n| **Variant 6** | ~28 AA* | 4,147.80 | 9.43 | -0.39 | 48.59 | Highest pI; Contains Glutamine (Q) and Serine (S). |\n\n*\\*Note: Sequence lengths are estimated based on the provided strings which appear to be truncated or specific domains (approx 27-29 residues), while Molecular Weights suggest these might be full-length proteins where only specific sequence fragments were listed, or the weights correspond to larger constructs not fully represented by the short strings provided. However, treating the data strictly as given:*\n\n### **Detailed Physicochemical Analysis**\n\n#### **1. Charge and pH Properties**\n*   **Isoelectric Point (pI):** Ranges from **8.42** (Variant 3) to **9.43** (Variant 6). All variants are basic proteins, consistent with peroxidases which often require a high pI for stability at neutral pH.\n*   **Charge at pH 7.4:**\n    *   Highest positive charge: Variant 1 (**+5.51**) and Variant 6 (**+5.48**).\n    *   Lowest positive charge: Variant 4 (**+3.47**), indicating a higher content of acidic residues (Asp, Glu) or fewer basic residues relative to the others.\n*   **GRAVY Index (Grand Average of Hydropathy):** All variants are hydrophilic (negative GRAVY), ranging from **-0.39** (Variant 6) to **-0.86** (Variant 2). This suggests these proteins are soluble and not prone to aggregation via hydrophobic interactions.\n\n#### **2. Structural Composition**\n*   **Cysteine Content:** Crucial for disulfide bond stability in peroxidases.\n    *   Variant 2 has the highest Cysteine percentage (~14.3%).\n    *   Variant 3 and 5 have moderate levels (~13-16%).\n    *   Variant 1 has relatively low Cysteine (~10.8% if normalized to length, though absolute count varies).\n*   **Secondary Structure Fractions:** Provided as arrays (likely `[Alpha-Helix, Beta-Sheet, Turn/Coil]`).\n    *   All variants show significant Helical content (approx 8-36%) and Sheet content (approx 10-35%).\n    *   Variant 2 shows the highest Alpha-helical fraction (~29.7% - *note: these percentages look unusually high for a short peptide, suggesting they might be normalized to a larger theoretical structure or represent specific domain predictions*).\n\n#### **3. Stability and Flexibility**\n*   **Instability Index:**\n    *   Most variants cluster around **37-40**, indicating **stable",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured summary of the protein variants. The data appears to describe several mutant forms of a protein (likely an engineered variant of Manganese Peroxidase or a similar peroxidase domain), characterized by their amino acid sequences and physicochemical properties.\n\n### **Protein Variants Summary**\n\n| Variant | Sequence Length | Molecular Weight (Da) | pI | GRAVY | Instability Index | Key Features |\n| :--- | :---: | :---: | :---: | :---: | :---: | :--- |\n| **Variant 1** | ~27 AA* | 4,250.88 | 9.38 | -0.63 | 37.90 | Low Cysteine content (2/12), High Lysine/Arginine. |\n| **Variant 2** | ~27 AA* | 4,771.37 | 8.89 | -0.86 | 37.90 | Highest Cysteine count; Contains Trp (W). |\n| **Variant 3** | ~27 AA* | 4,238.67 | 8.42 | -0.72 | 67.44 | Highest Instability Index; Low Cysteine (1/11). |\n| **Variant 4** | ~29 AA* | 4,923.60 | 9.27 | -0.81 | 38.51 | Longest sequence; Balanced hydrophobicity. |\n| **Variant 5** | ~27 AA* | 4,046.60 | 8.62 | -0.55 | 37.33 | Lowest Molecular Weight; High Lysine content. |\n| **Variant 6** | ~28 AA* | 4,147.80 | 9.43 | -0.39 | 48.59 | Highest pI; Contains Glutamine (Q) and Serine (S). |\n\n*\\*Note: Sequence lengths are estimated based on the provided strings which appear to be truncated or specific domains (approx 27-29 residues), while Molecular Weights suggest these might be full-length proteins where only specific sequence fragments were listed, or the weights correspond to larger constructs not fully represented by the short strings provided. However, treating the data strictly as given:*\n\n### **Detailed Physicochemical Analysis**\n\n#### **1. Charge and pH Properties**\n*   **Isoelectric Point (pI):** Ranges from **8.42** (Variant 3) to **9.43** (Variant 6). All variants are basic proteins, consistent with peroxidases which often require a high pI for stability at neutral pH.\n*   **Charge at pH 7.4:**\n    *   Highest positive charge: Variant 1 (**+5.51**) and Variant 6 (**+5.48**).\n    *   Lowest positive charge: Variant 4 (**+3.47**), indicating a higher content of acidic residues (Asp, Glu) or fewer basic residues relative to the others.\n*   **GRAVY Index (Grand Average of Hydropathy):** All variants are hydrophilic (negative GRAVY), ranging from **-0.39** (Variant 6) to **-0.86** (Variant 2). This suggests these proteins are soluble and not prone to aggregation via hydrophobic interactions.\n\n#### **2. Structural Composition**\n*   **Cysteine Content:** Crucial for disulfide bond stability in peroxidases.\n    *   Variant 2 has the highest Cysteine percentage (~14.3%).\n    *   Variant 3 and 5 have moderate levels (~13-16%).\n    *   Variant 1 has relatively low Cysteine (~10.8% if normalized to length, though absolute count varies).\n*   **Secondary Structure Fractions:** Provided as arrays (likely `[Alpha-Helix, Beta-Sheet, Turn/Coil]`).\n    *   All variants show significant Helical content (approx 8-36%) and Sheet content (approx 10-35%).\n    *   Variant 2 shows the highest Alpha-helical fraction (~29.7% - *note: these percentages look unusually high for a short peptide, suggesting they might be normalized to a larger theoretical structure or represent specific domain predictions*).\n\n#### **3. Stability and Flexibility**\n*   **Instability Index:**\n    *   Most variants cluster around **37-40**, indicating **stable",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data you provided, it appears to be a list of **peptide variants** (likely derived from a cyclic cysteine-rich scaffold, possibly an engineered variant of **MMP-2/MMP-9 inhibitors** or similar peptidomimetics containing a `GFGC...` motif).\n\nThe data includes physicochemical properties for each variant:\n*   **Sequence**: The amino acid sequence.\n*   **Physicochemical Properties**: Molecular weight, isoelectric point (pI), GRAVY index (hydrophathy), charge at pH 7.4, aromaticity, and instability index.\n*   **Structural Data**: Secondary structure fractions ($\\alpha$-helix, $\\beta$-sheet, turn/random coil) and flexibility values per residue.\n*   **Composition**: Percent composition of each amino acid.\n\n### Data Summary & Analysis\n\nI have parsed the text into a structured format below for easier analysis. There are **8 distinct variants** identified.\n\n#### 1. Variant A (First Entry)\n*   **Sequence**: `GFGCPFNQGHCHRHCRSIKKRGGYCDGFLSTRCVCYR`\n*   **MW**: ~4250.9 Da\n*   **pI**: 9.27 (Basic)\n*   **Key Feature**: High Lysine/Arginine content (`KKR`, `KR`) leading to a high positive charge at pH 7.4 (+5.47).\n\n#### 2. Variant B (Second Entry)\n*   **Sequence**: `GFGCNGPWNEDDLQQRCHRHCRSIKGYRGGYCAKGGFVCKCY`\n*   **MW**: ~4771.4 Da\n*   **pI**: 8.89\n*   **Key Feature**: Contains a longer insert (`NEDDLQQR...`). Moderate charge (+3.47).\n\n#### 3. Variant C (Third Entry)\n*   **Sequence**: `GFFCPRNQSQCHEHSQSISHGGYCDGLFKATCYCRRGG`\n*   **MW**: ~4238.7 Da\n*   **pI**: 8.42\n*   **Key Feature**: Lower aromaticity (0.13) compared to others; contains `PRNQ`. Charge is lower (+1.54).\n\n#### 4. Variant D (Fourth Entry)\n*   **Sequence**: `GFGCNGPWNEDDLRRRCNRHCKSIKGYRGGYCAKGGFVCKCYF`\n*   **MW**: ~4923.6 Da\n*   **pI**: 9.27 (Basic)\n*   **Key Feature**: Largest MW in the set; contains multiple Arginines (`RRRC`) and a C-terminal Phenylalanine (`F`). High charge (+5.43).\n\n#### 5. Variant E (Fifth Entry)\n*   **Sequence**: `GFGCPNWQDDACHNHCKSIKGYKGGYCAKGGFVCKCY`\n*   **MW**: ~4046.6 Da\n*   **pI**: 8.62\n*   **Key Feature**: Shortest sequence listed; contains Histidine (`H`) and Asparagine (`N`). Moderate charge (+2.46).\n\n#### 6. Variant F (Sixth Entry)\n*   **Sequence**: `GAGCPFNQGQCHQHCLSIRRRGGYCAGFLKTRCVCYR`\n*   **MW**: ~4147.8 Da\n*   **pI**: 9.43 (Most Basic)\n*   **Key Feature**: Starts with `GAG`; contains `IRR` and `LTR`. Highest charge (+5.48).\n\n---\n\n### Comparative Metrics Table\n\n| ID | Sequence Start | MW (Da) | pI | Charge @ pH 7.4 | GRAVY | Instability Index |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **1** | `GFGCPFNQ...` | 4250.9 | 9.27 | +5.47 | -0.35 | 47.85 |\n| **2** | `GFGCNGPW...` | 4771.4 | 8.89 | +3.47 | -0.63 | 37.90 |\n| **3** | `GFFCPRNQ...` | 4238.7 | 8.42 | +1.54",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

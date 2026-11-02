@@ -1,0 +1,138 @@
+{
+  "batch": 0,
+  "size": 10,
+  "Sc": 0.024,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 2,
+    "Safe": 2,
+    "DevStruct": 2,
+    "Orig": 2
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.44175000000000003,
+    "Safe": -0.3675,
+    "DevStruct": -0.019749999999999962,
+    "Orig": 0.039749999999999994
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [],
+  "area_chair_failed": false,
+  "prescore_ranks": [
+    84,
+    54,
+    71,
+    46,
+    45,
+    40,
+    23,
+    81,
+    11,
+    1
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.082,
+    -0.034
+  ],
+  "seconds": 231.0,
+  "Sc_sd": 0.08202438661763951,
+  "sequences": [
+    "RRRRPRLPRPPHPRK",
+    "RIKRGIRGLIAGLPVIRKIANLTKA",
+    "RPIRPPPRLPRPRPRPHPRPRPR",
+    "DRGRCITRCLNRRSTCNTVGRDGGYCGFGKQCW",
+    "IWGKLWKKILGVG",
+    "FIRPIRRPPIRLPRPPPRP",
+    "GFGCNGPWGEDDLICQRICRSRRYKGGICAKGGFLCACY",
+    "FLGSVFKLASKFFPAIFCAITKKC",
+    "KKCLKCQWRWRKYGGFVCK",
+    "GFGCNGPWNEDDLRCHNHCKSIKGYRGGYCAKGGFVCKCY"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]X6 shows excellent low MIC with high AMP likelihood and optimal charge; X4 and X8 also perform well[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]toxicity is generally low for most sequences; X4 and X8 show higher toxicity risk but remain manageable[Tags: (core=toxinpred, state=medium, p=0.60) | (core=toxinpred, state=low, p=0.85)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]pLDDT scores are generally high indicating good structural confidence; however X4 shows low pLDDT suggesting potential stability issues[Tags: (core=plddt, state=high, p=0.85)][Score_DS: +0.340][notes] none\n[Orig:][comment]foldseek_similarity is not available for all sequences; batch diversity appears moderate with no clear low-complexity patterns[Tags: (core=batch_diversity, state=medium, p=0.60)][Score_Orig: +0.060][notes] none",
+    "Gemini": "[EFF:][comment]Most peptides exhibit suboptimal MIC values despite generally high AMP likelihoods. Many are highly charged but also highly hydrophilic, suggesting potentially imbalanced amphipathicity. X10 shows the best MIC.[Tags: (core=mic_band, state=medium, p=0.85) | (core=amp_likelihood, state=high, p=0.85) | (core=hydrophobicity, state=low, p=0.60) | (core=amphipathicity, state=imbalanced, p=0.60)][Score_EFF: +0.052][notes]none\n[Safe:][comment]Toxicity prediction shows a bimodal distribution, with roughly half the peptides classified as high risk, particularly X4, X5, X7, X9, X10. Some have elevated net charge (X1, X3) or aromaticity (X8, X9).[Tags: (core=toxinpred, state=high, p=0.85) | (core=over_cationic_level, state=high, p=0.60) | (core=aromatic_enrichment, state=high, p=0.60)][Score_Safe: -0.980][notes]none\n[DevStruct:][comment]While most peptides show high pLDDT scores, X4 and X9 exhibit low structural confidence. P-rich peptides (X1, X3, X6) are highly unstable. Several candidates have high cysteine complexity, while X8's high hydrophobicity suggests poor solubility/aggregation risk. All are optimal length.[Tags: (core=plddt, state=high, p=0.85) | (core=instability_index, state=high, p=0.85) | (core=cysteine_complexity, state=high, p=0.60) | (core=length_band, state=optimal, p=1.00)][Score_DS: +0.203][notes]none\n[Orig:][comment]FoldSeek similarity to templates is not available. The batch exhibits moderate diversity, with clusters of P/R-rich and Cys-rich peptides. Several P-rich peptides show high low-complexity content.[Tags: (core=batch_diversity, state=medium, p=0.85) | (core=low_complexity_content, state=high, p=0.85)][Score_Orig: -0.128][notes]none"
+  },
+  "area_chair_raw": "[EFF:][meta_comment]Reviewers agree on high AMP likelihood. However, MIC band shows divergence, with one reporting low MIC for select peptides (e.g., X6) and another generally medium. Other physicochemical properties like hydrophobicity and amphipathicity are less consistently discussed.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=hydrophobicity, states=(low)) | (core=amphipathicity, states=(imbalanced))][Dist: (-1,0) | (1,1)][Num: 2]\n[Safe:][meta_comment]Reviewers show divergence on toxicity, with one reporting generally low-to-medium risk, while the other identifies high risk for roughly half the peptides (e.g., X4, X5, X7). Gemini also points to elevated over-cationic levels and aromatic enrichment.[Safe_Tags: (core=toxinpred, states=(medium|high)) | (core=over_cationic_level, states=(high)) | (core=aromatic_enrichment, states=(high))][Dist: (0,1)][Num: 1]\n[DevStruct:][meta_comment]Reviewers agree on generally high pLDDT scores, though X4 (and X9 per Gemini) show lower confidence. Gemini highlights additional developability risks such as high instability index for P-rich peptides and high cysteine complexity, while noting optimal peptide length.[DS_Tags: (core=plddt, states=(high|high)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=length_band, states=(optimal))][Dist: (1,1)][Num: 1]\n[Orig:][meta_comment]Reviewers consistently report moderate batch diversity. Gemini further notes high low-complexity content in some P-rich peptides, which Qwen did not explicitly highlight. Both note the lack of FoldSeek similarity data.[Orig_Tags: (core=batch_diversity, states=(medium|medium)) | (core=low_complexity_content, states=(high))][Dist: (0,0)][Num: 1]",
+  "area_chair_formatted": "[EFF:][meta_comment]Reviewers agree on high AMP likelihood. However, MIC band shows divergence, with one reporting low MIC for select peptides (e.g., X6) and another generally medium. Other physicochemical properties like hydrophobicity and amphipathicity are less consistently discussed.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=hydrophobicity, states=(low)) | (core=amphipathicity, states=(imbalanced))]\n[MetaScore_EFF: +0.324]\n\n[Safe:][meta_comment]Reviewers show divergence on toxicity, with one reporting generally low-to-medium risk, while the other identifies high risk for roughly half the peptides (e.g., X4, X5, X7). Gemini also points to elevated over-cationic levels and aromatic enrichment.[Safe_Tags: (core=toxinpred, states=(medium|high)) | (core=over_cationic_level, states=(high)) | (core=aromatic_enrichment, states=(high))]\n[MetaScore_Safe: -0.235]\n\n[DevStruct:][meta_comment]Reviewers agree on generally high pLDDT scores, though X4 (and X9 per Gemini) show lower confidence. Gemini highlights additional developability risks such as high instability index for P-rich peptides and high cysteine complexity, while noting optimal peptide length.[DS_Tags: (core=plddt, states=(high|high)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=length_band, states=(optimal))]\n[MetaScore_DevStruct: +0.272]\n\n[Orig:][meta_comment]Reviewers consistently report moderate batch diversity. Gemini further notes high low-complexity content in some P-rich peptides, which Qwen did not explicitly highlight. Both note the lack of FoldSeek similarity data.[Orig_Tags: (core=batch_diversity, states=(medium|medium)) | (core=low_complexity_content, states=(high))]\n[MetaScore_Orig: -0.034]\n[MetaScore: +0.082]\n",
+  "meta_comments": "[EFF:][meta_comment]Reviewers agree on high AMP likelihood. However, MIC band shows divergence, with one reporting low MIC for select peptides (e.g., X6) and another generally medium. Other physicochemical properties like hydrophobicity and amphipathicity are less consistently discussed.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=hydrophobicity, states=(low)) | (core=amphipathicity, states=(imbalanced))][MetaScore_EFF: +0.324][Safe:][meta_comment]Reviewers show divergence on toxicity, with one reporting generally low-to-medium risk, while the other identifies high risk for roughly half the peptides (e.g., X4, X5, X7). Gemini also points to elevated over-cationic levels and aromatic enrichment.[Safe_Tags: (core=toxinpred, states=(medium|high)) | (core=over_cationic_level, states=(high)) | (core=aromatic_enrichment, states=(high))][MetaScore_Safe: -0.235][DevStruct:][meta_comment]Reviewers agree on generally high pLDDT scores, though X4 (and X9 per Gemini) show lower confidence. Gemini highlights additional developability risks such as high instability index for P-rich peptides and high cysteine complexity, while noting optimal peptide length.[DS_Tags: (core=plddt, states=(high|high)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=length_band, states=(optimal))][MetaScore_DevStruct: +0.272][Orig:][meta_comment]Reviewers consistently report moderate batch diversity. Gemini further notes high low-complexity content in some P-rich peptides, which Qwen did not explicitly highlight. Both note the lack of FoldSeek similarity data.[Orig_Tags: (core=batch_diversity, states=(medium|medium)) | (core=low_complexity_content, states=(high))][MetaScore_Orig: -0.034]",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.082,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.3235,
+        "Safe": -0.235,
+        "DevStruct": 0.2715,
+        "Orig": -0.034
+      },
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X6 shows excellent low MIC with high AMP likelihood and optimal charge; X4 and X8 also perform well[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]toxicity is generally low for most sequences; X4 and X8 show higher toxicity risk but remain manageable[Tags: (core=toxinpred, state=medium, p=0.60) | (core=toxinpred, state=low, p=0.85)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]pLDDT scores are generally high indicating good structural confidence; however X4 shows low pLDDT suggesting potential stability issues[Tags: (core=plddt, state=high, p=0.85)][Score_DS: +0.340][notes] none\n[Orig:][comment]foldseek_similarity is not available for all sequences; batch diversity appears moderate with no clear low-complexity patterns[Tags: (core=batch_diversity, state=medium, p=0.60)][Score_Orig: +0.060][notes] none",
+        "Gemini": "[EFF:][comment]Most peptides exhibit suboptimal MIC values despite generally high AMP likelihoods. Many are highly charged but also highly hydrophilic, suggesting potentially imbalanced amphipathicity. X10 shows the best MIC.[Tags: (core=mic_band, state=medium, p=0.85) | (core=amp_likelihood, state=high, p=0.85) | (core=hydrophobicity, state=low, p=0.60) | (core=amphipathicity, state=imbalanced, p=0.60)][Score_EFF: +0.052][notes]none\n[Safe:][comment]Toxicity prediction shows a bimodal distribution, with roughly half the peptides classified as high risk, particularly X4, X5, X7, X9, X10. Some have elevated net charge (X1, X3) or aromaticity (X8, X9).[Tags: (core=toxinpred, state=high, p=0.85) | (core=over_cationic_level, state=high, p=0.60) | (core=aromatic_enrichment, state=high, p=0.60)][Score_Safe: -0.980][notes]none\n[DevStruct:][comment]While most peptides show high pLDDT scores, X4 and X9 exhibit low structural confidence. P-rich peptides (X1, X3, X6) are highly unstable. Several candidates have high cysteine complexity, while X8's high hydrophobicity suggests poor solubility/aggregation risk. All are optimal length.[Tags: (core=plddt, state=high, p=0.85) | (core=instability_index, state=high, p=0.85) | (core=cysteine_complexity, state=high, p=0.60) | (core=length_band, state=optimal, p=1.00)][Score_DS: +0.203][notes]none\n[Orig:][comment]FoldSeek similarity to templates is not available. The batch exhibits moderate diversity, with clusters of P/R-rich and Cys-rich peptides. Several P-rich peptides show high low-complexity content.[Tags: (core=batch_diversity, state=medium, p=0.85) | (core=low_complexity_content, state=high, p=0.85)][Score_Orig: -0.128][notes]none"
+      },
+      "area_chair_raw": "[EFF:][meta_comment]Reviewers agree on high AMP likelihood. However, MIC band shows divergence, with one reporting low MIC for select peptides (e.g., X6) and another generally medium. Other physicochemical properties like hydrophobicity and amphipathicity are less consistently discussed.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=hydrophobicity, states=(low)) | (core=amphipathicity, states=(imbalanced))][Dist: (-1,0) | (1,1)][Num: 2]\n[Safe:][meta_comment]Reviewers show divergence on toxicity, with one reporting generally low-to-medium risk, while the other identifies high risk for roughly half the peptides (e.g., X4, X5, X7). Gemini also points to elevated over-cationic levels and aromatic enrichment.[Safe_Tags: (core=toxinpred, states=(medium|high)) | (core=over_cationic_level, states=(high)) | (core=aromatic_enrichment, states=(high))][Dist: (0,1)][Num: 1]\n[DevStruct:][meta_comment]Reviewers agree on generally high pLDDT scores, though X4 (and X9 per Gemini) show lower confidence. Gemini highlights additional developability risks such as high instability index for P-rich peptides and high cysteine complexity, while noting optimal peptide length.[DS_Tags: (core=plddt, states=(high|high)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=length_band, states=(optimal))][Dist: (1,1)][Num: 1]\n[Orig:][meta_comment]Reviewers consistently report moderate batch diversity. Gemini further notes high low-complexity content in some P-rich peptides, which Qwen did not explicitly highlight. Both note the lack of FoldSeek similarity data.[Orig_Tags: (core=batch_diversity, states=(medium|medium)) | (core=low_complexity_content, states=(high))][Dist: (0,0)][Num: 1]",
+      "area_chair_formatted": "[EFF:][meta_comment]Reviewers agree on high AMP likelihood. However, MIC band shows divergence, with one reporting low MIC for select peptides (e.g., X6) and another generally medium. Other physicochemical properties like hydrophobicity and amphipathicity are less consistently discussed.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=hydrophobicity, states=(low)) | (core=amphipathicity, states=(imbalanced))]\n[MetaScore_EFF: +0.324]\n\n[Safe:][meta_comment]Reviewers show divergence on toxicity, with one reporting generally low-to-medium risk, while the other identifies high risk for roughly half the peptides (e.g., X4, X5, X7). Gemini also points to elevated over-cationic levels and aromatic enrichment.[Safe_Tags: (core=toxinpred, states=(medium|high)) | (core=over_cationic_level, states=(high)) | (core=aromatic_enrichment, states=(high))]\n[MetaScore_Safe: -0.235]\n\n[DevStruct:][meta_comment]Reviewers agree on generally high pLDDT scores, though X4 (and X9 per Gemini) show lower confidence. Gemini highlights additional developability risks such as high instability index for P-rich peptides and high cysteine complexity, while noting optimal peptide length.[DS_Tags: (core=plddt, states=(high|high)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=length_band, states=(optimal))]\n[MetaScore_DevStruct: +0.272]\n\n[Orig:][meta_comment]Reviewers consistently report moderate batch diversity. Gemini further notes high low-complexity content in some P-rich peptides, which Qwen did not explicitly highlight. Both note the lack of FoldSeek similarity data.[Orig_Tags: (core=batch_diversity, states=(medium|medium)) | (core=low_complexity_content, states=(high))]\n[MetaScore_Orig: -0.034]\n[MetaScore: +0.082]\n",
+      "meta_comments": "[EFF:][meta_comment]Reviewers agree on high AMP likelihood. However, MIC band shows divergence, with one reporting low MIC for select peptides (e.g., X6) and another generally medium. Other physicochemical properties like hydrophobicity and amphipathicity are less consistently discussed.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=hydrophobicity, states=(low)) | (core=amphipathicity, states=(imbalanced))][MetaScore_EFF: +0.324][Safe:][meta_comment]Reviewers show divergence on toxicity, with one reporting generally low-to-medium risk, while the other identifies high risk for roughly half the peptides (e.g., X4, X5, X7). Gemini also points to elevated over-cationic levels and aromatic enrichment.[Safe_Tags: (core=toxinpred, states=(medium|high)) | (core=over_cationic_level, states=(high)) | (core=aromatic_enrichment, states=(high))][MetaScore_Safe: -0.235][DevStruct:][meta_comment]Reviewers agree on generally high pLDDT scores, though X4 (and X9 per Gemini) show lower confidence. Gemini highlights additional developability risks such as high instability index for P-rich peptides and high cysteine complexity, while noting optimal peptide length.[DS_Tags: (core=plddt, states=(high|high)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=length_band, states=(optimal))][MetaScore_DevStruct: +0.272][Orig:][meta_comment]Reviewers consistently report moderate batch diversity. Gemini further notes high low-complexity content in some P-rich peptides, which Qwen did not explicitly highlight. Both note the lack of FoldSeek similarity data.[Orig_Tags: (core=batch_diversity, states=(medium|medium)) | (core=low_complexity_content, states=(high))][MetaScore_Orig: -0.034]"
+    },
+    {
+      "repeat": 2,
+      "Sc": -0.034,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.56,
+        "Safe": -0.5,
+        "DevStruct": -0.31099999999999994,
+        "Orig": 0.11349999999999999
+      },
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X10 shows excellent activity (MIC=1.32), while X4 and X8 are weak; batch average is moderate[Tags: (core=mic_band, state=low, p=0.60) | (core=amp_likelihood, state=medium, p=0.85)][Score_EFF: +0.385][notes] none\n[Safe:][comment]X4 and X8 exhibit high predicted toxicity; overall safety is mixed due to severe outliers[Tags: (core=toxinpred, state=high, p=0.85) | (core=toxinpred, state=low, p=1.00)][Score_Safe: -0.080][notes] none\n[DevStruct:][comment]X4 and X9 have unstable structures; most others are stable but length varies significantly[Tags: (core=plddt, state=medium, p=0.85) | (core=length_band, state=optimal, p=1.00)][Score_DS: +0.335][notes] none\n[Orig:][comment]No foldseek data available; high sequence diversity and low complexity observed in most candidates[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=1.00)][Score_Orig: +0.355][notes] none",
+        "Gemini": "[EFF:][comment]The batch shows variable efficacy. X10 has strong predicted MIC, while X8 is poor despite a high AMP score. Many peptides display high positive charge, but hydrophobicity varies, with some being highly hydrophilic. [Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85) | (core=net_charge, state=optimal, p=0.85) | (core=hydrophobicity, state=low, p=0.60)][Score_EFF: +0.735][notes]none\n[Safe:][comment]The batch presents a significant safety concern with multiple candidates (e.g., X4, X5, X7, X9, X10) showing high predicted toxicity. X1 also exhibits concerning R/K run lengths, and several are aromatically enriched. [Tags: (core=toxinpred, state=high, p=0.85) | (core=rk_run_length, state=high, p=0.60) | (core=aromatic_enrichment, state=high, p=0.60)][Score_Safe: -0.920][notes]none\n[DevStruct:][comment]Structural reliability is mixed. X4 has very low pLDDT. Instability is a major concern for X1, X3, X6. Additionally, X4, X7, X10 show high cysteine complexity, and X8's hydrophobicity poses aggregation risks. [Tags: (core=plddt, state=low, p=0.85) | (core=instability_index, state=high, p=0.85) | (core=cysteine_complexity, state=high, p=0.85) | (core=aggregation_proxy, state=high, p=0.60)][Score_DS: -0.957][notes]none\n[Orig:][comment]Originality is a mixed bag. X1, X3, X6 exhibit high low-complexity content with repetitive PR/RP motifs. X4, X7, X10 are Cys-rich, suggesting potential reuse of known structural motifs. Batch diversity appears moderate. [Tags: (core=batch_diversity, state=medium, p=0.85) | (core=low_complexity_content, state=high, p=0.85) | (core=template_motif_reuse, state=partial, p=0.85)][Score_Orig: -0.128][notes]foldseek_similarity data was not available for any candidate"
+      },
+      "area_chair_raw": "[EFF:][meta_comment]Consensus indicates low MIC band for some peptides (X10), with a split on AMP likelihood (medium vs high). Other efficacy signals, like net charge (optimal) and hydrophobicity (low), are noted by one reviewer for specific peptides (X8).[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(medium|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))][Dist: (-1,-1) | (0,1)][Num: 2]\n[Safe:][meta_comment]Reviewers agree on high predicted toxicity for specific peptides (e.g., X4, X8, X10), highlighting a significant safety concern. Other issues like high R/K run length and aromatic enrichment are noted by one reviewer.[Safe_Tags: (core=toxinpred, states=(high|high)) | (core=rk_run_length, states=(high)) | (core=aromatic_enrichment, states=(high))][Dist: (1,1)][Num: 1]\n[DevStruct:][meta_comment]There is divergence on pLDDT (medium vs low), indicating varied structural confidence for peptides like X4. Other developability issues such as high instability (X1, X3, X6), cysteine complexity (X4, X7, X10), and aggregation risk (X8) are reported by one reviewer.[DS_Tags: (core=plddt, states=(medium|low)) | (core=length_band, states=(optimal)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=aggregation_proxy, states=(high))][Dist: (-1,0)][Num: 1]\n[Orig:][meta_comment]Reviewers diverge on batch diversity (high vs medium) and low complexity content (low vs high), suggesting conflicting views on sequence novelty and variation. Template motif reuse (partial) is noted by one reviewer.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(low|high)) | (core=template_motif_reuse, states=(partial))][Dist: (0,1) | (-1,1)][Num: 2]",
+      "area_chair_formatted": "[EFF:][meta_comment]Consensus indicates low MIC band for some peptides (X10), with a split on AMP likelihood (medium vs high). Other efficacy signals, like net charge (optimal) and hydrophobicity (low), are noted by one reviewer for specific peptides (X8).[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(medium|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))]\n[MetaScore_EFF: +0.560]\n\n[Safe:][meta_comment]Reviewers agree on high predicted toxicity for specific peptides (e.g., X4, X8, X10), highlighting a significant safety concern. Other issues like high R/K run length and aromatic enrichment are noted by one reviewer.[Safe_Tags: (core=toxinpred, states=(high|high)) | (core=rk_run_length, states=(high)) | (core=aromatic_enrichment, states=(high))]\n[MetaScore_Safe: -0.500]\n\n[DevStruct:][meta_comment]There is divergence on pLDDT (medium vs low), indicating varied structural confidence for peptides like X4. Other developability issues such as high instability (X1, X3, X6), cysteine complexity (X4, X7, X10), and aggregation risk (X8) are reported by one reviewer.[DS_Tags: (core=plddt, states=(medium|low)) | (core=length_band, states=(optimal)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=aggregation_proxy, states=(high))]\n[MetaScore_DevStruct: -0.311]\n\n[Orig:][meta_comment]Reviewers diverge on batch diversity (high vs medium) and low complexity content (low vs high), suggesting conflicting views on sequence novelty and variation. Template motif reuse (partial) is noted by one reviewer.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(low|high)) | (core=template_motif_reuse, states=(partial))]\n[MetaScore_Orig: +0.113]\n[MetaScore: -0.034]\n",
+      "meta_comments": "[EFF:][meta_comment]Consensus indicates low MIC band for some peptides (X10), with a split on AMP likelihood (medium vs high). Other efficacy signals, like net charge (optimal) and hydrophobicity (low), are noted by one reviewer for specific peptides (X8).[EFF_Tags: (core=mic_band, states=(low|low)) | (core=amp_likelihood, states=(medium|high)) | (core=net_charge, states=(optimal)) | (core=hydrophobicity, states=(low))][MetaScore_EFF: +0.560][Safe:][meta_comment]Reviewers agree on high predicted toxicity for specific peptides (e.g., X4, X8, X10), highlighting a significant safety concern. Other issues like high R/K run length and aromatic enrichment are noted by one reviewer.[Safe_Tags: (core=toxinpred, states=(high|high)) | (core=rk_run_length, states=(high)) | (core=aromatic_enrichment, states=(high))][MetaScore_Safe: -0.500][DevStruct:][meta_comment]There is divergence on pLDDT (medium vs low), indicating varied structural confidence for peptides like X4. Other developability issues such as high instability (X1, X3, X6), cysteine complexity (X4, X7, X10), and aggregation risk (X8) are reported by one reviewer.[DS_Tags: (core=plddt, states=(medium|low)) | (core=length_band, states=(optimal)) | (core=instability_index, states=(high)) | (core=cysteine_complexity, states=(high)) | (core=aggregation_proxy, states=(high))][MetaScore_DevStruct: -0.311][Orig:][meta_comment]Reviewers diverge on batch diversity (high vs medium) and low complexity content (low vs high), suggesting conflicting views on sequence novelty and variation. Template motif reuse (partial) is noted by one reviewer.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(low|high)) | (core=template_motif_reuse, states=(partial))][MetaScore_Orig: +0.113]"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "batch": 2,
+  "size": 10,
+  "Sc": 0.0,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.0,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    56,
+    89,
+    27,
+    43,
+    70,
+    16,
+    41,
+    97,
+    10,
+    73
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.0
+  ],
+  "seconds": 220.5,
+  "Sc_sd": 0.0,
+  "sequences": [
+    "GFGCNGPWNQEDAQCHAICKSIKGYKGGICAKGGFVCKCY",
+    "GFGCPGPWEMDDRCHNHCKSIKGYKGGYCAKGGFVCKCY",
+    "GFGCPFNQGQCHEHCISIRRRGGYCGGFLKTGCYCKRR",
+    "GGGCNGPWNEDDLRCQSHCRRIKRYRGGFCAKGGFVCRCYR",
+    "CLCYRRGGCCNRFCSVCRRR",
+    "ACVRGCYCFRGFPRCCRKR",
+    "GFGCPFNQDKQCHSHCQSIRRYRGGFCASGFFCECYR",
+    "GFGCNPIWQEDALRNHCASIRGYRGGYCAKGGFVCKCYR",
+    "CVRVNRCRGFCRNLRTACVRYR",
+    "GFGCNGPWSEDDRNRQCKSIKGYKGGYCAKGGFVCKCY"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "Based on the data provided, here is a structured summary of the protein sequences, their physicochemical properties, and comparative analysis.\n\n### \ud83d\udcca Protein Sequence Data Summary\n\n| ID / Sequence | Molecular Weight (Da) | Instability Index | Isoelectric Point (pI) | Charge @ pH 7.4 | Aromaticity | Key Characteristics |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Seq 1**<br>`GGGCNGPWNEDDLRCQSHCRRIKRYRGGFCAKGGFVCRCYR` | 4683.31 | 44.33 | 9.38 | +5.44 | 0.122 | Longest sequence; Moderate instability; High Cys/Arg content. |\n| **Seq 2**<br>`CLCYRRGGCCNRFCSVCRRR` | 2411.91 | 98.52 | 9.57 | +5.41 | 0.100 | **Highest Instability**; Very high Cysteine (30%) and Arginine content. |\n| **Seq 3**<br>`ACVRGCYCFRGFPRCCRKR` | 2281.78 | 43.02 | 9.76 | +5.48 | 0.158 | Moderate instability; Highest pI among short peptides; High Cys/Arg. |\n| **Seq 4**<br>`GFGCPFNQDKQCHSHCQSIRRYRGGFCASGFFCECYR` | 4296.81 | 61.23 | 8.68 | +2.48 | 0.189 | Longest; **Lowest Charge** at pH 7.4; High aromaticity (Phe/Tyr). |\n| **Seq 5**<br>`GFGCNPIWQEDALRNHCASIRGYRGGYCAKGGFVCKCYR` | 4357.96 | 13.76 | 9.02 | +3.46 | 0.154 | **Most Stable** (Low Instability); Balanced composition. |\n| **Seq 6**<br>`CVRVNRCRGFCRNLRTACVRYR` | 2702.22 | 22.05 | 11.26 | +6.46 | 0.091 | **Most Basic** (Highest pI); Highest charge at pH 7.4; No Glutamate/Aspartate. |\n| **Seq 7**<br>`GFGCNGPWSEDDRNRQCKSIKGYKGGYCAKGGFVCKCY` | 4183.71 | 12.60 | 8.95 | +3.42 | 0.158 | **Most Stable**; Very high Glycine content; Moderate charge. |\n\n---\n\n### \ud83d\udd2c Detailed Analysis\n\n#### 1. Stability Assessment (Instability Index)\nThe Instability Index predicts whether a peptide is likely to be stable at room temperature (<40 = stable, >40 = unstable).\n*   **Highly Stable:**\n    *   **Seq 7** (II: 12.60) and **Seq 5** (II: 13.76) are exceptionally stable. This correlates with high Glycine (G) content, which reduces steric hindrance and often increases flexibility/stability in small peptides.\n    *   **Seq 6** (II: 22.05) is also quite stable despite its very high basic charge.\n*   **Unstable:**\n    *   **Seq 2** (II: 98.52) shows extreme instability. This is likely due to the combination of a very low molecular weight and a high proportion of charged residues (Arginine) and Cysteines, which can lead to rapid degradation or aggregation in vitro.\n\n#### 2. Charge Properties at Physiological pH (7.4)\n*   **Most Basic:** **Seq 6** carries a significant positive charge (+6.46), driven by a lack of acidic residues (Aspartic acid, Glutamic acid are 0%) and high Arginine/Lysine content. This suggests strong interaction with negatively charged cell membranes or nucleic acids.\n*   **Least Basic:** **Seq 4** has the lowest positive charge (+2.48) among the set, likely due",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured summary of the protein sequences, their physicochemical properties, and comparative analysis.\n\n### \ud83d\udcca Protein Sequence Data Summary\n\n| ID / Sequence | Molecular Weight (Da) | Instability Index | Isoelectric Point (pI) | Charge @ pH 7.4 | Aromaticity | Key Characteristics |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Seq 1**<br>`GGGCNGPWNEDDLRCQSHCRRIKRYRGGFCAKGGFVCRCYR` | 4683.31 | 44.33 | 9.38 | +5.44 | 0.122 | Longest sequence; Moderate instability; High Cys/Arg content. |\n| **Seq 2**<br>`CLCYRRGGCCNRFCSVCRRR` | 2411.91 | 98.52 | 9.57 | +5.41 | 0.100 | **Highest Instability**; Very high Cysteine (30%) and Arginine content. |\n| **Seq 3**<br>`ACVRGCYCFRGFPRCCRKR` | 2281.78 | 43.02 | 9.76 | +5.48 | 0.158 | Moderate instability; Highest pI among short peptides; High Cys/Arg. |\n| **Seq 4**<br>`GFGCPFNQDKQCHSHCQSIRRYRGGFCASGFFCECYR` | 4296.81 | 61.23 | 8.68 | +2.48 | 0.189 | Longest; **Lowest Charge** at pH 7.4; High aromaticity (Phe/Tyr). |\n| **Seq 5**<br>`GFGCNPIWQEDALRNHCASIRGYRGGYCAKGGFVCKCYR` | 4357.96 | 13.76 | 9.02 | +3.46 | 0.154 | **Most Stable** (Low Instability); Balanced composition. |\n| **Seq 6**<br>`CVRVNRCRGFCRNLRTACVRYR` | 2702.22 | 22.05 | 11.26 | +6.46 | 0.091 | **Most Basic** (Highest pI); Highest charge at pH 7.4; No Glutamate/Aspartate. |\n| **Seq 7**<br>`GFGCNGPWSEDDRNRQCKSIKGYKGGYCAKGGFVCKCY` | 4183.71 | 12.60 | 8.95 | +3.42 | 0.158 | **Most Stable**; Very high Glycine content; Moderate charge. |\n\n---\n\n### \ud83d\udd2c Detailed Analysis\n\n#### 1. Stability Assessment (Instability Index)\nThe Instability Index predicts whether a peptide is likely to be stable at room temperature (<40 = stable, >40 = unstable).\n*   **Highly Stable:**\n    *   **Seq 7** (II: 12.60) and **Seq 5** (II: 13.76) are exceptionally stable. This correlates with high Glycine (G) content, which reduces steric hindrance and often increases flexibility/stability in small peptides.\n    *   **Seq 6** (II: 22.05) is also quite stable despite its very high basic charge.\n*   **Unstable:**\n    *   **Seq 2** (II: 98.52) shows extreme instability. This is likely due to the combination of a very low molecular weight and a high proportion of charged residues (Arginine) and Cysteines, which can lead to rapid degradation or aggregation in vitro.\n\n#### 2. Charge Properties at Physiological pH (7.4)\n*   **Most Basic:** **Seq 6** carries a significant positive charge (+6.46), driven by a lack of acidic residues (Aspartic acid, Glutamic acid are 0%) and high Arginine/Lysine content. This suggests strong interaction with negatively charged cell membranes or nucleic acids.\n*   **Least Basic:** **Seq 4** has the lowest positive charge (+2.48) among the set, likely due",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured summary and analysis of the protein sequences and their physicochemical properties:\n\n### **Data Overview**\nThe dataset contains **8 distinct protein entries**. Each entry includes the amino acid sequence, molecular weight, instability index, flexibility values, isoelectric point (pI), GRAVY (Grand Average of Hydropathy), charge at pH 7.4, secondary structure fractions ($\\alpha$-helix, $\\beta$-sheet, turn/coil), and amino acid composition percentages.\n\n---\n\n### **Detailed Entry Analysis**\n\n#### **1. Sequence: `GGGCNGPWNEDDLRCQSHCRRIKRYRGGFCAKGGFVCRCYR`**\n*   **Molecular Weight:** 4683.31 Da\n*   **Key Properties:**\n    *   **Instability Index:** 44.33 (Moderately stable; <40 is stable, >40 is unstable).\n    *   **Isoelectric Point (pI):** 9.38 (Basic protein).\n    *   **Charge at pH 7.4:** +5.44 (Highly positive).\n    *   **GRAVY:** -0.92 (Hydrophilic).\n*   **Composition Highlights:** High Cysteine (14.6%) and Arginine (17.1%). No Methionine, Isoleucine, or Valine.\n\n#### **2. Sequence: `CLCYRRGGCCNRFCSVCRRR`**\n*   **Molecular Weight:** 2411.91 Da\n*   **Key Properties:**\n    *   **Instability Index:** 98.52 (Highly unstable).\n    *   **Isoelectric Point (pI):** 9.57 (Very Basic).\n    *   **Charge at pH 7.4:** +5.41.\n    *   **GRAVY:** -0.38 (Moderately hydrophilic).\n*   **Composition Highlights:** Extremely high Cysteine content (**30%**) and Arginine (**30%**). No Aspartic Acid, Glutamic Acid, Isoleucine, Methionine, or Threonine.\n\n#### **3. Sequence: `ACVRGCYCFRGFPRCCRKR`**\n*   **Molecular Weight:** 2281.78 Da\n*   **Key Properties:**\n    *   **Instability Index:** 43.02 (Moderately unstable).\n    *   **Isoelectric Point (pI):** 9.76 (Very Basic).\n    *   **Charge at pH 7.4:** +5.48.\n    *   **GRAVY:** -0.32.\n*   **Composition Highlights:** High Cysteine (**26.3%**) and Arginine (**26.3%**). No Glutamic Acid, Histidine, or Threonine.\n\n#### **4. Sequence: `GFGCPFNQDKQCHSHCQSIRRYRGGFCASGFFCECYR`**\n*   **Molecular Weight:** 4296.81 Da\n*   **Key Properties:**\n    *   **Instability Index:** 61.23 (Unstable).\n    *   **Isoelectric Point (pI):** 8.68 (Neutral to Basic).\n    *   **Charge at pH 7.4:** +2.48 (Lower positive charge compared to others).\n    *   **GRAVY:** -0.61.\n*   **Composition Highlights:** Balanced distribution. Contains Phenylalanine (13.5%) and Glutamine (8.1%). No Leucine or Valine.\n\n#### **5. Sequence: `GFGCNPIWQEDALRNHCASIRGYRGGYCAKGGFVCKCYR`**\n*   **Molecular Weight:** 4357.96 Da\n*   **Key Properties:**\n    *   **Instability Index:** 13.76 (**Very Stable**; lowest in the set).\n    *   **Isoelectric Point (pI):** 9.02 (Basic).\n    *   **Charge at pH 7.4:** +3.46.\n    *   **GRAVY:** -0.41.\n*   **Composition Highlights:** High Glycine (**17.9%**) and Cysteine (**12.8%**). Contains Tryptophan (2.5%).\n\n#### **6. Sequence: `CVRVNRCRGFCRNLRTACVRY",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

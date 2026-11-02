@@ -1,0 +1,144 @@
+{
+  "batch": 5,
+  "size": 10,
+  "Sc": 0.3665,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.427,
+    "Safe": 0.645,
+    "DevStruct": 0.22249999999999998,
+    "Orig": 0.17
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    25,
+    4,
+    18,
+    39,
+    9,
+    79,
+    7,
+    65,
+    37,
+    90
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.319,
+    0.414
+  ],
+  "seconds": 184.2,
+  "Sc_sd": 0.067175144212722,
+  "sequences": [
+    "VDPGNKPRPRPRPRPLHPRLPKPIR",
+    "KCRRCRCNGIRCGMSLVC",
+    "RLLRLRRPRPPIRPPRF",
+    "FKRLRRIFQSLNRVLRLF",
+    "RCVRCTRGLCQRRNRGVCKCYSK",
+    "GLVSRIWTLVPRARFLPVFVRGRKLH",
+    "FLPAIAGLAKKFLPKIFCKVSKKC",
+    "KKKKFWQW",
+    "GWIKRLIKAFWG",
+    "RKIKLLLLKI"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]X7 and X10 show strong AMP likelihood with low MIC, while X4 exhibits high MIC and low probability[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.85) | (core=mic_band, state=high, p=0.60)][Score_EFF: +0.259][notes] none\n[Safe:][comment]Toxicity is generally low; X5 shows elevated risk and moderate hydrophobicity[Tags: (core=toxinpred, state=low, p=0.85) | (core=hydrophobicity_safety, state=balanced, p=0.60)][Score_Safe: +0.630][notes] none\n[DevStruct:][comment]pLDDT varies across the batch; X2 and X5 show lower confidence but X6/X10 remain high[Tags: (core=plddt, state=high, p=0.60) | (core=plddt, state=medium, p=0.60)][Score_DS: +0.300][notes] none\n[Orig:][comment]FoldSeek similarity unavailable; batch shows moderate diversity with no low-complexity concerns[Tags: (core=batch_diversity, state=medium, p=0.85)][Score_Orig: +0.085][notes] none",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.319]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.319,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.259,
+        "Safe": 0.63,
+        "DevStruct": 0.3,
+        "Orig": 0.085
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X7 and X10 show strong AMP likelihood with low MIC, while X4 exhibits high MIC and low probability[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.85) | (core=mic_band, state=high, p=0.60)][Score_EFF: +0.259][notes] none\n[Safe:][comment]Toxicity is generally low; X5 shows elevated risk and moderate hydrophobicity[Tags: (core=toxinpred, state=low, p=0.85) | (core=hydrophobicity_safety, state=balanced, p=0.60)][Score_Safe: +0.630][notes] none\n[DevStruct:][comment]pLDDT varies across the batch; X2 and X5 show lower confidence but X6/X10 remain high[Tags: (core=plddt, state=high, p=0.60) | (core=plddt, state=medium, p=0.60)][Score_DS: +0.300][notes] none\n[Orig:][comment]FoldSeek similarity unavailable; batch shows moderate diversity with no low-complexity concerns[Tags: (core=batch_diversity, state=medium, p=0.85)][Score_Orig: +0.085][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.319]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.414,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.595,
+        "Safe": 0.66,
+        "DevStruct": 0.145,
+        "Orig": 0.255
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]High AMP likelihood and low MIC observed in X7, X10, while X4 shows high MIC risk; net charge is generally optimal for membrane interaction[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]Toxicity is low for most sequences, but X5 and X8 show elevated scores; aromaticity varies with minimal enrichment risk[Tags: (core=toxinpred, state=low, p=0.85) | (core=aromatic_enrichment, state=low, p=1.00)][Score_Safe: +0.660][notes] none\n[DevStruct:][comment]Most sequences have good structural confidence (pLDDT), but X2 and X4 show lower stability; however, overall solubility proxies are moderate to good[Tags: (core=plddt, state=medium, p=0.60) | (core=solubility_proxy, state=moderate, p=0.85)][Score_DS: +0.145][notes] none\n[Orig:][comment]FoldSeek similarity unavailable for all; however, low-complexity content is generally low to medium and within-batch diversity is high[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=medium, p=1.00)][Score_Orig: +0.255][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.414]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

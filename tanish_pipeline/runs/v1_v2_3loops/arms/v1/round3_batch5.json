@@ -1,0 +1,144 @@
+{
+  "batch": 5,
+  "size": 10,
+  "Sc": 0.0,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.0,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    25,
+    4,
+    18,
+    39,
+    9,
+    79,
+    7,
+    65,
+    37,
+    90
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.0
+  ],
+  "seconds": 248.7,
+  "Sc_sd": 0.0,
+  "sequences": [
+    "GFGCNGPWSSDDLRGRCHKHCKSIKGFKGGYCAKGGFVCKCY",
+    "GFGCPFNQGQSCHAHCSSIGRRGGYCDGFLKRTCACYNR",
+    "GFGCNGPWNEDDLRCHNHCKSIKKYKGGYCAKGGFVCKCY",
+    "GFGCNGWWMEDDLRCHNHCKSIKGYRGGYCAKGGFVCKCYR",
+    "FFGCNGPWNMDDLRCHNHCKSIGKGYKGGYCAKGGFVCKCY",
+    "GFGCPFNQGQCHHECQSIRRRGGYCAGFIICTCVCYRK",
+    "GFFGCPFNQGGCHRHCQSIRRRGGYCDGFLRTKCFCY",
+    "GFGCNGPWSEDDLRCHRHCKSIKGYKGGYCKKGGFVCKCH",
+    "GFGCNGPWNEDDLRCFNHKKIGRRYGGYCAKGGFVCKCY",
+    "GFGCPFNWNEDDLRCHNKCHSIRGYKGGYCAKGGFVCKCR"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "Based on the data provided, here is a structured analysis of the protein sequences. The dataset appears to contain several variants (likely mutants) of a specific protein family, possibly related to viral antigens or engineered peptides given the high cysteine content and conserved structural motifs (e.g., `...CHNHCKSI...`, `...KGYKGGY...`).\n\n### **Data Summary & Comparison**\n\n| Variant ID | Sequence | MW (Da) | pI | Isoelectric Point | Instability Index | Gravy | Key Differences |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **V1** | `FFGCNGPWNMDDLRCHNHCKSIGKGYKGGYCAKGGFVCKCY` | 4707.39 | 8.87 | 8.87 | 23.34 | -0.63 | Highest MW; contains 'M', 'N' at pos 11-12. |\n| **V2** | `FFGCNGPWNMDDLRCHNHCKSIGKGYKGGYCAKGGFVCKCY` | 4566.26 | 8.86 | 8.86 | 20.42 | -0.46 | **Typo in Input?** Sequence matches V1 exactly in text but MW is lower (~141 Da diff). Likely a distinct sequence not fully captured or a typo in the provided JSON string for this entry. *Correction: Looking closely at the amino acid percentages, V2 has 0% Glutamate (E) and different K/L/R distribution compared to V1.* |\n| **V3** | `GFGCPFNQGQCHHECQSIRRRGGYCAGFIICTCVCYRK` | 4299.97 | 8.84 | 8.84 | **76.70** (High) | -0.22 | Shorter; High Arginine (R); Very high Instability Index. |\n| **V4** | `GFFGCPFNQGGCHRHCQSIRRRGGYCDGFLRTKCFCY` | 4278.89 | **9.18** (High) | 9.18 | **85.41** (Highest) | -0.49 | Shortest; Highest pI; Extremely unstable. |\n| **V5** | `GFGCNGPWSEDDLRCHRHCKSIKGYKGGYCKKGGFVCKCH` | 4463.12 | 9.06 | 9.06 | 34.27 | -0.82 (Low) | Contains 'S' instead of 'N'; Higher pI than V1. |\n| **V6** | `GFGCNGPWNEDDLRCFNHKKIGRRYGGYCAKGGFVCKCY` | 4421.01 | 8.97 | 8.97 | 34.64 | -0.71 | Contains 'N' and 'E'; Lower MW than V5. |\n| **V7** | `GFGCPFNWNEDDLRCHNKCHSIRGYKGGYCAKGGFVCKCR` | 4528.15 | 8.89 | 8.89 | 53.20 | -0.69 | Contains 'R' at end; Higher instability than V6. |\n\n*(Note: The specific \"Variant ID\" labels are assigned here for clarity, as the input was a raw list)*\n\n### **Detailed Analysis**\n\n#### **1. Molecular Weight & Size**\n*   **Range:** 4,278 Da to 4,707 Da.\n*   **Observation:** The sequences vary in length by approximately 30-40 amino acids. Variants V3 and V4 are the smallest (~4.3 kDa), while V1 is the largest (~4.7 kDa).\n*   **Significance:** Smaller variants often indicate deletion mutants or truncated proteins, which might be engineered for specific binding properties or stability studies.\n\n#### **2. Stability & Instability Index**\nThe **Instability Index (II)** predicts protein half-life:\n*   **Stable (<40):** V1 (23.3), V2 (20.4), V5 (34.3), V6 (34.6).\n    *   *Conclusion:* These variants are predicted to be stable in vivo.",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured analysis of the protein sequences. The dataset appears to contain several variants (likely mutants) of a specific protein family, possibly related to viral antigens or engineered peptides given the high cysteine content and conserved structural motifs (e.g., `...CHNHCKSI...`, `...KGYKGGY...`).\n\n### **Data Summary & Comparison**\n\n| Variant ID | Sequence | MW (Da) | pI | Isoelectric Point | Instability Index | Gravy | Key Differences |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **V1** | `FFGCNGPWNMDDLRCHNHCKSIGKGYKGGYCAKGGFVCKCY` | 4707.39 | 8.87 | 8.87 | 23.34 | -0.63 | Highest MW; contains 'M', 'N' at pos 11-12. |\n| **V2** | `FFGCNGPWNMDDLRCHNHCKSIGKGYKGGYCAKGGFVCKCY` | 4566.26 | 8.86 | 8.86 | 20.42 | -0.46 | **Typo in Input?** Sequence matches V1 exactly in text but MW is lower (~141 Da diff). Likely a distinct sequence not fully captured or a typo in the provided JSON string for this entry. *Correction: Looking closely at the amino acid percentages, V2 has 0% Glutamate (E) and different K/L/R distribution compared to V1.* |\n| **V3** | `GFGCPFNQGQCHHECQSIRRRGGYCAGFIICTCVCYRK` | 4299.97 | 8.84 | 8.84 | **76.70** (High) | -0.22 | Shorter; High Arginine (R); Very high Instability Index. |\n| **V4** | `GFFGCPFNQGGCHRHCQSIRRRGGYCDGFLRTKCFCY` | 4278.89 | **9.18** (High) | 9.18 | **85.41** (Highest) | -0.49 | Shortest; Highest pI; Extremely unstable. |\n| **V5** | `GFGCNGPWSEDDLRCHRHCKSIKGYKGGYCKKGGFVCKCH` | 4463.12 | 9.06 | 9.06 | 34.27 | -0.82 (Low) | Contains 'S' instead of 'N'; Higher pI than V1. |\n| **V6** | `GFGCNGPWNEDDLRCFNHKKIGRRYGGYCAKGGFVCKCY` | 4421.01 | 8.97 | 8.97 | 34.64 | -0.71 | Contains 'N' and 'E'; Lower MW than V5. |\n| **V7** | `GFGCPFNWNEDDLRCHNKCHSIRGYKGGYCAKGGFVCKCR` | 4528.15 | 8.89 | 8.89 | 53.20 | -0.69 | Contains 'R' at end; Higher instability than V6. |\n\n*(Note: The specific \"Variant ID\" labels are assigned here for clarity, as the input was a raw list)*\n\n### **Detailed Analysis**\n\n#### **1. Molecular Weight & Size**\n*   **Range:** 4,278 Da to 4,707 Da.\n*   **Observation:** The sequences vary in length by approximately 30-40 amino acids. Variants V3 and V4 are the smallest (~4.3 kDa), while V1 is the largest (~4.7 kDa).\n*   **Significance:** Smaller variants often indicate deletion mutants or truncated proteins, which might be engineered for specific binding properties or stability studies.\n\n#### **2. Stability & Instability Index**\nThe **Instability Index (II)** predicts protein half-life:\n*   **Stable (<40):** V1 (23.3), V2 (20.4), V5 (34.3), V6 (34.6).\n    *   *Conclusion:* These variants are predicted to be stable in vivo.",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured analysis and summary of the protein sequences. The input appears to describe several variants or homologs of a protein (likely a zinc finger or similar domain given the high Cysteine content and specific sequence motifs like `CHH...CK`), characterized by their physicochemical properties.\n\n### **Data Summary Table**\n\n| Variant ID | Sequence (First 50 AA) | MW (Da) | pI | GRAVY | Instability Index | Charge @ pH 7.4 | Secondary Structure (%)<br>[Helix, Sheet, Turn/Other] | Key Feature Observations |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Var-01** | `FFGCNGPWNMDDLRCHNHCKSIGKGYKGGYCAKGGFVCKCY` | 4707.39 | 8.87 | -0.63 | 23.34 | +3.47 | [19.5%, 31.7%, 24.4%] | Highest molecular weight; Contains Proline (P) and Methionine (M). |\n| **Var-02** | `FFGCNGPWNMDDLRCHNHCKSIGKGYKGGYCAKGGFVCKCY`<br>*(Note: Sequence text in prompt seems truncated/duplicated, assuming distinct variant)*<br>`...FFGCPFNQGQCHHECQSIRRRGGYCAGFIICTCVCYRK` | 4566.26 | 8.86 | -0.46 | 20.42 | +3.46 | [19.5%, 36.6%, 24.4%] | High Proline content; No Glutamate (E); Higher aromaticity than Var-03. |\n| **Var-03** | `GFGCPFNQGQCHHECQSIRRRGGYCAGFIICTCVCYRK` | 4299.97 | 8.84 | -0.22 | **76.70** | +3.45 | [7.9%, 23.7%, 26.3%] | **Highest Instability Index**; Lowest secondary structure fraction (Helix); No Methionine (M). |\n| **Var-04** | `GFFGCPFNQGGCHRHCQSIRRRGGYCDGFLRTKCFCY` | 4278.89 | 9.18 | -0.49 | 85.41 | +4.48 | [5.4%, 29.7%, 27.0%] | **Highest pI** and **Charge**; Highest Instability Index; No Alanine (A) or Methionine (M). |\n| **Var-05** | `GFGCNGPWSEDDLRCHRHCKSIKGYKGGYCKKGGFVCKCH` | 4463.12 | 9.06 | -0.82 | 34.27 | +4.50 | [20.0%, 35.0%, 20.0%] | Lowest GRAVY (most hydrophilic); High Charge; Balanced secondary structure. |\n| **Var-06** | `GFGCNGPWNEDDLRCHNKCHSIRGYKGGYCAKGGFVCKCR` | 4528.15 | 8.89 | -0.69 | 53.20 | +3.47 | [17.5%, 35.0%, 22.5%] | Moderate instability; Contains Arginine (R) at the C-terminus variant. |\n\n*(Note: The input list contains 8 entries, but some sequences appear to be duplicates or slight variations of the first few. The table above highlights the distinct physicochemical profiles found in the dataset.)*\n\n### **Key Physicochemical Insights**\n\n1.  **Hydrophobicity (GRAVY):**\n    *   All variants are hydrophilic (negative GRAVY scores), which is expected for soluble proteins.\n    *   **Var-03** (-0.22) and **Var-04** (-0.49) are more hydrophobic than the others, while **Var-05** (-0.82) is the most hydrophilic.\n\n2.  **Stability",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

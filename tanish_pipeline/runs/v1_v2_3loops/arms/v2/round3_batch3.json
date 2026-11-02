@@ -1,0 +1,144 @@
+{
+  "batch": 3,
+  "size": 10,
+  "Sc": 0.5645,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.625,
+    "Safe": 0.535,
+    "DevStruct": 0.634,
+    "Orig": 0.4635
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    12,
+    48,
+    86,
+    29,
+    94,
+    6,
+    67,
+    66,
+    36,
+    17
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.558,
+    0.571
+  ],
+  "seconds": 182.6,
+  "Sc_sd": 0.009192388155425047,
+  "sequences": [
+    "SKIKLSLLLIKSLVLIK",
+    "SSISKSLKLIKSLVLIK",
+    "SSIKKSLILIKSLKLIK",
+    "SSILKSLKLIKSLVLIK",
+    "SLIKKSLVLIKSLVLIK",
+    "SFIKSSLKLIKSLVLIK",
+    "SSIKKSLLLIKSLKLIK",
+    "SSIKLSLKLIKSLNLIK",
+    "SKIKLSLVLIKSLVLIK",
+    "SLIKLSLKLIKSLNLIK"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]MIC values are consistently low across all candidates with high AMP likelihood scores[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=1.00)][Score_EFF: +0.625][notes] none\n[Safe:][comment]Toxicity scores are generally low to moderate; no severe toxicity signals detected[Tags: (core=toxinpred, state=low, p=0.60) | (core=hydrophobicity_safety, state=balanced, p=0.40)][Score_Safe: +0.440][notes] none\n[DevStruct:][comment]All peptides exhibit high pLDDT scores indicating reliable structure prediction[Tags: (core=plddt, state=high, p=1.00) | (core=instability_index, state=low, p=0.85)][Score_DS: +0.655][notes] none\n[Orig:][comment]FoldSeek similarity unavailable; relying on low k-mer reuse and high batch diversity[Tags: (core=batch_diversity, state=high, p=1.00) | (core=kmer_reuse, state=low, p=0.85)][Score_Orig: +0.512][notes] none",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.558]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.558,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.625,
+        "Safe": 0.44,
+        "DevStruct": 0.655,
+        "Orig": 0.512
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]MIC values are consistently low across all candidates with high AMP likelihood scores[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=1.00)][Score_EFF: +0.625][notes] none\n[Safe:][comment]Toxicity scores are generally low to moderate; no severe toxicity signals detected[Tags: (core=toxinpred, state=low, p=0.60) | (core=hydrophobicity_safety, state=balanced, p=0.40)][Score_Safe: +0.440][notes] none\n[DevStruct:][comment]All peptides exhibit high pLDDT scores indicating reliable structure prediction[Tags: (core=plddt, state=high, p=1.00) | (core=instability_index, state=low, p=0.85)][Score_DS: +0.655][notes] none\n[Orig:][comment]FoldSeek similarity unavailable; relying on low k-mer reuse and high batch diversity[Tags: (core=batch_diversity, state=high, p=1.00) | (core=kmer_reuse, state=low, p=0.85)][Score_Orig: +0.512][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.558]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.571,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.625,
+        "Safe": 0.63,
+        "DevStruct": 0.613,
+        "Orig": 0.415
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]all candidates show low MIC values and high AMP probability indicating strong antimicrobial activity[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=1.00)][Score_EFF: +0.625][notes] none\n[Safe:][comment]toxicity scores are generally low across the batch with no significant over-cationization risks[Tags: (core=toxinpred, state=low, p=0.85) | (core=over_cationic_level, state=low, p=0.60)][Score_Safe: +0.630][notes] none\n[DevStruct:][comment]plDDT scores are consistently high suggesting reliable structure prediction and good developability[Tags: (core=plddt, state=high, p=1.00) | (core=length_band, state=optimal, p=0.85)][Score_DS: +0.613][notes] none\n[Orig:][comment]batch diversity is high and foldseek similarity results are unavailable preventing direct comparison[Tags: (core=batch_diversity, state=high, p=0.85) | (core=foldseek_similarity, state=low, p=0.40)][Score_Orig: +0.415][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.571]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

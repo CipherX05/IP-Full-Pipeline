@@ -1,0 +1,144 @@
+{
+  "batch": 2,
+  "size": 10,
+  "Sc": 0.133,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.5325,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    56,
+    89,
+    27,
+    43,
+    70,
+    16,
+    41,
+    97,
+    10,
+    73
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.117,
+    0.149
+  ],
+  "seconds": 160.7,
+  "Sc_sd": 0.02262741699796951,
+  "sequences": [
+    "GLFGCLAGGIHALCRTRRRRYGGYCASGGFCRCRRICP",
+    "GFFCPFNQGQCAHIRCRRRGGYCDGFLSTVCGN",
+    "RRIPPIRRRPRPPPRL",
+    "RRIRPPPRLPRPRPRPFPRPIRPWPY",
+    "VRIRRPRPPPRPPRPIHRG",
+    "GFGCPFNQGECHRHCQSIGRRGGYCDGFLKTKCVCVR",
+    "GHRPVYIPRPGPRPPPPHPRPLFK",
+    "GFGCPFNQGQCHSVCQSIRRIGGYCGGSIKQTCYCNNRS",
+    "GFGCNGPWNPGQQNQCAAHCARIRRGGYCDGFLKTRCYCY",
+    "GFGCPFNQGQCHAHCQSIRGRHGGCDGFLKKCTCDK"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]High AMP likelihood and low MIC observed in several candidates (X1, X3, X9), supported by moderate amphipathicity signals[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.60)][Score_EFF: +0.470][notes] none\n[Safe:][comment]X10 shows high predicted toxicity and X3 has moderate toxicity, while others remain low; overall batch safety is mixed[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=high, p=0.",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.117]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.117,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.47,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]High AMP likelihood and low MIC observed in several candidates (X1, X3, X9), supported by moderate amphipathicity signals[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.60)][Score_EFF: +0.470][notes] none\n[Safe:][comment]X10 shows high predicted toxicity and X3 has moderate toxicity, while others remain low; overall batch safety is mixed[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=high, p=0.",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.117]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.149,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.595,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X1,X3,X5 show strong AMP likelihood with low MIC values, indicating potent antimicrobial activity[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]X1,X4,X5 exhibit low toxicity scores; however, X9 and X10 show elevated toxicity risks requiring caution[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=medium, p=0.60)][Score_Safe:",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.149]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

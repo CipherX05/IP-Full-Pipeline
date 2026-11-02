@@ -1,0 +1,144 @@
+{
+  "batch": 1,
+  "size": 10,
+  "Sc": 0.0745,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.2975,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    19,
+    31,
+    74,
+    34,
+    91,
+    5,
+    77,
+    78,
+    13,
+    32
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.149
+  ],
+  "seconds": 156.1,
+  "Sc_sd": 0.10535891039679558,
+  "sequences": [
+    "GFGCNGPWSQGHNHCAATIGRRGGYCGGFLRCTCVCKSG",
+    "KCCRCRQWFCRGYRGFCVCR",
+    "RGWRRCVRKGIGYCRNRPVTVCIPGVSWGGQMLNCYEKR",
+    "GFGCFGPWLSDDDRCHNLCKRIKGYKGGYCGKGGFVCKCY",
+    "SVPVNTNYFRRPRPIRPP",
+    "GFGCPFNQGQCHSHRQCRSIRRRGGYCRGFLFTVCVCYR",
+    "GFGCNGPWIQSHDDLRCHCRSIRRIKGYKGFYCAKGGFV",
+    "GFGCPFNNQGQCHQQCQSIRRRGGYCDGFLKTSCVCYRN",
+    "VLIPRIPPPKVRPIRP",
+    "RRRRPIRRPPYLPRPRPRPPPRPR"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:]X1\u2013X3 and X6 show low MIC (<5 \u03bcg/mL) with high AMP scores; X4 and X9 also exhibit strong activity despite moderate scores[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.7",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:]X1\u2013X3 and X6 show low MIC (<5 \u03bcg/mL) with high AMP scores; X4 and X9 also exhibit strong activity despite moderate scores[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.7",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.149,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.595,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X1/X3/X6 show low MIC and high amp_score; others moderate to poor efficacy with varying mic_value[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.149]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

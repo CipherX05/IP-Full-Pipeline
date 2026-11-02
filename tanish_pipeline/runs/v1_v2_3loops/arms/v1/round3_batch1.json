@@ -1,0 +1,144 @@
+{
+  "batch": 1,
+  "size": 10,
+  "Sc": 0.0,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 0,
+    "Safe": 0,
+    "DevStruct": 0,
+    "Orig": 0
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.0,
+    "Safe": 0.0,
+    "DevStruct": 0.0,
+    "Orig": 0.0
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    19,
+    31,
+    74,
+    34,
+    91,
+    5,
+    77,
+    78,
+    13,
+    32
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.0,
+    0.0
+  ],
+  "seconds": 222.0,
+  "Sc_sd": 0.0,
+  "sequences": [
+    "GFGCPFNQGQCHKHCQSIRRRGGFCDGFLRTRCVCYR",
+    "GFGCPFNQGQCHSHCQSIRRRGGYCDGFLSTICGCYR",
+    "GFGCPFNQNMCAAHCIAGRTIRGYCDGFLKKTCCVYCR",
+    "GFGCNGPWIQDDLRCHNHCKSIKGYKGGYCAKGGFVCKCY",
+    "GCGPWNQGDCHNHCKSIKGYKGGYCASGGFRCTVCLCKR",
+    "GFGCPFNEDQCHRQGHCLRIRRYCGGGGKGNVACVCYR",
+    "VCVCRCLKGSGFCRRNLCCLFRQ",
+    "GFGCPLWQGVCNSHCRSIRRRGGYCDGLLKTRCVCYR",
+    "GFGCPFNQGQCHQHCRSISRSRGGYCDGFLKTRCVCY",
+    "GFGCPFNQGQCHKHCQSIRRRGGVCDSFKATRVCTCYR"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "Based on the data provided, here is a structured summary of the protein variants. The data appears to describe several engineered or mutant versions of a protein (likely a cysteine-rich enzyme like a phospholipase A2 variant) with varying sequences and physicochemical properties.\n\n### **Protein Variant Summary**\n\n| ID | Sequence | MW (Da) | Isoelectric Point (pI) | Charge @ pH 7.4 | Instability Index | Key Features |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Variant 1** | `GFGCNGPWIQDDLRCHNHCKSIKGYKGGYCAKGGFVCKCY` | 4415.07 | 8.86 | +3.46 | 22.41 (Stable) | High aromaticity (0.15); Lowest instability index. |\n| **Variant 2** | `GCGPWNQGDCHNHCKSIKGYKGGYCASGGFRCTVCLCKR` | 4195.81 | 9.00 | +4.44 | 41.77 (Moderate) | High Cysteine content (~18%); Negative GRAVY (-0.54). |\n| **Variant 3** | `GFGCPFNEDQCHRQGHCLRIRRYCGGGGKGNVACVCYR` | 4218.79 | 8.94 | +3.48 | 68.00 (Unstable) | Highest Arginine content; Very high instability index (~68). |\n| **Variant 4** | `VCVCRCLKGSGFCRRNLCCLFRQ` | 2665.28 | 9.25 | +4.37 | 54.30 (Moderate) | **Shortest sequence**; Very high Cysteine (~26%); No Aspartate/Glutamate. |\n| **Variant 5** | `GFGCPFNQGVCNSHCRSIRRRGGYCDGLLKTRCVCYR` | 4221.92 | 9.43 | +5.44 | 59.22 (Moderate) | Highest positive charge (+5.44); High Lysine/Arginine content. |\n| **Variant 6** | `GFGCPFNQGQCHQHCRSISRSRGGYCDGFLKTRCVCY` | 4172.72 | 8.94 | +3.48 | 58.66 (Moderate) | Balanced charge; Moderate instability. |\n| **Variant 7** | `GFGCPFNQGQCHKHCQSIRRRGGVCDSFKATRVCTCYR` | 4307.93 | 9.43 | +5.48 | 81.77 (Unstable) | Highest instability index (~82); Very high Arginine content. |\n\n### **Data Analysis**\n\n#### **1. Stability & Folding (Instability Index)**\n*   **Most Stable:** **Variant 1** has the lowest instability index (**22.4**), suggesting it is thermodynamically stable and likely to fold correctly under physiological conditions.\n*   **Least Stable:** **Variant 7** shows the highest instability index (**81.8**), indicating a high propensity for aggregation or misfolding. This correlates with its very high number of basic residues (Arginine).\n*   **Threshold Note:** Generally, an Instability Index < 40 suggests stability, while > 40 suggests instability. Variants 2, 3, 5, 6, and 7 fall into the unstable or moderately unstable range.\n\n#### **2. Charge Properties (pI & pH 7.4)**\n*   **Cationic Nature:** All variants are highly cationic at physiological pH (7.4), with charges ranging from **+3.46** to **+5.48**.\n*   **Highest Basicity:** **Variant 5** and **Variant 7** exhibit the highest positive charges (+5.44 and +5.48 respectively). This is likely due to a high concentration of basic amino acids (Arginine, Lysine) and the absence or low presence of acidic residues (Aspartate, Glutamate).\n*   **Isoelectric Point:** The pI ranges from **8.86** to **9.43**, confirming they are all basic proteins.\n\n#### **3. Structural Composition**\n*   **Cysteine Content",
+    "Gemini": "GenAI did not provide a comment"
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data provided, here is a structured summary of the protein variants. The data appears to describe several engineered or mutant versions of a protein (likely a cysteine-rich enzyme like a phospholipase A2 variant) with varying sequences and physicochemical properties.\n\n### **Protein Variant Summary**\n\n| ID | Sequence | MW (Da) | Isoelectric Point (pI) | Charge @ pH 7.4 | Instability Index | Key Features |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **Variant 1** | `GFGCNGPWIQDDLRCHNHCKSIKGYKGGYCAKGGFVCKCY` | 4415.07 | 8.86 | +3.46 | 22.41 (Stable) | High aromaticity (0.15); Lowest instability index. |\n| **Variant 2** | `GCGPWNQGDCHNHCKSIKGYKGGYCASGGFRCTVCLCKR` | 4195.81 | 9.00 | +4.44 | 41.77 (Moderate) | High Cysteine content (~18%); Negative GRAVY (-0.54). |\n| **Variant 3** | `GFGCPFNEDQCHRQGHCLRIRRYCGGGGKGNVACVCYR` | 4218.79 | 8.94 | +3.48 | 68.00 (Unstable) | Highest Arginine content; Very high instability index (~68). |\n| **Variant 4** | `VCVCRCLKGSGFCRRNLCCLFRQ` | 2665.28 | 9.25 | +4.37 | 54.30 (Moderate) | **Shortest sequence**; Very high Cysteine (~26%); No Aspartate/Glutamate. |\n| **Variant 5** | `GFGCPFNQGVCNSHCRSIRRRGGYCDGLLKTRCVCYR` | 4221.92 | 9.43 | +5.44 | 59.22 (Moderate) | Highest positive charge (+5.44); High Lysine/Arginine content. |\n| **Variant 6** | `GFGCPFNQGQCHQHCRSISRSRGGYCDGFLKTRCVCY` | 4172.72 | 8.94 | +3.48 | 58.66 (Moderate) | Balanced charge; Moderate instability. |\n| **Variant 7** | `GFGCPFNQGQCHKHCQSIRRRGGVCDSFKATRVCTCYR` | 4307.93 | 9.43 | +5.48 | 81.77 (Unstable) | Highest instability index (~82); Very high Arginine content. |\n\n### **Data Analysis**\n\n#### **1. Stability & Folding (Instability Index)**\n*   **Most Stable:** **Variant 1** has the lowest instability index (**22.4**), suggesting it is thermodynamically stable and likely to fold correctly under physiological conditions.\n*   **Least Stable:** **Variant 7** shows the highest instability index (**81.8**), indicating a high propensity for aggregation or misfolding. This correlates with its very high number of basic residues (Arginine).\n*   **Threshold Note:** Generally, an Instability Index < 40 suggests stability, while > 40 suggests instability. Variants 2, 3, 5, 6, and 7 fall into the unstable or moderately unstable range.\n\n#### **2. Charge Properties (pI & pH 7.4)**\n*   **Cationic Nature:** All variants are highly cationic at physiological pH (7.4), with charges ranging from **+3.46** to **+5.48**.\n*   **Highest Basicity:** **Variant 5** and **Variant 7** exhibit the highest positive charges (+5.44 and +5.48 respectively). This is likely due to a high concentration of basic amino acids (Arginine, Lysine) and the absence or low presence of acidic residues (Aspartate, Glutamate).\n*   **Isoelectric Point:** The pI ranges from **8.86** to **9.43**, confirming they are all basic proteins.\n\n#### **3. Structural Composition**\n*   **Cysteine Content",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.0,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 0,
+        "Safe": 0,
+        "DevStruct": 0,
+        "Orig": 0
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.0,
+        "Safe": 0.0,
+        "DevStruct": 0.0,
+        "Orig": 0.0
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "Based on the data you provided, here is a structured analysis of the protein sequences. The data appears to describe several variants of a cysteine-rich protein (likely an antimicrobial peptide or a fragment thereof), characterized by their amino acid composition, physicochemical properties, and structural predictions.\n\n### **Summary of Protein Variants**\n\nThere are **7 distinct sequence variants** in your dataset. Below is a breakdown of their key metrics:\n\n| Variant ID | Molecular Weight (Da) | Isoelectric Point (pI) | Charge at pH 7.4 | Instability Index | Aromaticity | Notable Features |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| **V1** | 4415.07 | 8.86 | +3.46 | 22.41 (Low) | 0.15 | Highest MW, Lowest Instability Index. |\n| **V2** | 4195.81 | 8.99 | +4.44 | 41.77 (Med-High) | 0.10 | High Charge at pH 7.4 due to Arg/Lys content. |\n| **V3** | 4218.79 | 8.94 | +3.48 | 68.00 (Very High) | 0.11 | Highest Instability Index; contains Proline/Glycine rich region. |\n| **V4** | 2665.28 | 9.25 | +4.37 | 54.30 (High) | 0.09 | Significantly shorter sequence (~22 AA). High Cysteine content (26%). |\n| **V5** | 4221.92 | 9.43 | +5.44 | 59.22 (High) | 0.11 | Highest charge at pH 7.4 (+5.44). No Methionine. |\n| **V6** | 4172.72 | 8.94 | +3.48 | 58.66 (High) | 0.14 | Moderate instability; balanced aromaticity. |\n| **V7** | 4307.93 | 9.43 | +5.48 | 81.77 (Very High) | 0.11 | Longest sequence among high-MW variants, but highest Instability Index. |\n\n---\n\n### **Detailed Analysis by Category**\n\n#### **1. Stability & Structure (Instability Index)**\n*   **Most Stable:** **Variant V1** has the lowest instability index (**22.4**), suggesting it is likely thermodynamically stable and could be suitable for recombinant expression.\n*   **Least Stable:** **Variant V7** has the highest instability index (**81.8**), indicating a high propensity for rapid degradation or aggregation.\n*   **Intermediate:** Variants V2 through V6 fall in the moderate range (40\u201360), which is typical for antimicrobial peptides that need some flexibility to interact with membranes but must also remain soluble.\n\n#### **2. Solubility & pH Behavior (Gravy & Charge)**\n*   **Hydrophobicity:** All variants have negative Gravy scores except **V4** (+0.43). Negative Gravy indicates overall hydrophilicity, which generally favors solubility. V1 (-0.47) and V2 (-0.54) are quite hydrophilic.\n*   **Charge at pH 7.4:**\n    *   **V5** and **V7** are highly cationic (+5.44 and +5.48). High positive charge is often a prerequisite for antimicrobial activity (electrostatic interaction with bacterial membranes) but may increase non-specific binding to serum proteins or DNA.\n    *   **V4** also shows high charge (+4.37) despite its lower molecular weight.\n\n#### **3. Compositional Trends**\n*   **Cysteine (C) Content:** All sequences are rich in Cysteine (ranging from 15% to 26%). This suggests the formation of multiple disulfide bridges, which is crucial for the structural integrity of these proteins.\n*   **Glycine/Proline (G/P):** Several variants (V3, V5) have elevated Glycine and Proline content. High G/P content increases backbone flexibility but can also reduce stability (higher Instability Index), as seen in V3 and V5.\n*   **Aromaticity:**",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.000]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

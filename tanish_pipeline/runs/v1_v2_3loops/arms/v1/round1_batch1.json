@@ -1,0 +1,138 @@
+{
+  "batch": 1,
+  "size": 10,
+  "Sc": 0.216,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 2,
+    "Safe": 2,
+    "DevStruct": 2,
+    "Orig": 2
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.67475,
+    "Safe": 0.08825,
+    "DevStruct": -0.04599999999999999,
+    "Orig": 0.14675
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [],
+  "area_chair_failed": false,
+  "prescore_ranks": [
+    19,
+    31,
+    74,
+    34,
+    91,
+    5,
+    77,
+    78,
+    13,
+    32
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.207,
+    0.225
+  ],
+  "seconds": 200.3,
+  "Sc_sd": 0.012727922061357866,
+  "sequences": [
+    "LGGVVKLLRALLKKKG",
+    "SIIKGVLKLFKKVITGIIPKLPKIWRV",
+    "IALVGRVIKALVKA",
+    "RGRFRWPLRRPIRPPWYI",
+    "PPRPRPPRFRPPRPPHRRPLPRPFPRFR",
+    "KLFKKVGKLLKFAKIAGGI",
+    "GSNYGYHFRCRCGQGIQVGIPGPILGGCSRPGRFCVCRIFIYTVC",
+    "LMGSLVRKIFRVGTGGIGGGVGAP",
+    "NFKPLFRPRPFVYAPIRPPRPRP",
+    "RLRIPRPPYLPKPHLFPRLR"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]Most candidates exhibit low MIC values and high AMP probabilities; however, some sequences show moderate toxicity risks[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]Toxicity scores vary significantly, with X6 and X9 showing high toxicity; aromatic enrichment is generally low to moderate[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=medium, p=0.85)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]pLDDT scores are generally high indicating reliable structure predictions; however, some sequences have instability indices that may affect stability[Tags: (core=plddt, state=high, p=0.85) | (core=instability_index, state=medium, p=0.60)][Score_DS: +0.400][notes] none\n[Orig:][comment]FoldSeek similarity is not available for any candidate; within-batch diversity appears high based on sequence variations[Tags: (core=batch_diversity, state=high, p=0.85)][Score_Orig: +0.255][notes] none",
+    "Gemini": "[EFF:][comment]The batch shows generally good AMP likelihood, with several peptides exhibiting high probabilities and moderate MIC values. Many peptides are also highly cationic, favoring efficacy.[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=medium, p=0.85) | (core=net_charge, state=optimal, p=0.85)][Score_EFF: +0.612][notes]none\n[Safe:][comment]Toxicity predictions vary significantly across the batch, with some peptides showing very low toxicity, but others exhibiting concerningly high levels. Most peptides are highly cationic which can be a safety concern, along with some high hydrophobicity.[Tags: (core=toxinpred, state=medium, p=0.85) | (core=over_cationic_level, state=high, p=0.85) | (core=hydrophobicity_safety, state=high, p=0.60)][Score_Safe: -0.375][notes]X6 (0.825), X5 (0.5), X9 (0.43) show high toxicity. X8, X10 (0.0), X3 (0.02) show low. Most pI > 11. X3 (GRAVY 1.56) is highly hydrophobic.\n[DevStruct:][comment]The batch shows mixed structural confidence, with some peptides having high pLDDT scores while others are quite low. Instability index is highly varied, including several highly unstable peptides like X4 and X5.[Tags: (core=plddt, state=medium, p=0.85) | (core=instability_index, state=high, p=0.85)][Score_DS: -0.212][notes]X1, X3, X2 have high pLDDT; X7, X8, X4 have low. X4 (109.5), X5 (103.3) have very high instability.\n[Orig:][comment]Similarity to template could not be assessed. However, a significant portion of the batch (X5, X9, X10) exhibits highly repetitive Pro/Arg/Phe motifs, suggesting potential motif reuse and contributing to high low-complexity. The overall batch diversity is moderate.[Tags: (core=low_complexity_content, state=high, p=0.85) | (core=template_motif_reuse, state=partial, p=0.60) | (core=batch_diversity, state=medium, p=0.85)][Score_Orig: -0.128][notes]All sim_score were \"not available\". X5, X9, X10 show P/R/F repeats."
+  },
+  "area_chair_raw": "[EFF:][meta_comment]Reviewers largely agree on high AMP likelihood. However, MIC band predictions diverge between low and medium levels. Net charge was also noted as optimal by one reviewer.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal))][Dist: (-1,0) | (1,1)][Num: 2]\n[Safe:][meta_comment]Reviewers noted significant toxicity score variation. A divergence exists on toxinpred (low vs medium). One reviewer highlighted high over-cationic levels and hydrophobicity as safety concerns.[Safe_Tags: (core=toxinpred, states=(low|medium)) | (core=over_cationic_level, states=(high)) | (core=hydrophobicity_safety, states=(high))][Dist: (-1,0)][Num: 1]\n[DevStruct:][meta_comment]Reviewers agree on varied structural confidence, citing divergent pLDDT predictions (medium vs high) and instability index (medium vs high), indicating potential stability issues for some peptides.[DS_Tags: (core=plddt, states=(high|medium)) | (core=instability_index, states=(medium|high))][Dist: (0,1) | (0,1)][Num: 2]\n[Orig:][meta_comment]FoldSeek similarity was unavailable. Reviewers diverged on batch diversity (high vs medium). One reviewer highlighted high low-complexity content and partial template motif reuse, suggesting limited novelty.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(high)) | (core=template_motif_reuse, states=(partial))][Dist: (0,1)][Num: 1]",
+  "area_chair_formatted": "[EFF:][meta_comment]Reviewers largely agree on high AMP likelihood. However, MIC band predictions diverge between low and medium levels. Net charge was also noted as optimal by one reviewer.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal))]\n[MetaScore_EFF: +0.603]\n\n[Safe:][meta_comment]Reviewers noted significant toxicity score variation. A divergence exists on toxinpred (low vs medium). One reviewer highlighted high over-cationic levels and hydrophobicity as safety concerns.[Safe_Tags: (core=toxinpred, states=(low|medium)) | (core=over_cationic_level, states=(high)) | (core=hydrophobicity_safety, states=(high))]\n[MetaScore_Safe: +0.068]\n\n[DevStruct:][meta_comment]Reviewers agree on varied structural confidence, citing divergent pLDDT predictions (medium vs high) and instability index (medium vs high), indicating potential stability issues for some peptides.[DS_Tags: (core=plddt, states=(high|medium)) | (core=instability_index, states=(medium|high))]\n[MetaScore_DevStruct: +0.094]\n\n[Orig:][meta_comment]FoldSeek similarity was unavailable. Reviewers diverged on batch diversity (high vs medium). One reviewer highlighted high low-complexity content and partial template motif reuse, suggesting limited novelty.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(high)) | (core=template_motif_reuse, states=(partial))]\n[MetaScore_Orig: +0.064]\n[MetaScore: +0.207]\n",
+  "meta_comments": "[EFF:][meta_comment]Reviewers largely agree on high AMP likelihood. However, MIC band predictions diverge between low and medium levels. Net charge was also noted as optimal by one reviewer.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal))][MetaScore_EFF: +0.603][Safe:][meta_comment]Reviewers noted significant toxicity score variation. A divergence exists on toxinpred (low vs medium). One reviewer highlighted high over-cationic levels and hydrophobicity as safety concerns.[Safe_Tags: (core=toxinpred, states=(low|medium)) | (core=over_cationic_level, states=(high)) | (core=hydrophobicity_safety, states=(high))][MetaScore_Safe: +0.068][DevStruct:][meta_comment]Reviewers agree on varied structural confidence, citing divergent pLDDT predictions (medium vs high) and instability index (medium vs high), indicating potential stability issues for some peptides.[DS_Tags: (core=plddt, states=(high|medium)) | (core=instability_index, states=(medium|high))][MetaScore_DevStruct: +0.094][Orig:][meta_comment]FoldSeek similarity was unavailable. Reviewers diverged on batch diversity (high vs medium). One reviewer highlighted high low-complexity content and partial template motif reuse, suggesting limited novelty.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(high)) | (core=template_motif_reuse, states=(partial))][MetaScore_Orig: +0.064]",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.207,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.6034999999999999,
+        "Safe": 0.0675,
+        "DevStruct": 0.09400000000000001,
+        "Orig": 0.0635
+      },
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]Most candidates exhibit low MIC values and high AMP probabilities; however, some sequences show moderate toxicity risks[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85)][Score_EFF: +0.595][notes] none\n[Safe:][comment]Toxicity scores vary significantly, with X6 and X9 showing high toxicity; aromatic enrichment is generally low to moderate[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=medium, p=0.85)][Score_Safe: +0.510][notes] none\n[DevStruct:][comment]pLDDT scores are generally high indicating reliable structure predictions; however, some sequences have instability indices that may affect stability[Tags: (core=plddt, state=high, p=0.85) | (core=instability_index, state=medium, p=0.60)][Score_DS: +0.400][notes] none\n[Orig:][comment]FoldSeek similarity is not available for any candidate; within-batch diversity appears high based on sequence variations[Tags: (core=batch_diversity, state=high, p=0.85)][Score_Orig: +0.255][notes] none",
+        "Gemini": "[EFF:][comment]The batch shows generally good AMP likelihood, with several peptides exhibiting high probabilities and moderate MIC values. Many peptides are also highly cationic, favoring efficacy.[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=medium, p=0.85) | (core=net_charge, state=optimal, p=0.85)][Score_EFF: +0.612][notes]none\n[Safe:][comment]Toxicity predictions vary significantly across the batch, with some peptides showing very low toxicity, but others exhibiting concerningly high levels. Most peptides are highly cationic which can be a safety concern, along with some high hydrophobicity.[Tags: (core=toxinpred, state=medium, p=0.85) | (core=over_cationic_level, state=high, p=0.85) | (core=hydrophobicity_safety, state=high, p=0.60)][Score_Safe: -0.375][notes]X6 (0.825), X5 (0.5), X9 (0.43) show high toxicity. X8, X10 (0.0), X3 (0.02) show low. Most pI > 11. X3 (GRAVY 1.56) is highly hydrophobic.\n[DevStruct:][comment]The batch shows mixed structural confidence, with some peptides having high pLDDT scores while others are quite low. Instability index is highly varied, including several highly unstable peptides like X4 and X5.[Tags: (core=plddt, state=medium, p=0.85) | (core=instability_index, state=high, p=0.85)][Score_DS: -0.212][notes]X1, X3, X2 have high pLDDT; X7, X8, X4 have low. X4 (109.5), X5 (103.3) have very high instability.\n[Orig:][comment]Similarity to template could not be assessed. However, a significant portion of the batch (X5, X9, X10) exhibits highly repetitive Pro/Arg/Phe motifs, suggesting potential motif reuse and contributing to high low-complexity. The overall batch diversity is moderate.[Tags: (core=low_complexity_content, state=high, p=0.85) | (core=template_motif_reuse, state=partial, p=0.60) | (core=batch_diversity, state=medium, p=0.85)][Score_Orig: -0.128][notes]All sim_score were \"not available\". X5, X9, X10 show P/R/F repeats."
+      },
+      "area_chair_raw": "[EFF:][meta_comment]Reviewers largely agree on high AMP likelihood. However, MIC band predictions diverge between low and medium levels. Net charge was also noted as optimal by one reviewer.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal))][Dist: (-1,0) | (1,1)][Num: 2]\n[Safe:][meta_comment]Reviewers noted significant toxicity score variation. A divergence exists on toxinpred (low vs medium). One reviewer highlighted high over-cationic levels and hydrophobicity as safety concerns.[Safe_Tags: (core=toxinpred, states=(low|medium)) | (core=over_cationic_level, states=(high)) | (core=hydrophobicity_safety, states=(high))][Dist: (-1,0)][Num: 1]\n[DevStruct:][meta_comment]Reviewers agree on varied structural confidence, citing divergent pLDDT predictions (medium vs high) and instability index (medium vs high), indicating potential stability issues for some peptides.[DS_Tags: (core=plddt, states=(high|medium)) | (core=instability_index, states=(medium|high))][Dist: (0,1) | (0,1)][Num: 2]\n[Orig:][meta_comment]FoldSeek similarity was unavailable. Reviewers diverged on batch diversity (high vs medium). One reviewer highlighted high low-complexity content and partial template motif reuse, suggesting limited novelty.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(high)) | (core=template_motif_reuse, states=(partial))][Dist: (0,1)][Num: 1]",
+      "area_chair_formatted": "[EFF:][meta_comment]Reviewers largely agree on high AMP likelihood. However, MIC band predictions diverge between low and medium levels. Net charge was also noted as optimal by one reviewer.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal))]\n[MetaScore_EFF: +0.603]\n\n[Safe:][meta_comment]Reviewers noted significant toxicity score variation. A divergence exists on toxinpred (low vs medium). One reviewer highlighted high over-cationic levels and hydrophobicity as safety concerns.[Safe_Tags: (core=toxinpred, states=(low|medium)) | (core=over_cationic_level, states=(high)) | (core=hydrophobicity_safety, states=(high))]\n[MetaScore_Safe: +0.068]\n\n[DevStruct:][meta_comment]Reviewers agree on varied structural confidence, citing divergent pLDDT predictions (medium vs high) and instability index (medium vs high), indicating potential stability issues for some peptides.[DS_Tags: (core=plddt, states=(high|medium)) | (core=instability_index, states=(medium|high))]\n[MetaScore_DevStruct: +0.094]\n\n[Orig:][meta_comment]FoldSeek similarity was unavailable. Reviewers diverged on batch diversity (high vs medium). One reviewer highlighted high low-complexity content and partial template motif reuse, suggesting limited novelty.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(high)) | (core=template_motif_reuse, states=(partial))]\n[MetaScore_Orig: +0.064]\n[MetaScore: +0.207]\n",
+      "meta_comments": "[EFF:][meta_comment]Reviewers largely agree on high AMP likelihood. However, MIC band predictions diverge between low and medium levels. Net charge was also noted as optimal by one reviewer.[EFF_Tags: (core=mic_band, states=(low|medium)) | (core=amp_likelihood, states=(high|high)) | (core=net_charge, states=(optimal))][MetaScore_EFF: +0.603][Safe:][meta_comment]Reviewers noted significant toxicity score variation. A divergence exists on toxinpred (low vs medium). One reviewer highlighted high over-cationic levels and hydrophobicity as safety concerns.[Safe_Tags: (core=toxinpred, states=(low|medium)) | (core=over_cationic_level, states=(high)) | (core=hydrophobicity_safety, states=(high))][MetaScore_Safe: +0.068][DevStruct:][meta_comment]Reviewers agree on varied structural confidence, citing divergent pLDDT predictions (medium vs high) and instability index (medium vs high), indicating potential stability issues for some peptides.[DS_Tags: (core=plddt, states=(high|medium)) | (core=instability_index, states=(medium|high))][MetaScore_DevStruct: +0.094][Orig:][meta_comment]FoldSeek similarity was unavailable. Reviewers diverged on batch diversity (high vs medium). One reviewer highlighted high low-complexity content and partial template motif reuse, suggesting limited novelty.[Orig_Tags: (core=batch_diversity, states=(high|medium)) | (core=low_complexity_content, states=(high)) | (core=template_motif_reuse, states=(partial))][MetaScore_Orig: +0.064]"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.225,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.746,
+        "Safe": 0.109,
+        "DevStruct": -0.186,
+        "Orig": 0.22999999999999998
+      },
+      "reviewers_failed": [],
+      "area_chair_failed": false,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X1/X3/X6 show low MIC values with high AMP scores and balanced hydrophobicity/gravy ratios[Tags: (core=mic_band, state=low, p=0.85) | (core=amp_likelihood, state=high, p=0.85) | (core=hydrophobicity, state=balanced, p=1.00)][Score_EFF: +0.795][notes] none\n[Safe:][comment]X6 and X9 exhibit very low toxicity scores; however, several peptides show high instability indices or excessive positive charge suggesting potential cationic overload risks[Tags: (core=toxinpred, state=low, p=0.85) | (core=over_cationic_level, state=high, p=1.00)][Score_Safe: +0.210][notes] high instability and over-cationization in X4/X7/X8\n[DevStruct:][comment]X2/X6/GSNYGYHFRCRCGQGIQVGIPGPILGGCSRPGRFCVCRIFIYTVC have high pLDDT scores, but multiple peptides like X5/X8 show poor solubility proxies due to extreme GRAVY or P-rich sequences[Tags: (core=plddt, state=high, p=0.85) | (core=solubility_proxy, state=poor, p=1.00)][Score_DS: -0.010][notes] high solubility risk in X5/X8 due to P-rich composition\n[Orig:][comment]All FoldSeek similarities are unavailable; however, the batch shows good diversity with no obvious low-complexity patterns or extensive motif reuse across the ten candidates[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=low, p=1.00)][Score_Orig: +0.355][notes] none",
+        "Gemini": "[EFF:][comment]The batch shows variable efficacy with some peptides (X6, X7, X9) having better MIC values and many exhibiting high AMP likelihood. Most peptides have optimal net charge and contain cation-pi motifs, but hydrophobicity is diverse.[Tags: (core=mic_band, state=medium, p=0.85) | (core=amp_likelihood, state=high, p=0.85) | (core=cation_pi_motif, state=present, p=0.85) | (core=net_charge, state=optimal, p=0.85)][Score_EFF: +0.697][notes]none\n[Safe:][comment]Toxicity predictions are varied, with X6 showing high toxicity and X8/X10 very low. High hydrophobicity and over-cationization pose risks for some peptides, while R/K run lengths are generally low across the batch.[Tags: (core=toxinpred, state=medium, p=0.60) | (core=hydrophobicity_safety, state=high, p=0.60) | (core=over_cationic_level, state=moderate, p=0.60) | (core=rk_run_length, state=low, p=0.85)][Score_Safe: +0.008][notes]none\n[DevStruct:][comment]Mixed structural reliability, with some high pLDDT scores but X7's is low. Instability is a major concern for X4 and X5, and X7 has high cysteine complexity, suggesting high aggregation risk. Lengths are mostly optimal.[Tags: (core=instability_index, state=high, p=0.85) | (core=cysteine_complexity, state=high, p=0.85) | (core=aggregation_proxy, state=high, p=0.60) | (core=length_band, state=optimal, p=0.85)][Score_DS: -0.362][notes]none\n[Orig:][comment]Batch shows good within-batch diversity in sequence and length. However, several peptides (X5, X9, X10, X8) exhibit noticeable low-complexity regions with repetitive patterns, which may indicate some motif reuse.[Tags: (core=batch_diversity, state=high, p=0.85) | (core=low_complexity_content, state=high, p=0.60) | (core=template_motif_reuse, state=partial, p=0.60)][Score_Orig: +0.105][notes]foldseek_similarity: not available for any peptide"
+      },
+      "area_chair_raw": "[EFF:][meta_comment]Reviewers generally agree on `hydrophobicity` being balanced, with two classifying `mic_band` as medium. However, significant divergence exists for `amp_likelihood` (-1,1,1) and `net_charge` (-1,0), indicating mixed views on overall efficacy.[EFF_Tags: (core=mic_band, states=(low|medium|medium)) | (core=amp_likelihood, states=(high|high|low)) | (core=hydrophobicity, states=(balanced|balanced)) | (core=cation_pi_motif, states=(present)) | (core=net_charge, states=(optimal|low))][Dist: (-1,0,0) | (-1,1,1) | (0,0) | (-1,0)][Num: 4]\n[Safe:][meta_comment]Reviewers show some consensus on `toxinpred` being low, but there is significant divergence on `over_cationic_level` (-1,0,1) with each reviewer having a distinct view. `hydrophobicity_safety` also shows mixed assessment (0,1).[Safe_Tags: (core=toxinpred, states=(low|medium|low)) | (core=over_cationic_level, states=(high|moderate|low)) | (core=hydrophobicity_safety, states=(high|balanced)) | (core=rk_run_length, states=(low))][Dist: (-1,-1,0) | (-1,0,1) | (0,1)][Num: 3]\n[DevStruct:][meta_comment]Reviewers agree on `length_band` being optimal, indicating good developability. However, there are split views on `plddt` (0,1), `solubility_proxy` (-1,0), and `instability_index` (0,1), highlighting mixed structural reliability and potential developability risks.[DS_Tags: (core=plddt, states=(high|medium)) | (core=solubility_proxy, states=(poor|moderate)) | (core=instability_index, states=(high|medium)) | (core=cysteine_complexity, states=(high)) | (core=aggregation_proxy, states=(high)) | (core=length_band, states=(optimal|optimal))][Dist: (0,1) | (-1,0) | (0,1) | (0,0)][Num: 4]\n[Orig:][meta_comment]There is strong consensus on `batch_diversity` being high. `foldseek_similarity` data was largely unavailable or not tagged by two reviewers. A clear divergence exists for `low_complexity_content` (-1,1), suggesting different interpretations of sequence patterns.[Orig_Tags: (core=batch_diversity, states=(high|high|high)) | (core=low_complexity_content, states=(low|high)) | (core=foldseek_similarity, states=(high)) | (core=template_motif_reuse, states=(partial))][Dist: (1,1,1) | (-1,1)][Num: 2]",
+      "area_chair_formatted": "[EFF:][meta_comment]Reviewers generally agree on `hydrophobicity` being balanced, with two classifying `mic_band` as medium. However, significant divergence exists for `amp_likelihood` (-1,1,1) and `net_charge` (-1,0), indicating mixed views on overall efficacy.[EFF_Tags: (core=mic_band, states=(low|medium|medium)) | (core=amp_likelihood, states=(high|high|low)) | (core=hydrophobicity, states=(balanced|balanced)) | (core=cation_pi_motif, states=(present)) | (core=net_charge, states=(optimal|low))]\n[MetaScore_EFF: +0.746]\n\n[Safe:][meta_comment]Reviewers show some consensus on `toxinpred` being low, but there is significant divergence on `over_cationic_level` (-1,0,1) with each reviewer having a distinct view. `hydrophobicity_safety` also shows mixed assessment (0,1).[Safe_Tags: (core=toxinpred, states=(low|medium|low)) | (core=over_cationic_level, states=(high|moderate|low)) | (core=hydrophobicity_safety, states=(high|balanced)) | (core=rk_run_length, states=(low))]\n[MetaScore_Safe: +0.109]\n\n[DevStruct:][meta_comment]Reviewers agree on `length_band` being optimal, indicating good developability. However, there are split views on `plddt` (0,1), `solubility_proxy` (-1,0), and `instability_index` (0,1), highlighting mixed structural reliability and potential developability risks.[DS_Tags: (core=plddt, states=(high|medium)) | (core=solubility_proxy, states=(poor|moderate)) | (core=instability_index, states=(high|medium)) | (core=cysteine_complexity, states=(high)) | (core=aggregation_proxy, states=(high)) | (core=length_band, states=(optimal|optimal))]\n[MetaScore_DevStruct: -0.186]\n\n[Orig:][meta_comment]There is strong consensus on `batch_diversity` being high. `foldseek_similarity` data was largely unavailable or not tagged by two reviewers. A clear divergence exists for `low_complexity_content` (-1,1), suggesting different interpretations of sequence patterns.[Orig_Tags: (core=batch_diversity, states=(high|high|high)) | (core=low_complexity_content, states=(low|high)) | (core=foldseek_similarity, states=(high)) | (core=template_motif_reuse, states=(partial))]\n[MetaScore_Orig: +0.230]\n[MetaScore: +0.225]\n",
+      "meta_comments": "[EFF:][meta_comment]Reviewers generally agree on `hydrophobicity` being balanced, with two classifying `mic_band` as medium. However, significant divergence exists for `amp_likelihood` (-1,1,1) and `net_charge` (-1,0), indicating mixed views on overall efficacy.[EFF_Tags: (core=mic_band, states=(low|medium|medium)) | (core=amp_likelihood, states=(high|high|low)) | (core=hydrophobicity, states=(balanced|balanced)) | (core=cation_pi_motif, states=(present)) | (core=net_charge, states=(optimal|low))][MetaScore_EFF: +0.746][Safe:][meta_comment]Reviewers show some consensus on `toxinpred` being low, but there is significant divergence on `over_cationic_level` (-1,0,1) with each reviewer having a distinct view. `hydrophobicity_safety` also shows mixed assessment (0,1).[Safe_Tags: (core=toxinpred, states=(low|medium|low)) | (core=over_cationic_level, states=(high|moderate|low)) | (core=hydrophobicity_safety, states=(high|balanced)) | (core=rk_run_length, states=(low))][MetaScore_Safe: +0.109][DevStruct:][meta_comment]Reviewers agree on `length_band` being optimal, indicating good developability. However, there are split views on `plddt` (0,1), `solubility_proxy` (-1,0), and `instability_index` (0,1), highlighting mixed structural reliability and potential developability risks.[DS_Tags: (core=plddt, states=(high|medium)) | (core=solubility_proxy, states=(poor|moderate)) | (core=instability_index, states=(high|medium)) | (core=cysteine_complexity, states=(high)) | (core=aggregation_proxy, states=(high)) | (core=length_band, states=(optimal|optimal))][MetaScore_DevStruct: -0.186][Orig:][meta_comment]There is strong consensus on `batch_diversity` being high. `foldseek_similarity` data was largely unavailable or not tagged by two reviewers. A clear divergence exists for `low_complexity_content` (-1,1), suggesting different interpretations of sequence patterns.[Orig_Tags: (core=batch_diversity, states=(high|high|high)) | (core=low_complexity_content, states=(low|high)) | (core=foldseek_similarity, states=(high)) | (core=template_motif_reuse, states=(partial))][MetaScore_Orig: +0.230]"
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "versions": {
+    "v1": {
+      "loops": [
+        {
+          "version": "v1",
+          "loop": 1,
+          "candidates": 1000,
+          "shortlisted": 100,
+          "kept": 20,
+          "pmic_pred_all": {
+            "mean": -1.0846193000000002,
+            "median": -1.01435
+          },
+          "pmic_pred_kept_mean": -0.38488,
+          "r_kept": {
+            "mean": 0.23518752443292956,
+            "min": 0.2033947473607449,
+            "max": 0.3046313668962825
+          },
+          "nn_identity_all": {
+            "median": 0.3333333333333333,
+            "min": 0.12,
+            "max": 0.975
+          },
+          "share_nn_identity_below_0.6": 0.918,
+          "share_nn_identity_below_0.6_kept": 0.85,
+          "tox_flag_share": {
+            "all": 0.305,
+            "shortlist": 0.33,
+            "kept": 0.4,
+            "kept_n": 8,
+            "kept_with_value": 20
+          },
+          "distinct_nearest_train_in_kept": 19,
+          "failed_tools": {
+            "macrel": 0,
+            "toxinpred3": 0,
+            "structure": 0,
+            "foldseek": 100
+          },
+          "llm": {
+            "batches": 10,
+            "reviews": 20,
+            "gemini_calls": 40,
+            "gemini_reviewer_failed": 11,
+            "area_chair_failed": 12,
+            "gemini_failed": 23,
+            "gemini_failure_share": 0.575,
+            "marked": true,
+            "qwen_calls": 20,
+            "qwen_failed": 0
+          },
+          "seconds_stage": {
+            "cheap_tools_all_candidates": 37.2,
+            "structure_tools_shortlist": 319.3,
+            "llm_review": 1943.1,
+            "scoring_and_writing": 0.1
+          },
+          "seconds_round": 2299.7,
+          "apex_primary_kept": {
+            "n": 20,
+            "mean": -1.9172484523295161,
+            "median": -1.9152300512622102
+          },
+          "tox_hybrid_matches_loop_all": true
+        },
+        {
+          "version": "v1",
+          "loop": 2,
+          "candidates": 1000,
+          "shortlisted": 100,
+          "kept": 20,
+          "pmic_pred_all": {
+            "mean": -0.91821365,
+            "median": -0.84795
+          },
+          "pmic_pred_kept_mean": 0.10423500000000001,
+          "r_kept": {
+            "mean": 0.3066774364091465,
+            "min": 0.2552181776393476,
+            "max": 0.4002036428887413
+          },
+          "nn_identity_all": {
+            "median": 0.4,
+            "min": 0.125,
+            "max": 0.95
+          },
+          "share_nn_identity_below_0.6": 0.802,
+          "share_nn_identity_below_0.6_kept": 0.4,
+          "tox_flag_share": {
+            "all": 0.338,
+            "shortlist": 0.5,
+            "kept": 0.6,
+            "kept_n": 12,
+            "kept_with_value": 20
+          },
+          "distinct_nearest_train_in_kept": 13,
+          "failed_tools": {
+            "macrel": 0,
+            "toxinpred3": 0,
+            "structure": 0,
+            "foldseek": 100
+          },
+          "llm": {
+            "batches": 10,
+            "reviews": 20,
+            "gemini_calls": 40,
+            "gemini_reviewer_failed": 20,
+            "area_chair_failed": 20,
+            "gemini_failed": 40,
+            "gemini_failure_share": 1.0,
+            "marked": true,
+            "qwen_calls": 20,
+            "qwen_failed": 0
+          },
+          "seconds_stage": {
+            "cheap_tools_all_candidates": 35.9,
+            "structure_tools_shortlist": 319.4,
+            "llm_review": 1697.2,
+            "scoring_and_writing": 0.1
+          },
+          "seconds_round": 2052.7,
+          "identity_to_previous_loops_kept": {
+            "median": 0.42871621621621625,
+            "share_ge_0.5": 0.35
+          },
+          "apex_primary_kept": {
+            "n": 20,
+            "mean": -2.1093466528036653,
+            "median": -2.1715015390324384
+          },
+          "tox_hybrid_matches_loop_all": true
+        },
+        {
+          "version": "v1",
+          "loop": 3,
+          "candidates": 1000,
+          "shortlisted": 100,
+          "kept": 20,
+          "pmic_pred_all": {
+            "mean": -0.6380613999999999,
+            "median": -0.6278999999999999
+          },
+          "pmic_pred_kept_mean": 0.38106999999999996,
+          "r_kept": {
+            "mean": 0.25686826584968775,
+            "min": 0.2337039938471443,
+            "max": 0.3190284373312825
+          },
+          "nn_identity_all": {
+            "median": 0.42857142857142855,
+            "min": 0.14285714285714285,
+            "max": 0.975
+          },
+          "share_nn_identity_below_0.6": 0.699,
+          "share_nn_identity_below_0.6_kept": 0.15,
+          "tox_flag_share": {
+            "all": 0.469,
+            "shortlist": 0.61,
+            "kept": 0.7,
+            "kept_n": 14,
+            "kept_with_value": 20
+          },
+          "distinct_nearest_train_in_kept": 12,
+          "failed_tools": {
+            "macrel": 0,
+            "toxinpred3": 0,
+            "structure": 0,
+            "foldseek": 100
+          },
+          "llm": {
+            "batches": 10,
+            "reviews": 20,
+            "gemini_calls": 40,
+            "gemini_reviewer_failed": 20,
+            "area_chair_failed": 20,
+            "gemini_failed": 40,
+            "gemini_failure_share": 1.0,
+            "marked": true,
+            "qwen_calls": 20,
+            "qwen_failed": 0
+          },
+          "seconds_stage": {
+            "cheap_tools_all_candidates": 43.9,
+            "structure_tools_shortlist": 419.8,
+            "llm_review": 2415.1,
+            "scoring_and_writing": 0.1
+          },
+          "seconds_round": 2879.0,
+          "identity_to_previous_loops_kept": {
+            "median": 0.8048780487804879,
+            "share_ge_0.5": 0.9
+          },
+          "apex_primary_kept": {
+            "n": 20,
+            "mean": -2.1967031048951418,
+            "median": -2.204569321692891
+          },
+          "tox_hybrid_matches_loop_all": true
+        }
+      ],
+      "run_meta": {
+        "version": "v1",
+        "n_loops_requested": 3,
+        "n_loops_done": 3,
+        "n_candidates": 1000,
+        "n_keep": 20,
+        "expensive_top_k": 100,
+        "n_train": 1580,
+        "seed_rule": "diverse_potent",
+        "n_seeds": 100,
+        "seed_opts": {
+          "max_identity": 0.5,
+          "n_excluded": 0,
+          "min_net_charge": 1,
+          "max_cys_fraction": 0.15,
+          "max_cys_count": 1
+        },
+        "seed_filters": null,
+        "cheap_tools": [
+          "ProtParamTool"
+        ],
+        "expensive_tools": [],
+        "reviewers": [
+          "efficacy",
+          "safety"
+        ],
+        "agent_written_scorer": false,
+        "independent_check": false,
+        "pmic_convention": "negative log MIC, higher = more potent",
+        "stage_seconds": [
+          {
+            "loop": 1,
+            "generate_seeds_and_candidates": 0.6,
+            "round_all_stages": 2299.7
+          },
+          {
+            "loop": 2,
+            "generate_seeds_and_candidates": 0.6,
+            "round_all_stages": 2052.7
+          },
+          {
+            "loop": 3,
+            "generate_seeds_and_candidates": 0.8,
+            "round_all_stages": 2879.0
+          }
+        ],
+        "messages": [
+          "loop 1: V1 drew 2008 decodes (2008 from the prior, 0 perturbed around 0 winners): invalid length 22, exact copies of TRAIN or earlier candidates 2, duplicates 2, kept 1000",
+          "loop 2: V1 drew 3016 decodes (2008 from the prior, 1008 perturbed around 20 winners): invalid length 38, exact copies of TRAIN or earlier candidates 4, duplicates 0, kept 1000",
+          "loop 3: V1 drew 3016 decodes (2008 from the prior, 1008 perturbed around 20 winners): invalid length 59, exact copies of TRAIN or earlier candidates 5, duplicates 0, kept 1000"
+        ]
+      },
+      "setup_seconds": {
+        "load_regressor": 0.1,
+        "load_generator": 10.2,
+        "template_structures": 126.1
+      }
+    },
+    "v2": {
+      "loops": [
+        {
+          "version": "v2",
+          "loop": 1,
+          "candidates": 1000,
+          "shortlisted": 100,
+          "kept": 20,
+          "pmic_pred_all": {
+            "mean": -0.27248835000000005,
+            "median": -0.33104999999999984
+          },
+          "pmic_pred_kept_mean": 0.52687,
+          "r_kept": {
+            "mean": 0.488539372767531,
+            "min": 0.4497620188955125,
+            "max": 0.6333857061109112
+          },
+          "nn_identity_all": {
+            "median": 0.9444444444444444,
+            "min": 0.8666666666666667,
+            "max": 0.9767441860465116
+          },
+          "share_nn_identity_below_0.6": 0.0,
+          "share_nn_identity_below_0.6_kept": 0.0,
+          "tox_flag_share": {
+            "all": 0.351,
+            "shortlist": 0.41,
+            "kept": 0.35,
+            "kept_n": 7,
+            "kept_with_value": 20
+          },
+          "distinct_nearest_train_in_kept": 10,
+          "failed_tools": {
+            "macrel": 0,
+            "toxinpred3": 0,
+            "structure": 0,
+            "foldseek": 100
+          },
+          "llm": {
+            "batches": 10,
+            "reviews": 20,
+            "gemini_calls": 40,
+            "gemini_reviewer_failed": 20,
+            "area_chair_failed": 20,
+            "gemini_failed": 40,
+            "gemini_failure_share": 1.0,
+            "marked": true,
+            "qwen_calls": 20,
+            "qwen_failed": 0
+          },
+          "seconds_stage": {
+            "cheap_tools_all_candidates": 79.5,
+            "structure_tools_shortlist": 473.8,
+            "llm_review": 2206.4,
+            "scoring_and_writing": 0.1
+          },
+          "seconds_round": 2759.9,
+          "distinct_seeds_in_kept": 10,
+          "distinct_root_seeds_in_kept": 10,
+          "median_edits_from_root": 1.0,
+          "share_kept_with_parent_not_in_train": 0.0,
+          "apex_primary_kept": {
+            "n": 20,
+            "mean": -1.8169226080402319,
+            "median": -1.9433599077846004
+          },
+          "tox_hybrid_matches_loop_all": true
+        },
+        {
+          "version": "v2",
+          "loop": 2,
+          "candidates": 1000,
+          "shortlisted": 100,
+          "kept": 20,
+          "pmic_pred_all": {
+            "mean": -0.60780115,
+            "median": -0.6760000000000013
+          },
+          "pmic_pred_kept_mean": 0.8053299999999999,
+          "r_kept": {
+            "mean": 0.5446651795063548,
+            "min": 0.485220931573203,
+            "max": 0.6663784898645023
+          },
+          "nn_identity_all": {
+            "median": 0.9375,
+            "min": 0.8181818181818182,
+            "max": 0.9791666666666666
+          },
+          "share_nn_identity_below_0.6": 0.0,
+          "share_nn_identity_below_0.6_kept": 0.0,
+          "tox_flag_share": {
+            "all": 0.341,
+            "shortlist": 0.33,
+            "kept": 0.15,
+            "kept_n": 3,
+            "kept_with_value": 20
+          },
+          "distinct_nearest_train_in_kept": 1,
+          "failed_tools": {
+            "macrel": 0,
+            "toxinpred3": 0,
+            "structure": 0,
+            "foldseek": 100
+          },
+          "llm": {
+            "batches": 10,
+            "reviews": 20,
+            "gemini_calls": 40,
+            "gemini_reviewer_failed": 20,
+            "area_chair_failed": 20,
+            "gemini_failed": 40,
+            "gemini_failure_share": 1.0,
+            "marked": true,
+            "qwen_calls": 20,
+            "qwen_failed": 0
+          },
+          "seconds_stage": {
+            "cheap_tools_all_candidates": 80.6,
+            "structure_tools_shortlist": 471.8,
+            "llm_review": 1836.3,
+            "scoring_and_writing": 0.0
+          },
+          "seconds_round": 2388.7,
+          "distinct_seeds_in_kept": 5,
+          "distinct_root_seeds_in_kept": 1,
+          "median_edits_from_root": 2.0,
+          "share_kept_with_parent_not_in_train": 1.0,
+          "identity_to_previous_loops_kept": {
+            "median": 0.9411764705882353,
+            "share_ge_0.5": 1.0
+          },
+          "apex_primary_kept": {
+            "n": 20,
+            "mean": -1.419787185728498,
+            "median": -1.4395687068310727
+          },
+          "tox_hybrid_matches_loop_all": true
+        },
+        {
+          "version": "v2",
+          "loop": 3,
+          "candidates": 1000,
+          "shortlisted": 100,
+          "kept": 20,
+          "pmic_pred_all": {
+            "mean": -0.7408953000000001,
+            "median": -0.8579500000000004
+          },
+          "pmic_pred_kept_mean": 0.9123899999999997,
+          "r_kept": {
+            "mean": 0.642209682579044,
+            "min": 0.6119695502807062,
+            "max": 0.688865605134238
+          },
+          "nn_identity_all": {
+            "median": 0.9375,
+            "min": 0.7647058823529411,
+            "max": 0.98
+          },
+          "share_nn_identity_below_0.6": 0.0,
+          "share_nn_identity_below_0.6_kept": 0.0,
+          "tox_flag_share": {
+            "all": 0.288,
+            "shortlist": 0.15,
+            "kept": 0.05,
+            "kept_n": 1,
+            "kept_with_value": 20
+          },
+          "distinct_nearest_train_in_kept": 1,
+          "failed_tools": {
+            "macrel": 0,
+            "toxinpred3": 0,
+            "structure": 0,
+            "foldseek": 100
+          },
+          "llm": {
+            "batches": 10,
+            "reviews": 20,
+            "gemini_calls": 40,
+            "gemini_reviewer_failed": 20,
+            "area_chair_failed": 20,
+            "gemini_failed": 40,
+            "gemini_failure_share": 1.0,
+            "marked": true,
+            "qwen_calls": 20,
+            "qwen_failed": 0
+          },
+          "seconds_stage": {
+            "cheap_tools_all_candidates": 76.7,
+            "structure_tools_shortlist": 418.4,
+            "llm_review": 1849.0,
+            "scoring_and_writing": 0.0
+          },
+          "seconds_round": 2344.2,
+          "distinct_seeds_in_kept": 11,
+          "distinct_root_seeds_in_kept": 1,
+          "median_edits_from_root": 3.0,
+          "share_kept_with_parent_not_in_train": 1.0,
+          "identity_to_previous_loops_kept": {
+            "median": 0.9411764705882353,
+            "share_ge_0.5": 1.0
+          },
+          "apex_primary_kept": {
+            "n": 20,
+            "mean": -1.3376500828194593,
+            "median": -1.3367807042525275
+          },
+          "tox_hybrid_matches_loop_all": true
+        }
+      ],
+      "run_meta": {
+        "version": "v2",
+        "n_loops_requested": 3,
+        "n_loops_done": 3,
+        "n_candidates": 1000,
+        "n_keep": 20,
+        "expensive_top_k": 100,
+        "n_train": 1580,
+        "seed_rule": "diverse_potent",
+        "n_seeds": 100,
+        "seed_opts": {
+          "max_identity": 0.5,
+          "n_excluded": 0,
+          "min_net_charge": 1,
+          "max_cys_fraction": 0.15,
+          "max_cys_count": 1
+        },
+        "seed_filters": {
+          "n_train": 1580,
+          "removed": {
+            "noncanonical": 0,
+            "net_charge": 129,
+            "cys_fraction": 113,
+            "cys_count": 275
+          },
+          "fails": {
+            "noncanonical": 0,
+            "net_charge": 129,
+            "cys_fraction": 123,
+            "cys_count": 419
+          },
+          "min_net_charge": 1,
+          "max_cys_fraction": 0.15,
+          "max_cys_count": 1,
+          "eligible": 1063,
+          "eligible_length": {
+            "min": 5,
+            "median": 18.0,
+            "max": 50
+          },
+          "n_seeds": 100,
+          "seeds_length": {
+            "min": 6,
+            "median": 17.0,
+            "max": 50
+          }
+        },
+        "cheap_tools": [
+          "ProtParamTool"
+        ],
+        "expensive_tools": [],
+        "reviewers": [
+          "efficacy",
+          "safety"
+        ],
+        "agent_written_scorer": false,
+        "independent_check": false,
+        "pmic_convention": "negative log MIC, higher = more potent",
+        "stage_seconds": [
+          {
+            "loop": 1,
+            "generate_seeds_and_candidates": 453.6,
+            "round_all_stages": 2759.9
+          },
+          {
+            "loop": 2,
+            "generate_seeds_and_candidates": 436.4,
+            "round_all_stages": 2388.7
+          },
+          {
+            "loop": 3,
+            "generate_seeds_and_candidates": 493.9,
+            "round_all_stages": 2344.2
+          }
+        ],
+        "messages": [
+          "loop 1: seed filters on 1580 TRAIN peptides, applied in this order: removed 0 with non-canonical residues; net charge >= 1: removed 129; Cys fraction <= 0.15: removed 113; Cys count <= 1: removed 275; 1063 eligible (on their own, 129 fail the charge filter, 123 the Cys-fraction filter and 419 the Cys-count filter)",
+          "loop 1: length of the 1063 eligible seeds: min 5, median 18, max 50",
+          "loop 1: 100 seeds (0 winners of the previous loop, 100 from TRAIN by rule diverse_potent); seed length min 8, median 18, max 43",
+          "loop 1: 897 single + 103 double mutants = 1000 computational candidates (target 1000; dropped as known 3, as duplicate 0, as same composition as the seed 1); ESM2 scoring 4.5 s per seed; seed selection 2.4 s, candidate generation 451.1 s",
+          "loop 2: seed filters on 1580 TRAIN peptides, applied in this order: removed 0 with non-canonical residues; net charge >= 1: removed 129; Cys fraction <= 0.15: removed 113; Cys count <= 1: removed 275; 1063 eligible (on their own, 129 fail the charge filter, 123 the Cys-fraction filter and 419 the Cys-count filter)",
+          "loop 2: length of the 1063 eligible seeds: min 5, median 18, max 50",
+          "loop 2: 100 seeds (20 winners of the previous loop, 80 from TRAIN by rule diverse_potent); seed length min 6, median 19, max 48",
+          "loop 2: 881 single + 119 double mutants = 1000 computational candidates (target 1000; dropped as known 13, as duplicate 6, as same composition as the seed 3); ESM2 scoring 4.4 s per seed; seed selection 0.0 s, candidate generation 436.4 s",
+          "loop 3: seed filters on 1580 TRAIN peptides, applied in this order: removed 0 with non-canonical residues; net charge >= 1: removed 129; Cys fraction <= 0.15: removed 113; Cys count <= 1: removed 275; 1063 eligible (on their own, 129 fail the charge filter, 123 the Cys-fraction filter and 419 the Cys-count filter)",
+          "loop 3: length of the 1063 eligible seeds: min 5, median 18, max 50",
+          "loop 3: 100 seeds (20 winners of the previous loop, 80 from TRAIN by rule diverse_potent); seed length min 6, median 17, max 50",
+          "loop 3: 859 single + 141 double mutants = 1000 computational candidates (target 1000; dropped as known 20, as duplicate 21, as same composition as the seed 8); ESM2 scoring 4.9 s per seed; seed selection 0.0 s, candidate generation 493.9 s"
+        ]
+      },
+      "setup_seconds": {
+        "load_regressor": 0.2,
+        "load_generator": 81.8,
+        "template_structures": 126.6
+      }
+    }
+  }
+}

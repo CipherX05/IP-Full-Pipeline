@@ -1,0 +1,142 @@
+{
+  "batch": 4,
+  "size": 10,
+  "Sc": 0.178,
+  "parse_ok": true,
+  "responders": {
+    "EFF": 1,
+    "Safe": 1,
+    "DevStruct": 1,
+    "Orig": 1
+  },
+  "gamma": {
+    "EFF": 1.0,
+    "Safe": 1.0,
+    "DevStruct": 1.0,
+    "Orig": 1.0
+  },
+  "penalty_applied": false,
+  "components": {
+    "EFF": 0.18,
+    "Safe": -0.09925,
+    "DevStruct": 0.33725,
+    "Orig": 0.295
+  },
+  "reviewers": [
+    "Qwen",
+    "Gemini"
+  ],
+  "reviewers_failed": [
+    "Gemini"
+  ],
+  "area_chair_failed": true,
+  "prescore_ranks": [
+    50,
+    35,
+    8,
+    96,
+    28,
+    20,
+    82,
+    26,
+    63,
+    14
+  ],
+  "no_similarity": 10,
+  "review_repeats": 2,
+  "Sc_repeats": [
+    0.225,
+    0.131
+  ],
+  "seconds": 245.8,
+  "Sc_sd": 0.06646803743153547,
+  "sequences": [
+    "FIHFFKRLVKAILRGG",
+    "IWKKFFRIAQKV",
+    "GFGCNGPWSEDDLRCHSQCKSIKGYKGGYCAKGGFVCKC",
+    "KKLVAALLRARRIVCR",
+    "RKILPKILRLVK",
+    "GLFKKLHRAIKTGMK",
+    "GIWWKIGKAVKKIIKAGNN",
+    "KWALKKRSVRWIWKVWL",
+    "AEFCPKNQGPCALICRSGGGCSGSLRGTCHRPPARCPRL",
+    "RKRPPIRPGQRPLHPRL"
+  ],
+  "reviewer_outputs": {
+    "Qwen": "[EFF:][comment]high AMP likelihood and low MIC observed in X1, X3, X6; net charge is generally high across the batch[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.60)][Score_EFF: +0.470][notes] none\n[Safe:][comment]X3 and X9 show high toxicity risk; others are low to medium with no long R/K runs detected[Tags: (core=toxinpred, state=high, p=0.85) | (core=toxinpred, state=low, p=0.60)][Score_Safe: -0.320][notes] none\n[DevStruct:][comment]X3 and X9 are long; most pLDDT scores are medium to high; however, several peptides show high instability indices suggesting potential aggregation[Tags: (core=plddt, state=high, p=0.60) | (core=length_band, state=long, p=1.00) | (core=instability_index, state=high, p=0.85)][Score_DS: -0.258][notes] none\n[Orig:][comment]all FoldSeek similarities are unavailable; batch diversity is high with distinct sequences and low k-mer reuse rates[Tags: (core=batch_diversity, state=high, p=1.00) | (core=kmer_reuse, state=low, p=0.85)][Score_Orig: +0.512][notes] none",
+    "Gemini": "[EFF:][comment]This batch shows overall moderate MIC values, with no exceptionally potent peptides. While most candidates exhibit high positive net charge and reasonable AMP likelihood, hydrophobicity is often low, which could limit efficacy.[Tags: (core=net_charge, state=optimal, p=0.85) | (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=medium, p=0.60) | (core=hydrophobicity, state=low, p=0.60)][Score_EFF: +0.430][notes]none\n[Safe:][comment]Toxicity prediction is split, with half the candidates showing high toxicity signals. While hydrophobicity is generally low, the high cationic nature across the batch indicates potential for non-specific membrane interaction and toxicity. R/K run lengths are typically medium.[Tags: (core=toxinpred, state=medium, p=0.85) | (core=over_cationic_level, state=high, p=0.60) | (core=hydrophobicity_safety, state=low, p=0.85) | (core=rk_run_length, state=medium, p=0.85)][Score_Safe: -0.137][notes]none\n[DevStruct:][comment]pLDDT scores are mostly acceptable, but X9 shows very low structural confidence. Instability index is mixed across the batch. While many peptides have optimal lengths and good solubility signals, the presence of high cysteine complexity in some and moderate aggregation risk in others are developability concerns.[Tags: (core=solubility_proxy, state=good, p=0.85) | (core=length_band, state=optimal, p=0.85) | (core=plddt, state=medium, p=0.85) | (core=instability_index, state=medium, p=0.85)][Score_DS: +0.637][notes]none\n[Orig:][comment]FoldSeek similarity to templates is unavailable for all candidates. However, within-batch diversity appears high, and k-mer reuse is likely low. Some peptides exhibit repetitive or low-complexity segments, suggesting a mixed low-complexity content for the batch.[Tags: (core=batch_diversity, state=high, p=0.85) | (core=kmer_reuse, state=low, p=0.85) | (core=low_complexity_content, state=medium, p=0.60)][Score_Orig: +0.468][notes]sim_score not available for any peptide."
+  },
+  "area_chair_raw": "GenAI did not provide a comment",
+  "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.225]\n",
+  "meta_comments": "GenAI did not provide a comment",
+  "repeats": [
+    {
+      "repeat": 1,
+      "Sc": 0.225,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 2,
+        "Safe": 2,
+        "DevStruct": 2,
+        "Orig": 2
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": 0.44999999999999996,
+        "Safe": -0.2285,
+        "DevStruct": 0.1895,
+        "Orig": 0.49
+      },
+      "reviewers_failed": [],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]high AMP likelihood and low MIC observed in X1, X3, X6; net charge is generally high across the batch[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.60)][Score_EFF: +0.470][notes] none\n[Safe:][comment]X3 and X9 show high toxicity risk; others are low to medium with no long R/K runs detected[Tags: (core=toxinpred, state=high, p=0.85) | (core=toxinpred, state=low, p=0.60)][Score_Safe: -0.320][notes] none\n[DevStruct:][comment]X3 and X9 are long; most pLDDT scores are medium to high; however, several peptides show high instability indices suggesting potential aggregation[Tags: (core=plddt, state=high, p=0.60) | (core=length_band, state=long, p=1.00) | (core=instability_index, state=high, p=0.85)][Score_DS: -0.258][notes] none\n[Orig:][comment]all FoldSeek similarities are unavailable; batch diversity is high with distinct sequences and low k-mer reuse rates[Tags: (core=batch_diversity, state=high, p=1.00) | (core=kmer_reuse, state=low, p=0.85)][Score_Orig: +0.512][notes] none",
+        "Gemini": "[EFF:][comment]This batch shows overall moderate MIC values, with no exceptionally potent peptides. While most candidates exhibit high positive net charge and reasonable AMP likelihood, hydrophobicity is often low, which could limit efficacy.[Tags: (core=net_charge, state=optimal, p=0.85) | (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=medium, p=0.60) | (core=hydrophobicity, state=low, p=0.60)][Score_EFF: +0.430][notes]none\n[Safe:][comment]Toxicity prediction is split, with half the candidates showing high toxicity signals. While hydrophobicity is generally low, the high cationic nature across the batch indicates potential for non-specific membrane interaction and toxicity. R/K run lengths are typically medium.[Tags: (core=toxinpred, state=medium, p=0.85) | (core=over_cationic_level, state=high, p=0.60) | (core=hydrophobicity_safety, state=low, p=0.85) | (core=rk_run_length, state=medium, p=0.85)][Score_Safe: -0.137][notes]none\n[DevStruct:][comment]pLDDT scores are mostly acceptable, but X9 shows very low structural confidence. Instability index is mixed across the batch. While many peptides have optimal lengths and good solubility signals, the presence of high cysteine complexity in some and moderate aggregation risk in others are developability concerns.[Tags: (core=solubility_proxy, state=good, p=0.85) | (core=length_band, state=optimal, p=0.85) | (core=plddt, state=medium, p=0.85) | (core=instability_index, state=medium, p=0.85)][Score_DS: +0.637][notes]none\n[Orig:][comment]FoldSeek similarity to templates is unavailable for all candidates. However, within-batch diversity appears high, and k-mer reuse is likely low. Some peptides exhibit repetitive or low-complexity segments, suggesting a mixed low-complexity content for the batch.[Tags: (core=batch_diversity, state=high, p=0.85) | (core=kmer_reuse, state=low, p=0.85) | (core=low_complexity_content, state=medium, p=0.60)][Score_Orig: +0.468][notes]sim_score not available for any peptide."
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.225]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    },
+    {
+      "repeat": 2,
+      "Sc": 0.131,
+      "parse_ok": true,
+      "responders": {
+        "EFF": 1,
+        "Safe": 1,
+        "DevStruct": 1,
+        "Orig": 1
+      },
+      "gamma": {
+        "EFF": 1.0,
+        "Safe": 1.0,
+        "DevStruct": 1.0,
+        "Orig": 1.0
+      },
+      "penalty_applied": false,
+      "components": {
+        "EFF": -0.09,
+        "Safe": 0.03,
+        "DevStruct": 0.485,
+        "Orig": 0.1
+      },
+      "reviewers_failed": [
+        "Gemini"
+      ],
+      "area_chair_failed": true,
+      "reviewer_outputs": {
+        "Qwen": "[EFF:][comment]X1 and X10 show strong AMP likelihood with low MIC values; X4 and X8 exhibit poor efficacy with high MICs[Tags: (core=amp_likelihood, state=high, p=0.85) | (core=mic_band, state=low, p=0.60) | (core=mic_band, state=high, p=1.00)][Score_EFF: -0.090][notes] none\n[Safe:][comment]X9 and X7 show high toxicity scores; most others have low toxicity with no aromatic enrichment issues[Tags: (core=toxinpred, state=low, p=0.85) | (core=toxinpred, state=high, p=0.60)][Score_Safe: +0.030][notes] none\n[DevStruct:][comment]pLDDT scores are generally high for most sequences; X3 and X9 show slightly lower confidence but still acceptable[Tags: (core=plddt, state=high, p=1.00) | (core=plddt, state=medium, p=0.85)][Score_DS: +0.485][notes] none\n[Orig:][comment]All candidates have FoldSeek similarity unavailable; within-batch diversity is medium with no obvious low-complexity segments[Tags: (core=batch_diversity, state=medium, p=1.00)][Score_Orig: +0.100][notes] none",
+        "Gemini": "GenAI did not provide a comment"
+      },
+      "area_chair_raw": "GenAI did not provide a comment",
+      "area_chair_formatted": "GenAI did not provide a comment\n[MetaScore: +0.131]\n",
+      "meta_comments": "GenAI did not provide a comment"
+    }
+  ]
+}

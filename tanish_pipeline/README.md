@@ -173,6 +173,14 @@ Python 3.11, torch 2.6.0+cu124, `torch.load(weights_only=False)` loaded all 40 p
   peptides, random split); its values are compressed (sd 0.22 against 0.97) and about one log unit less potent than the labels. APEX is therefore a weak checker for this data set. It was **not** used to select anything; the candidates were
   selected with our regressor. APEX's training data include DBAASP (one of our 14 sources); no sanity measure here supports a claim that V1, V2 or random works.
 
+## Three loops of V1 and V2 (run 2 Nov 2026)
+`scripts/run_three_loops.py --out-root runs/v1_v2_3loops` makes one tiny real Gemini call (preflight; any failure stops everything, nothing falls back to a Qwen-only set-up), then runs `run_loop.py --macamp` for V1 and V2, 3 loops each, one after the other, with
+`progress.json` / `progress.md` (per loop: batches done, Gemini calls and failures; a loop with more than 20% failed Gemini calls is marked and the run continues). `scripts/summarize_three_loops.py --root runs/v1_v2_3loops` writes the report
+(`report/report.md`): the 20 kept computational candidates after loop 3 per version (lineage, charge, pmic_pred, Sa, Sb, ToxinPred 3 ML and Hybrid score, tox_flag, nearest-TRAIN identity, pLDDT, Sc with its two repeats, r, APEX PRIMARY as a sanity column),
+per-loop summaries and a combined table. **What happened (details in `runs/v1_v2_3loops/NOTES.md` and CLAUDE.md):** the preflight passed but the Gemini quota ended after about 20 requests, so all six loops are marked (23 to 40 of 40 Gemini calls failed) and the review was Qwen-only;
+in V1 loop 3 Qwen answered in free text for all 20 reviews, so that loop was ranked by G = sqrt(Sa) x sqrt(Sb) alone; the V2 kept set collapsed onto one TRAIN root seed; ToxinPred 3 ML scores of all 40 final kept peptides are >= 0.62 (tox_flag False rests on a -0.5 term of the Hybrid score).
+The regressor is the selection tool and is least reliable far from TRAIN; APEX shows no rank agreement with our TEST labels (Spearman 0.015); there is no wet-lab validation. Nothing about activity is claimed.
+
 ## MAC-AMP port (module 1, module 2, Stage-0 ranking)
 `ampdesign/macamp_port/` holds the upstream code that is needed (each file says which upstream file and function it comes from and what was
 changed); `ampdesign/macamp_round.py` chains it. The generators and the agent-written scorer are untouched and parked; `review_simple.py` is
