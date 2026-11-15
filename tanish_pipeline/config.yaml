@@ -1,11 +1,23 @@
 # Our pipeline (not MAC-AMP's). Items marked OPEN are decisions still to be made; values shown are placeholders.
 data:
-  train_csv: data/train.csv        # columns: sequence, pMIC   (1,580 peptides; pMIC = negative log MIC, HIGHER = MORE POTENT)
-  test_csv: data/test.csv          # 395 peptides; used only for the regressor report, never for generation or selection
-  seq_col: sequence
+  # THE FINAL DATASET (given by Tanish on 15 Nov 2026, folder pMIC_split_Model_Datasets): 3,068 TRAIN / 767 TEST (3,835 peptides),
+  # lengths 5-50 (median 20), pMIC -1.89 to 3.00, no duplicates, no non-canonical residues, no TRAIN/TEST overlap, split exactly 80/20.
+  # It REPLACES the earlier 1,580 / 395 split in IP/tool/Dataset. It is not a superset of it: 411 of those 1,975 peptides are gone,
+  # 2,271 are new, and 331 of the 1,564 shared peptides have a pMIC that moved by more than 0.05 (up to 1.05). The suspect low tail is
+  # gone: no label is below -3 (the old set had 52, incl. the -6.85 unit typo). Everything trained on the old split is invalid here,
+  # because 256 of the 767 new TEST peptides (33.4%) were in the old TRAIN set.
+  train_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TRAIN.csv
+  test_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TEST.csv
+  seq_col: Sequence                # the final CSVs use "Sequence" (the old placeholder files used "sequence")
   y_col: pMIC
 
 regressor:
+  # Retrained on the FINAL dataset on 15 Nov 2026 (configs/pmic_split_paac_soc_etr.yaml, the recorded recipe PAAC + Length + SOC + Extra Trees):
+  # CV R2 0.3945 / test R2 0.4637 (PCC 0.6315 / 0.6810, RMSE 0.4782 / 0.4554), gap 0.0692, so by Saloni's rule (|train - test| <= 0.02) this
+  # recipe DOES NOT QUALIFY on the new data; on the old split it did (0.5164 / 0.5143, gap 0.0021). Which featurizer/model feeds the loop is
+  # therefore OPEN again and is Tanish's decision: nothing was re-tuned after seeing these numbers.
+  # The three keys BELOW are still the placeholder defaults (they are not the retrained model): scripts/run_three_loops.py overrides them with
+  # the Pfeature recipe and models/pmic_split_paac_soc_etr.joblib, and configs/pmic_split_paac_soc_etr.yaml is what retrains it.
   featurizer: composition          # composition | esm2 | prot_bert | custom
   custom: ""                       # for featurizer: custom, "module:factory" (e.g. my_features:make_featurizer); the factory takes no
                                    # arguments and returns a function list[str] -> 2-D array (your Pfeature / Ankh / ESM3 extraction)

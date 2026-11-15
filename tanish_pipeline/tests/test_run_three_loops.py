@@ -93,7 +93,9 @@ def test_build_config_overrides_only_the_run_settings(tmp_path):
     assert cfg["macamp"]["review_repeats"] == 2 and cfg["macamp"]["tox_filter"] is False and cfg["macamp"]["batch_shuffle_seed"] == 42 and cfg["macamp"]["rescore_reviewer_scores"] is True
     assert cfg["macamp"]["gemini_model"] == "gemini-x" and cfg["macamp"]["experiment"] == "qwen_gemini_reviewers_gemini_ac" and cfg["macamp"]["env"]["TOXINPRED3_CMD"].endswith("toxinpred3.exe")
     assert cfg["vae"] == base["vae"] and cfg["esm2"] == base["esm2"]                                          # generators untouched
-    assert cfg["regressor"]["path"].endswith("repro_paac_soc_etr.joblib") and cfg["data"]["seq_col"] == "Sequence"
+    # the FINAL dataset and the regressor retrained on it (15 Nov 2026); the old model was trained on the old split and would be contaminated
+    assert cfg["regressor"]["path"].endswith("pmic_split_paac_soc_etr.joblib") and cfg["data"]["seq_col"] == "Sequence"
+    assert "pMIC_split_Model_Datasets" in cfg["data"]["train_csv"] and "pMIC_split_Model_Datasets" in cfg["data"]["test_csv"]
 
 
 def test_a_failed_preflight_stops_with_exit_code_2_and_starts_no_loop(tmp_path, monkeypatch):

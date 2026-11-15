@@ -1,0 +1,19 @@
+# The FINAL dataset (pMIC_split_Model_Datasets, given by Tanish on 15 Nov 2026): 3,068 TRAIN / 767 TEST.
+# Same regressor recipe as the recorded row: PAAC + Length + SOC (24 columns, in that order) + Extra Trees (100 trees).
+# `configs/repro_paac_soc_etr.yaml` is kept unchanged: it reproduces the OLD 1,580 / 395 split and its recorded scores.
+#
+# From the tanish_pipeline folder (PowerShell):
+#   $env:PFEATURE_PARENT = "C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\tool"
+#   python scripts/train_regressor.py --config configs/pmic_split_paac_soc_etr.yaml
+data:
+  train_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TRAIN.csv
+  test_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TEST.csv
+  seq_col: Sequence
+  y_col: pMIC
+regressor:
+  featurizer: custom
+  custom: "pfeature_features:make_paac_length_soc"
+  estimator: ETR
+  path: models/pmic_split_paac_soc_etr.joblib
+esm2:
+  model: facebook/esm2_t33_650M_UR50D

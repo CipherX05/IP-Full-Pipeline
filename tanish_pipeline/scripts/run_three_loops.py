@@ -21,9 +21,14 @@ from ampdesign.review_quality import reply_status
 FAIL_LIMIT = 0.20
 STOP_EXIT_CODE, STOP_FILE = 3, "STOPPED_review_quality.json"        # = scripts/run_loop.py
 N_LOOPS = 3
-REGRESSOR = r"C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\runs\v2_vs_random\models\repro_paac_soc_etr.joblib"
-DATA = {"train_csv": "C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TRAIN.csv",
-        "test_csv": "C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/tool/Dataset/Extracellular_Natural_TEST.csv", "seq_col": "Sequence", "y_col": "pMIC"}
+# FINAL dataset (pMIC_split_Model_Datasets, given by Tanish on 15 Nov 2026: 3,068 TRAIN / 767 TEST) and the regressor retrained on it
+
+# (configs/pmic_split_paac_soc_etr.yaml, same recipe: PAAC + Length + SOC + Extra Trees). The earlier model
+# (runs/v2_vs_random/models/repro_paac_soc_etr.joblib) was trained on the OLD 1,580 / 395 split and must NOT be used with this one:
+# 256 of the 767 new TEST peptides (33.4%) were in the old TRAIN set, so its test score would be contaminated.
+REGRESSOR = r"C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\models\pmic_split_paac_soc_etr.joblib"
+DATA = {"train_csv": "C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TRAIN.csv",
+        "test_csv": "C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TEST.csv", "seq_col": "Sequence", "y_col": "pMIC"}
 TOOL_ENV = {"AMPTOOLS_PYTHON": r"C:\Users\tanis\tools\venv_amp_tools\Scripts\python.exe", "TOXINPRED3_CMD": r"C:\Users\tanis\tools\venv_amp_tools\Scripts\toxinpred3.exe",
             "AMP_TOOLS_PATH": r"C:\Users\tanis\tools\shims", "PFEATURE_PARENT": r"C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\tool"}
 

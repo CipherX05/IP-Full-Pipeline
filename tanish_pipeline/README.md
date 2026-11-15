@@ -17,9 +17,15 @@ All generated sequences are **computational candidates**: nothing has been synth
 ## Setup
 - **Python 3.11** (developed and tested on 3.11.9, Windows 11). `pip install -r requirements.txt` is enough for the tests, V1 (`train_vae.py`), `train_regressor.py` with the
   default `composition` featurizer, and everything that does not use an external tool. `requirements-lock.txt` has the exact versions of a run in which the full test suite passed.
-- **The dataset is not in the repository.** `config.yaml` points to `data/train.csv` and `data/test.csv` (relative to this folder; columns `sequence`, `pMIC`; the project's
-  files are the 1,580 / 395 `Extracellular_Natural` split). `python scripts/make_split.py --all data/all.csv --out data` makes them from one file. The per-run configs under `runs/`
-  keep the author's absolute paths (`seq_col: Sequence`): edit them before reusing one.
+- **The dataset is not in the repository.** The FINAL dataset (given 15 Nov 2026) is the folder `pMIC_split_Model_Datasets` next to this one:
+  `Extracellular_Natural_TRAIN.csv` (3,068 rows) and `_TEST.csv` (767 rows), columns `Sequence,pMIC`, lengths 5-50, pMIC -1.89 to 3.00, no duplicates,
+  no non-canonical residues, no TRAIN/TEST overlap, split exactly 80/20. `config.yaml`, `configs/pmic_split_paac_soc_etr.yaml` and
+  `scripts/run_three_loops.py` point at it by absolute path; change those three if the folder moves. It REPLACED the earlier 1,580 / 395 split, which is
+  not a subset of it (411 peptides gone, 2,271 new, 331 shared labels moved by more than 0.05) and whose suspect sub -3 labels are gone.
+  **Models fitted on the old split must not be used with this one:** 256 of the 767 new TEST peptides (33.4%) were in the old TRAIN set. The regressor was
+  retrained (`models/pmic_split_paac_soc_etr.joblib`); the V1 VAE checkpoints under `runs/` were NOT, so V1 needs retraining before it is run again.
+  `python scripts/make_split.py --all data/all.csv --out data` makes a split from one file. The per-run configs under `runs/` keep the absolute paths of the
+  run they belong to (the old split): they are records, not templates.
 - **Optional external tools** (set as environment variables, never in a file; a missing tool is reported by the script, it does not break the others):
 
 | Tool | What it is used for | Setup |
@@ -173,7 +179,16 @@ Python 3.11, torch 2.6.0+cu124, `torch.load(weights_only=False)` loaded all 40 p
   peptides, random split); its values are compressed (sd 0.22 against 0.97) and about one log unit less potent than the labels. APEX is therefore a weak checker for this data set. It was **not** used to select anything; the candidates were
   selected with our regressor. APEX's training data include DBAASP (one of our 14 sources); no sanity measure here supports a claim that V1, V2 or random works.
 
-## Three loops of V1 and V2 (run 2 Nov 2026)
+## The final dataset and the regressor on it (15 Nov 2026)
+The regressor was retrained with the RECORDED recipe unchanged (Pfeature PAAC + Length + SOC, Extra Trees 100 trees, random 80/20, pooled 5-fold CV, test scored once):
+`python scripts/train_regressor.py --config configs/pmic_split_paac_soc_etr.yaml` (needs `PFEATURE_PARENT`). Result on 3,068 / 767: **CV R2 0.3945 (PCC 0.6315, RMSE 0.4782) and
+test R2 0.4637 (PCC 0.6810, RMSE 0.4554), gap 0.0692 - so it does NOT qualify** under the project rule |train - test| R2 <= 0.02 (on the old split the same recipe gave
+0.5164 / 0.5143, gap 0.0021). Test R2 above CV R2, and a lower RMSE with a lower R2, are what the narrower label range does: the old set's -6.85 tail inflated the variance the
+model was scored against. Nothing was re-tuned after seeing this, and the feature-combination search behind the recipe has not been repeated on the new data: which regressor
+feeds the loop is open again. `configs/repro_paac_soc_etr.yaml` is kept unchanged so the historical row on the old split can still be reproduced.
+**Not done on the final dataset:** no loop, no V1 retraining or latent sweep, no APEX re-run, no overlap counts, no reliability-by-identity bins. Every run reported below used the OLD split.
+
+## Three loops of V1 and V2 (run 2 Nov 2026, OLD 1,580 / 395 split)
 `scripts/run_three_loops.py --out-root runs/v1_v2_3loops` makes one tiny real Gemini call (preflight; any failure stops everything, nothing falls back to a Qwen-only set-up), then runs `run_loop.py --macamp` for V1 and V2, 3 loops each, one after the other, with
 `progress.json` / `progress.md` (per loop: batches done, Gemini calls and failures; a loop with more than 20% failed Gemini calls is marked and the run continues). `scripts/summarize_three_loops.py --root runs/v1_v2_3loops` writes the report
 (`report/report.md`): the 20 kept computational candidates after loop 3 per version (lineage, charge, pmic_pred, Sa, Sb, ToxinPred 3 ML and Hybrid score, tox_flag, nearest-TRAIN identity, pLDDT, Sc with its two repeats, r, APEX PRIMARY as a sanity column),
