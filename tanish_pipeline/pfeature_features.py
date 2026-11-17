@@ -131,3 +131,17 @@ def make_featurizer(descriptors: Sequence[str]) -> PfeatureFeaturizer:
 def make_paac_length_soc() -> PfeatureFeaturizer:
     """PAAC (lambda 1, w 0.05) + Length + SOC (lag 1), in that column order: reproduces the recorded 'PAAC,SOC' Extra Trees row."""
     return PfeatureFeaturizer(("paac", "length", "soc"))
+
+
+# Saloni's instruction (17 Nov 2026): "use all the features not just PAAC and SOC (compositional features, except TPC and ALLCOMP)".
+# ALL_COMPOSITION is tool.ipynb's `base_features` list, verbatim and in its order: the 17 whole-sequence composition descriptors his
+# feature-combination search used, plus `length` where he put it. It already excludes TPC and ALLCOMP (his search never used either), and
+# the binary-profile functions (aab/aib/atb/btb/dpb/pcb) and aai / acr, which are not in his list. The ORDER is his, and it matters:
+# Extra Trees draws its random splits by column index.
+ALL_COMPOSITION = ("aac", "apaac", "ctd", "dpc", "paac", "pcp", "qos", "rri", "sep", "spc", "ser", "length",
+                   "atc", "btc", "pri", "ddr", "ctc", "soc")
+
+
+def make_all_composition() -> PfeatureFeaturizer:
+    """All 17 composition descriptors + Length, in tool.ipynb's `base_features` order (TPC and ALLCOMP excluded, as instructed)."""
+    return PfeatureFeaturizer(ALL_COMPOSITION)

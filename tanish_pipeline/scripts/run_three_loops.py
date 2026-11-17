@@ -26,7 +26,10 @@ N_LOOPS = 3
 # (configs/pmic_split_paac_soc_etr.yaml, same recipe: PAAC + Length + SOC + Extra Trees). The earlier model
 # (runs/v2_vs_random/models/repro_paac_soc_etr.joblib) was trained on the OLD 1,580 / 395 split and must NOT be used with this one:
 # 256 of the 767 new TEST peptides (33.4%) were in the old TRAIN set, so its test score would be contaminated.
-REGRESSOR = r"C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\models\pmic_split_paac_soc_etr.joblib"
+# Saloni, 17 Nov 2026: use ALL the compositional features, not just PAAC and SOC (TPC and ALLCOMP excluded).
+# configs/pmic_split_all_composition_etr.yaml: the 17 descriptors of tool.ipynb's base_features + Length, 1,190 columns.
+# It does NOT qualify either (gap 0.0691 against the 0.02 rule); it is used because it is the instructed feature set.
+REGRESSOR = r"C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\Full Pipeline\tanish_pipeline\models\pmic_split_all_composition_etr.joblib"
 DATA = {"train_csv": "C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TRAIN.csv",
         "test_csv": "C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TEST.csv", "seq_col": "Sequence", "y_col": "pMIC"}
 TOOL_ENV = {"AMPTOOLS_PYTHON": r"C:\Users\tanis\tools\venv_amp_tools\Scripts\python.exe", "TOXINPRED3_CMD": r"C:\Users\tanis\tools\venv_amp_tools\Scripts\toxinpred3.exe",
@@ -36,7 +39,7 @@ TOOL_ENV = {"AMPTOOLS_PYTHON": r"C:\Users\tanis\tools\venv_amp_tools\Scripts\pyt
 def build_config(base_path: str, out_root: str) -> dict:
     cfg = load_config(base_path)
     cfg["data"] = dict(DATA)
-    cfg["regressor"] = {"featurizer": "custom", "custom": "pfeature_features:make_paac_length_soc", "estimator": "ETR", "path": REGRESSOR}
+    cfg["regressor"] = {"featurizer": "custom", "custom": "pfeature_features:make_all_composition", "estimator": "ETR", "path": REGRESSOR}
     cfg["loop"].update({"n_loops": N_LOOPS, "n_candidates": 1000, "n_keep": 20, "expensive_top_k": 100, "review_batch_size": 10, "finalist_check": "",
                         "out_dir": os.path.abspath(os.path.join(out_root, "arms"))})
     cfg["macamp"].update({"review_repeats": 2, "tox_filter": False, "batch_shuffle_seed": 42, "rescore_reviewer_scores": True})

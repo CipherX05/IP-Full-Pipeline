@@ -1,0 +1,25 @@
+# Saloni's instruction (17 Nov 2026, via Tanish): "new dataset is the final dataset. use all the features not just PAAC and SOC
+# (compositional features, except TPC and ALLCOMP)".
+#
+# Features: ALL 17 whole-sequence composition descriptors of tool.ipynb's `base_features` + Length, in HIS order
+# (aac, apaac, ctd, dpc, paac, pcp, qos, rri, sep, spc, ser, length, atc, btc, pri, ddr, ctc, soc) = 1,190 columns.
+# TPC and ALLCOMP are excluded, as instructed; his own search never used them, nor aai / acr, nor the binary-profile descriptors.
+# Methodology is his combination search, unchanged: plain concatenation in that order -> Extra Trees (100 trees), random 80/20,
+# pooled 5-fold CV inside TRAIN, test scored once. (His separate single-feature engine adds VarianceThreshold + SelectKBest(k=100)
+# above 150 columns; the combination search that produced the recorded rows does NOT, so it is not applied here.)
+#
+# From the tanish_pipeline folder (PowerShell):
+#   $env:PFEATURE_PARENT = "C:\Users\tanis\OneDrive\Documents\Summer Sem 3\IP\tool"
+#   python scripts/train_regressor.py --config configs/pmic_split_all_composition_etr.yaml
+data:
+  train_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TRAIN.csv
+  test_csv: C:/Users/tanis/OneDrive/Documents/Summer Sem 3/IP/Full Pipeline/pMIC_split_Model_Datasets/Extracellular_Natural_TEST.csv
+  seq_col: Sequence
+  y_col: pMIC
+regressor:
+  featurizer: custom
+  custom: "pfeature_features:make_all_composition"
+  estimator: ETR
+  path: models/pmic_split_all_composition_etr.joblib
+esm2:
+  model: facebook/esm2_t33_650M_UR50D

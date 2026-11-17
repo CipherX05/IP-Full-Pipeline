@@ -94,7 +94,8 @@ def test_build_config_overrides_only_the_run_settings(tmp_path):
     assert cfg["macamp"]["gemini_model"] == "gemini-x" and cfg["macamp"]["experiment"] == "qwen_gemini_reviewers_gemini_ac" and cfg["macamp"]["env"]["TOXINPRED3_CMD"].endswith("toxinpred3.exe")
     assert cfg["vae"] == base["vae"] and cfg["esm2"] == base["esm2"]                                          # generators untouched
     # the FINAL dataset and the regressor retrained on it (15 Nov 2026); the old model was trained on the old split and would be contaminated
-    assert cfg["regressor"]["path"].endswith("pmic_split_paac_soc_etr.joblib") and cfg["data"]["seq_col"] == "Sequence"
+    assert cfg["regressor"]["path"].endswith("pmic_split_all_composition_etr.joblib") and cfg["data"]["seq_col"] == "Sequence"
+    assert cfg["regressor"]["custom"] == "pfeature_features:make_all_composition"      # Saloni, 17 Nov 2026: all compositional features
     assert "pMIC_split_Model_Datasets" in cfg["data"]["train_csv"] and "pMIC_split_Model_Datasets" in cfg["data"]["test_csv"]
 
 
