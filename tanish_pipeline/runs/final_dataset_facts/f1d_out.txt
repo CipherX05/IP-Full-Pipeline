@@ -1,0 +1,25 @@
+1,190 columns by module (his names), in column order:
+  aac       20   AAC_A .. AAC_Y
+  apaac     23   APAAC1_A .. APAAC1_SC_lam1
+  ctd      189   CeTD_HB1 .. CeTD_100_p_SA3
+  dpc      400   DPC1_AA .. DPC1_YY
+  paac      21   PAAC1_A .. PAAC1_lam1
+  pcp       30   PCP_PC .. PCP_Z5
+  qos       42   QSO1_SC_A .. QSO1_G1
+  rri       20   RRI_A .. RRI_Y
+  sep        1   SEP .. SEP
+  spc       25   SEP_PC .. SEP_LR
+  ser       20   SER_A .. SER_Y
+  length     1   Length .. Length
+  atc        5   ATC_C .. ATC_S
+  btc        4   BTC_T .. BTC_D
+  pri       24   PRI_PC .. PRI_SM
+  ddr       20   DDR_A .. DDR_Y
+  ctc      343   CTC_111 .. CTC_777
+  soc        2   SOC1_SC1 .. SOC1_G1
+total 1190 | unique names 1190
+PAAC present: True
+SOC present: True
+Length present: True
+TPC present: False
+ALLCOMP present: False

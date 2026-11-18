@@ -1,0 +1,14 @@
+  fold 1: R2 0.3877
+  fold 2: R2 0.1717
+  fold 3: R2 0.3606
+  fold 4: R2 0.4711
+  fold 5: R2 0.4014
+
+SelectKBest(f_regression, k=100) + ETR(100), 5-fold CV on the 1,190 columns, selector fitted inside each fold:
+  per-fold R2 [0.3877, 0.1717, 0.3606, 0.4711, 0.4014]
+  per-fold R2 mean 0.3585  sd 0.1121   |  pooled out-of-fold R2 0.3700  PCC 0.6132  RMSE 0.4878  MAE 0.3564
+  1,190-column model (Part 1c, same folds): per-fold R2 mean 0.3900  sd 0.1216  |  pooled R2 0.4018  PCC 0.6354  RMSE 0.4753
+  difference in per-fold mean R2: -0.0315   threshold (the 1,190 model's fold sd): 0.1216   -> rule says: do NOT score the test set
+  columns chosen in all 5 folds: 85 of 100; in at least one fold: 114
+  mean number of selected columns per module over the folds: {np.str_('ctd'): 74.8, np.str_('dpc'): 2.4, np.str_('pcp'): 2.6, np.str_('qos'): 5.0, np.str_('rri'): 1.0, np.str_('length'): 1.0, np.str_('atc'): 0.4, np.str_('btc'): 4.0, np.str_('pri'): 2.8, np.str_('ddr'): 3.8, np.str_('ctc'): 2.2}
+saved f2_results.json

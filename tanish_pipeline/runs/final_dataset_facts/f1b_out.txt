@@ -1,0 +1,17 @@
+
+=== NEW split: 767 TEST peptides vs 3068 TRAIN (11 s) ===
+median 0.833  mean 0.719  min 0.143  max 0.977   exact copies (identity 1.0): 0
+   < 0.4       n  129  (16.8%)
+   0.4 to 0.6  n   93  (12.1%)
+   0.6 to 0.8  n  116  (15.1%)
+   >= 0.8      n  429  (55.9%)
+
+=== OLD split (same function): 395 TEST peptides vs 1580 TRAIN (10 s) ===
+median 0.775  mean 0.671  min 0.125  max 0.976   exact copies (identity 1.0): 0
+   < 0.4       n   95  (24.1%)
+   0.4 to 0.6  n   44  (11.1%)
+   0.6 to 0.8  n   65  (16.5%)
+   >= 0.8      n  191  (48.4%)
+
+recorded for the OLD TEST file in CLAUDE.md (29 Oct 2026): median 0.775; < 0.4 n 95, 0.4-0.6 n 44, 0.6-0.8 n 65, >= 0.8 n 191
+the 0.667 quoted in the request is the median of natural held-out 10% of OLD TRAIN against the other 90% (a different quantity).

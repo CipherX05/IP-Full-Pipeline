@@ -1,0 +1,21 @@
+
+######## PAAC+Length+SOC (24)
+   5-fold: pooled out-of-fold R2 0.3945  PCC 0.6315  RMSE 0.4782 | per-fold R2 mean 0.3835 sd 0.1156 (min 0.201, max 0.487)
+  10-fold: pooled out-of-fold R2 0.4042  PCC 0.6392  RMSE 0.4744 | per-fold R2 mean 0.3927 sd 0.1146 (min 0.211, max 0.523)
+  20-fold: pooled out-of-fold R2 0.4094  PCC 0.6428  RMSE 0.4723 | per-fold R2 mean 0.3901 sd 0.1377 (min 0.111, max 0.619)
+  TEST (saved model): R2 0.4637  PCC 0.6810  RMSE 0.4554  MAE 0.3299   [recorded R2 0.4637]
+  TEST R2 bootstrap 95% CI (1,000 resamples of the 767 test rows, no refit): 0.3777 to 0.5408  (boot mean 0.4593, sd 0.0422)
+
+######## all composition (1190)
+   5-fold: pooled out-of-fold R2 0.4018  PCC 0.6354  RMSE 0.4753 | per-fold R2 mean 0.3900 sd 0.1216 (min 0.187, max 0.497)
+  10-fold: pooled out-of-fold R2 0.4100  PCC 0.6420  RMSE 0.4721 | per-fold R2 mean 0.3959 sd 0.1248 (min 0.181, max 0.520)
+  20-fold: pooled out-of-fold R2 0.4156  PCC 0.6461  RMSE 0.4698 | per-fold R2 mean 0.3939 sd 0.1242 (min 0.194, max 0.622)
+  TEST (saved model): R2 0.4709  PCC 0.6958  RMSE 0.4523  MAE 0.3408   [recorded R2 0.4709]
+  TEST R2 bootstrap 95% CI (1,000 resamples of the 767 test rows, no refit): 0.4010 to 0.5319  (boot mean 0.4673, sd 0.0329)
+  by nearest-TRAIN identity bin (TEST):
+     < 0.4       n  129  R2  0.2346  PCC 0.5099  RMSE 0.5727  (label sd in bin 0.657)
+     0.4 to 0.6  n   93  R2  0.1352  PCC 0.3960  RMSE 0.4727  (label sd in bin 0.511)
+     0.6 to 0.8  n  116  R2  0.4603  PCC 0.7152  RMSE 0.4319  (label sd in bin 0.591)
+     >= 0.8      n  429  R2  0.5897  PCC 0.7745  RMSE 0.4101  (label sd in bin 0.641)
+
+saved f1c_results.json

@@ -46,3 +46,8 @@ trained_all_model_*
 best_key_list
 aaindex1.csv
 Predicted_MICs.csv
+
+# ---- the FINAL dataset (pMIC_split_Model_Datasets, given by Tanish 15 Nov 2026) and the feature matrices exported from it.
+# The dataset is not in the repository by decision; the exported feature CSVs carry its sequences and labels, so they stay out too.
+/pMIC_split_Model_Datasets/
+/tanish_pipeline/runs/features_pmic_split/

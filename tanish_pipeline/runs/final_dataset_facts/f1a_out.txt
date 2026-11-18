@@ -1,0 +1,26 @@
+new TEST (n=767):  in old TRAIN 256 (33.4%) | in old TEST 58 (7.6%) | in neither 453 (59.1%)
+new TRAIN (n=3068):  in old TRAIN 997 (32.5%) | in old TEST 253 (8.2%) | in neither 1818 (59.3%)
+
+old peptides present in the new files: 1564 of 1975
+|new - old| : median 0.0035, max 1.0467
+   differ by more than 1e-09: 1510
+   differ by more than 0.01: 539
+   differ by more than 0.05: 331
+   differ by more than 0.1: 225
+   differ by more than 0.5: 36
+   differ by more than 1: 2
+signed: mean +0.0519; new higher (more potent) in 979, lower in 531
+
+36 peptides differ by more than 0.5. Examples (old -> new, delta, length, side in new data):
+    -1.840 -> -0.7933  (+1.047)  len 13  TRAIN  FLGVLFKVLSKLL
+    -1.070 -> -0.0350  (+1.035)  len 44  TRAIN  RGTCIDLGSRLYCKLIRRRGMCRSRSHRARIAMMRCERSCGRCH
+    -2.670 -> -1.6803  (+0.990)  len 11  TRAIN  FQWQRNMRKVR
+    -0.810 ->  0.1070  (+0.917)  len 41  TEST   MGGLKKLGKKLEGAGKRVFNAAEKALPIAQQAANVAATARG
+    -2.330 -> -1.4337  (+0.896)  len 38  TRAIN  RNCMEVCVKGEKKHTGQGMIRRLRRNKNNSIFVVRKRV
+    -0.770 ->  0.1164  (+0.886)  len 43  TRAIN  GTCIDLGSRLYCKLIRRRGMCRSRSHRARIAMMRCERSCGRCH
+     0.530 ->  1.1585  (+0.629)  len 40  TRAIN  GFGCNGPWQEDDVKCHNHCKSIKGYKGGYCAKGGFVCKCY
+    -1.740 -> -1.1157  (+0.624)  len 19  TEST   GWKKWLRKGRKHLGQARIK
+    -2.100 -> -1.5868  (+0.513)  len 12  TRAIN  RKLKRFWKRVKM
+    -2.100 -> -1.5868  (+0.513)  len 12  TRAIN  RKMKRVWKRFKL
+    -1.070 -> -0.5608  (+0.509)  len 27  TEST   YGHGGHGGHGGHGGHGGFGGFGGGFGR
+   direction among the 36: new higher 36, new lower 0
