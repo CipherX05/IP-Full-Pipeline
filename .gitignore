@@ -51,3 +51,7 @@ Predicted_MICs.csv
 # The dataset is not in the repository by decision; the exported feature CSVs carry its sequences and labels, so they stay out too.
 /pMIC_split_Model_Datasets/
 /tanish_pipeline/runs/features_pmic_split/
+
+# ---- Saloni's Case_Study package (pMICPred manuscript data, UNPUBLISHED): never commit the zip or an extracted copy here.
+/Case_Study.zip
+/Case_Study/
